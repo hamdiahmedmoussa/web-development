@@ -1,0 +1,83 @@
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--fond) 94%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--trait);
+}
+
+.entete-ligne {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 64px;
+}
+
+.entete-nom {
+  font-family: var(--police-titre);
+  font-weight: 750;
+  font-stretch: 84%;
+  font-size: 1.375rem;
+  text-decoration: none;
+}
+
+.entete-menu {
+  display: none;
+  gap: 20px;
+  font-weight: 550;
+}
+
+.entete-menu a {
+  text-decoration: none;
+}
+
+.entete-menu a:hover {
+  color: var(--rouge);
+}
+
+.entete-etat {
+  display: none;
+  margin-left: auto;
+  font-size: 0.9rem;
+  color: var(--texte-doux);
+}
+
+.entete-panier {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 8px 0 16px;
+  border: 0;
+  border-radius: var(--rayon);
+  background: var(--texte);
+  color: var(--fond);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.entete-nombre {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--rouge);
+  color: #fff;
+  font-size: 0.875rem;
+}
+
+@media (min-width: 860px) {
+  .entete-menu,
+  .entete-etat {
+    display: flex;
+  }
+  .entete-panier {
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,173 @@
+.voile {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--voile);
+}
+
+.tiroir {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 61;
+  width: min(440px, 100%);
+  display: flex;
+  flex-direction: column;
+  background: var(--panneau);
+}
+
+.tiroir-tete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--trait);
+}
+
+.tiroir-tete h2 {
+  font-size: 1.6rem;
+}
+
+.tiroir-fermer {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--rayon);
+  background: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: inherit;
+}
+
+.tiroir-fermer:hover {
+  background: var(--fond);
+}
+
+.tiroir-corps {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 20px 20px;
+}
+
+.tiroir-vide {
+  padding: 24px 0;
+  color: var(--texte-doux);
+}
+
+.tiroir-lignes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tiroir-lignes li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--trait);
+}
+
+.tiroir-lignes img {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.tiroir-lignes li > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.tiroir-lignes b {
+  display: block;
+  font-weight: 600;
+}
+
+.tiroir-lignes small {
+  color: var(--texte-doux);
+}
+
+.quantite {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--trait);
+  border-radius: 8px;
+  padding: 2px;
+  font-weight: 600;
+}
+
+.quantite button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.quantite button:hover {
+  background: var(--fond);
+}
+
+.tiroir-formulaire {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.tiroir-formulaire label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.tiroir-formulaire .large {
+  grid-column: 1 / -1;
+}
+
+.tiroir-formulaire span {
+  font-weight: 400;
+  color: var(--texte-doux);
+}
+
+.tiroir-formulaire input,
+.tiroir-formulaire select {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--trait-fort);
+  border-radius: 8px;
+  background: var(--fond);
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+
+.tiroir-pied {
+  padding: 16px 20px 20px;
+  border-top: 1px solid var(--trait);
+}
+
+.tiroir-total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.tiroir-note {
+  margin: 4px 0 12px;
+  font-size: 0.875rem;
+  color: var(--texte-doux);
+}
+
+.tiroir-pied .bouton {
+  width: 100%;
+}
