@@ -1,0 +1,119 @@
+.accueil {
+  position: relative;
+  min-height: min(92svh, 860px);
+  display: flex;
+  background: var(--encre);
+  color: var(--mousse);
+  overflow: hidden;
+}
+
+.accueil > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 35%;
+}
+
+.accueil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(14 23 36 / 0.92), rgb(14 23 36 / 0.6) 55%, rgb(14 23 36 / 0.2));
+}
+
+.accueil-texte {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-block: 0 56px;
+}
+
+.accueil-barre {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 72px;
+}
+
+.logo {
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.6rem;
+  text-decoration: none;
+}
+
+.accueil-barre nav {
+  display: none;
+  gap: 22px;
+}
+
+.accueil-barre nav a {
+  text-decoration: none;
+}
+
+.accueil-barre nav a:hover {
+  color: var(--laiton);
+}
+
+.accueil-etat {
+  margin-left: auto;
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+
+.accueil h1 {
+  font-size: clamp(2.5rem, 7vw, 5.25rem);
+  max-width: 13ch;
+}
+
+.trait-rasoir {
+  display: block;
+  width: min(420px, 60%);
+  height: 1.5px;
+  margin: 26px 0 20px;
+  background: var(--laiton);
+  transform-origin: left;
+  animation: trait 1.4s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes trait {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trait-rasoir {
+    animation: none;
+  }
+}
+
+.accueil-phrase {
+  max-width: 46ch;
+  margin-bottom: 28px;
+  font-size: 1.125rem;
+  color: rgb(244 242 238 / 0.82);
+}
+
+.accueil-texte .bouton {
+  align-self: flex-start;
+}
+
+@media (min-width: 900px) {
+  .accueil-barre nav {
+    display: flex;
+  }
+  .accueil-etat {
+    margin-left: auto;
+  }
+  .accueil-texte {
+    padding-bottom: 88px;
+  }
+}
