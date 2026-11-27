@@ -23,7 +23,7 @@ export function Accueil() {
           </nav>
           <p className="accueil-etat">{etat.phrase}</p>
         </header>
-        <h1>Barbier au Héron, sur rendez-vous ou sans</h1>
+        <h1>Barbier au Héron, sur rendez&#8209;vous ou sans</h1>
         <span className="trait-rasoir" aria-hidden="true" />
         <p className="accueil-phrase">
           Coupes, dégradés, taille de barbe et rasage au rasoir droit. Réservez votre créneau en une minute, ou passez

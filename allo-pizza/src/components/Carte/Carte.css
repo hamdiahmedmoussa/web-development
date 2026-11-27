@@ -49,7 +49,7 @@
   color: var(--texte);
 }
 
-.onglets span {
+.onglets button > span:not(.onglet-fond) {
   position: relative;
 }
 

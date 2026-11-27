@@ -136,7 +136,7 @@
   box-shadow: none;
 }
 
-.puces span {
+.puces button > span:not(.puce-fond) {
   position: relative;
 }
 
