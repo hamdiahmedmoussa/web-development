@@ -1,0 +1,138 @@
+/*
+  SECTION PROJETS : panneaux de verre sous projecteur
+  Verre dépoli (flou de ce qu'il y a derrière), un filet clair en haut comme une lumière
+  qui tombe dessus, et l'or pâle du portfolio pour les petits repères.
+*/
+.projets {
+  list-style: none;
+  margin: 56px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 28px;
+  max-width: 1180px;
+}
+
+.projet {
+  position: relative;
+  display: grid;
+  gap: 22px;
+  padding: 18px;
+  border: 1px solid var(--trait);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 246, 221, 0.07), rgba(255, 255, 255, 0.02) 35%), rgba(13, 15, 22, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Le « projecteur » : un filet de lumière dorée sur le bord haut du verre. */
+.projet::before {
+  content: "";
+  position: absolute;
+  inset: -1px 12% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--or), transparent);
+  opacity: 0.7;
+}
+
+.projet-image {
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid var(--trait);
+  background: var(--fond-haut);
+}
+
+.projet-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.8s var(--doux);
+}
+
+.projet:hover .projet-image img {
+  transform: scale(1.02);
+}
+
+.projet-texte .mono {
+  color: var(--or);
+}
+
+.projet h3 {
+  margin: 10px 0 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1;
+}
+
+.projet-metier {
+  margin: 6px 0 0;
+  color: var(--texte-doux);
+}
+
+.projet-resume {
+  margin: 16px 0 0;
+  max-width: 52ch;
+}
+
+.projet ul {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  color: #c9c5bc;
+}
+
+.projet ul li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.projet ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  width: 8px;
+  height: 1px;
+  background: var(--or);
+}
+
+.projet-lien {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 12px 18px;
+  border: 1px solid var(--or);
+  border-radius: 999px;
+  color: var(--or-vif);
+  text-decoration: none;
+}
+
+.projet-lien:hover {
+  background: var(--or);
+  color: var(--fond);
+}
+
+.projet-bientot {
+  margin-top: 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projet-image img {
+    transition: none;
+  }
+}
+
+@media (min-width: 960px) {
+  .projet {
+    grid-template-columns: 1.35fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 24px;
+  }
+  /* Un projet sur deux : l'image passe à droite, pour donner du rythme. */
+  .projet:nth-child(even) .projet-image {
+    order: 2;
+  }
+}

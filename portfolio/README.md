@@ -22,6 +22,7 @@ npm run build
 | Les deux mots de l'intro (PORTFOLIO → HAMDI) | `intro` dans `src/data.ts` |
 | Les moments de l'intro (secondes) | `TEMPS` dans `src/scene/MotEnParticules.tsx` |
 | Le trajet de la caméra | `STATIONS` dans `src/scene/Camera.tsx` |
+| Les projets (textes, captures, liens) | `projets` dans `src/data.ts` |
 | Couleurs et polices | `src/styles/base.css` |
 | Nombre de particules (ordinateur / téléphone) | `src/appareil.ts` et les `combien(…)` |
 
@@ -42,5 +43,6 @@ npm run build
 - [x] Étape 1 : scène (étoiles, brume, poussière), défilement fluide, menu, barre de progression, viseur
 - [x] Étape 2 : intro « PORTFOLIO » → « HAMDI » en particules
 - [ ] Étape 3 : accueil (photo dans la fumée) et portail du manifeste
-- [ ] Étape 4 : projets (panneaux de verre sous projecteur)
+- [x] Étape 4 : projets (panneaux de verre sous projecteur) : Han'sCake, Diva Salon, Allo Pizza, La Ligne, Maison Corail.
+  Textes dans `projets` de `src/data.ts`, captures WebP dans `public/projets/`. Remplir `lien` quand un site est en ligne.
 - [ ] Étapes 5 à 8 : compétences, parcours, certifications ou apprentissages, contact, mise en ligne

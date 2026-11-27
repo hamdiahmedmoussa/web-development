@@ -56,9 +56,19 @@ Prospection : Han'sCake n'a pas acheté, mais **a accepté que Hamdi montre le s
 
 - Scène 3D (Three.js via @react-three/fiber) : étoiles, mer de nuages, poussière, caméra pilotée par le défilement (Lenis).
 - Intro : « PORTFOLIO » en particules dorées → « HAMDI ». Noir bleuté + or pâle ; Instrument Serif, Inter, JetBrains Mono.
-- Faites : étapes 1 et 2. À venir : accueil + photo, manifeste, projets (Han'sCake, Diva Salon), compétences,
+- Faites : étapes 1, 2 et 4 (projets). À venir : accueil + photo, manifeste, compétences,
   parcours, contact. Chiffres et certifications : uniquement des vrais.
 - Contenu dans `src/data.ts`. Téléphone : particules ÷ 3, sans effets lourds.
+
+## Projets 4 à 6 : `allo-pizza/`, `la-ligne/`, `maison-corail/`
+
+- Même structure que `diva-salon/` (config.ts, data/, components/, lib/ testé, horaires de Djibouti).
+- **Allo Pizza** : vrai commerce (seul fait vérifié : la livraison). Carte, prix et horaires = **exemples** affichés comme tels.
+  Panier, quartier + repère, commande WhatsApp. À confirmer avant de leur montrer : carte, prix, horaires, téléphone, quartiers livrés.
+- **La Ligne** (barbier) et **Maison Corail** (maison d'hôtes à Tadjourah) : **projets concept**, commerces inventés,
+  bandeau « Projet concept » visible. Servent d'exemples pour prospecter barbiers et hébergements.
+- Photos d'illustration Unsplash (chargées depuis Unsplash, en WebP/AVIF).
+- Portfolio, étape 4 faite : les 5 projets en « panneaux de verre » (`projets` dans `portfolio/src/data.ts`), liens vides tant que rien n'est en ligne.
 
 ## Autres prospects repérés (à vérifier avant contact)
 

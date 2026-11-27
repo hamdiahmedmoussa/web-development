@@ -3,6 +3,7 @@ import { appareil } from "./appareil";
 import { moi, sections } from "./data";
 import { demarrerDefilement } from "./defilement";
 import { Entete } from "./interface/Entete";
+import { Projets } from "./interface/Projets";
 import { Titre } from "./interface/Titre";
 import { Viseur } from "./interface/Viseur";
 import { FIN_INTRO } from "./scene/MotEnParticules";
@@ -41,10 +42,11 @@ export default function App() {
           <p className="accueil-defiler mono">Défiler</p>
         </section>
 
-        {/* Les prochaines sections : leur contenu arrive aux étapes 3 à 7. */}
+        {/* Les sections : Projets est remplie (étape 4), les autres arrivent aux étapes suivantes. */}
         {sections.map((s) => (
           <section key={s.id} id={s.id} className="section">
             <Titre numero={s.numero} titre={s.titre} italique={s.italique} />
+            {s.id === "projets" && <Projets />}
           </section>
         ))}
       </main>
