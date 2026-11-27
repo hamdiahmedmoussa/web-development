@@ -1,0 +1,228 @@
+.sejour {
+  background: var(--golfe);
+  color: #fff;
+  padding-block: 56px;
+}
+
+.sejour-grille {
+  display: grid;
+  gap: 28px;
+}
+
+.sejour h2 {
+  font-size: clamp(2rem, 4.5vw, 2.9rem);
+}
+
+.sejour-intro {
+  margin-top: 10px;
+  max-width: 52ch;
+  color: rgb(255 255 255 / 0.7);
+}
+
+.choix-chambre {
+  display: grid;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.choix-chambre button {
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.choix-chambre button[aria-checked="true"] {
+  background: #fff;
+  color: var(--golfe);
+  box-shadow: none;
+}
+
+.choix-chambre b {
+  display: block;
+  font-family: var(--police-titre);
+  font-weight: 400;
+  font-size: 1.2rem;
+}
+
+.choix-chambre span {
+  font-size: 0.875rem;
+  opacity: 0.75;
+}
+
+.champs {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.champ {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+}
+
+.champ-libelle {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.champ input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  color-scheme: dark;
+}
+
+.compteur > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.compteur button {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.compteur button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.compteur output {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.option {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 8px;
+  padding: 16px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.option input {
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  flex: none;
+  accent-color: var(--corail);
+}
+
+.option b {
+  display: block;
+}
+
+.devis {
+  align-self: start;
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--chaux);
+  color: var(--texte);
+}
+
+.devis-chambre {
+  font-family: var(--police-titre);
+  font-size: 1.5rem;
+  color: var(--golfe);
+}
+
+.devis-dates {
+  margin-top: 6px;
+  color: var(--texte-doux);
+}
+
+.devis dl {
+  margin: 18px 0 0;
+}
+
+.devis dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--trait);
+  overflow: hidden;
+}
+
+.devis dt {
+  color: var(--texte-doux);
+}
+
+.devis dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.devis-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 18px 0;
+  font-family: var(--police-titre);
+  font-size: 2.1rem;
+  line-height: 1;
+  color: var(--golfe);
+}
+
+.devis-total span {
+  font-size: 1.1rem;
+}
+
+.devis .bouton {
+  width: 100%;
+}
+
+.devis-note {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--texte-doux);
+}
+
+@media (min-width: 900px) {
+  .sejour {
+    padding-block: 96px;
+  }
+  .sejour-grille {
+    grid-template-columns: 1.3fr 1fr;
+    gap: 56px;
+  }
+  .choix-chambre {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .champs {
+    grid-template-columns: 1.2fr 1fr 1fr;
+  }
+  .devis {
+    position: sticky;
+    top: 24px;
+  }
+}
