@@ -16,6 +16,8 @@ export const moi = {
   /** Le même numéro, lisible. */
   whatsappLisible: "+253 77 58 37 19",
   github: "https://github.com/hamdiahmedmoussa",
+  /** E-mail affiché sur le site (accord de Hamdi le 28/11/2026). */
+  email: "hamdiahmedmoussa@gmail.com",
 };
 
 /** Les deux mots de l'intro : le premier se forme, puis se transforme en second. */
@@ -392,9 +394,11 @@ export const ui = {
   contactMessage: "Bonjour Hamdi, j'ai vu votre portfolio. J'ai une activité et je voudrais un site : ",
   contactBouton: "Écrire sur WhatsApp",
   contactAppeler: "ou appeler le",
+  contactEcrire: "ou écrire à",
   // Pied de page
   faitMain: (ville: string, annee: number) => `Fait à la main, à ${ville}, en ${annee}.`,
   retourEnHaut: "Retour en haut",
+  email: "E-mail",
   // Pages projets
   projet: {
     apercu: "Aperçu",

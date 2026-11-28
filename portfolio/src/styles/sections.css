@@ -147,12 +147,13 @@
   outline-offset: 4px;
 }
 .contact__numero {
-  margin: 16px 0 0;
+  margin: 10px 0 0;
   font-size: 14px;
   color: var(--texte-doux);
 }
 .contact__numero a {
   color: var(--texte);
+  overflow-wrap: anywhere;
 }
 
 /* ---------- Pied de page ---------- */

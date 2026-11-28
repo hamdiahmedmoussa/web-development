@@ -266,8 +266,10 @@ export const ui: typeof fr.ui = {
   contactMessage: "Hello Hamdi, I saw your portfolio. I run a business and I would like a website: ",
   contactBouton: "Message me on WhatsApp",
   contactAppeler: "or call",
+  contactEcrire: "or email",
   faitMain: (ville, annee) => `Handmade in ${ville}, ${annee}.`,
   retourEnHaut: "Back to top",
+  email: "Email",
   projet: {
     apercu: "Overview",
     fonctionnalites: "Features",

@@ -80,6 +80,7 @@ Prospection : Han'sCake n'a pas acheté, mais **a accepté que Hamdi montre le s
 - Faites : étapes 1, 2 et 4 (projets). À venir : accueil + photo, manifeste, compétences,
   parcours, contact. Chiffres et certifications : uniquement des vrais.
 - Contenu dans `src/data.ts`. Téléphone : particules ÷ 3, sans effets lourds.
+- Contact : WhatsApp pro, téléphone, e-mail hamdiahmedmoussa@gmail.com (publié avec l'accord de Hamdi). À ajouter quand il les envoie : liens Upwork et Fiverr.
 
 ## Projets 4 à 6 : `allo-pizza/`, `la-ligne/`, `maison-corail/`
 

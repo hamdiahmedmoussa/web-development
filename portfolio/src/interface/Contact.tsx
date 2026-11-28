@@ -18,6 +18,9 @@ export function Contact() {
       <p className="contact__numero">
         {ui.contactAppeler} <a href={`tel:+${moi.whatsapp}`}>{moi.whatsappLisible}</a>
       </p>
+      <p className="contact__numero">
+        {ui.contactEcrire} <a href={`mailto:${moi.email}`}>{moi.email}</a>
+      </p>
     </div>
   );
 }
