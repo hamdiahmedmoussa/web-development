@@ -1,5 +1,5 @@
 .sejour {
-  background: var(--golfe);
+  background: var(--fond-golfe);
   color: #fff;
   padding-block: 56px;
 }
@@ -223,6 +223,6 @@
   }
   .devis {
     position: sticky;
-    top: 24px;
+    top: 96px; /* sous la barre en verre */
   }
 }

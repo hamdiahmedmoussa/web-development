@@ -1,0 +1,34 @@
+.entete-logo {
+  font-family: var(--police-titre);
+  font-size: 1.35rem;
+  text-decoration: none;
+}
+
+.entete-menu {
+  display: none;
+  gap: 22px;
+  margin-left: auto;
+  font-weight: 550;
+  font-size: 0.95rem;
+}
+
+.entete-menu a {
+  text-decoration: none;
+}
+
+.entete-menu a:hover {
+  opacity: 0.75;
+}
+
+.entete-bouton {
+  margin-left: auto;
+}
+
+@media (min-width: 900px) {
+  .entete-menu {
+    display: flex;
+  }
+  .entete-bouton {
+    margin-left: 0;
+  }
+}

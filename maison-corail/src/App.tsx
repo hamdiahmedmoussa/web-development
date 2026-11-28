@@ -1,4 +1,5 @@
 import { Accueil } from "./components/Accueil/Accueil";
+import { Entete } from "./components/Entete/Entete";
 import { Chambres, Programme, Questions } from "./components/Maison/Maison";
 import { Sejour } from "./components/Sejour/Sejour";
 import { config } from "./config";
@@ -10,6 +11,7 @@ export default function App() {
       {config.estUnConcept && (
         <p className="bandeau-maquette">Projet concept : maison d’hôtes fictive, créée pour montrer un calcul de séjour en ligne.</p>
       )}
+      <Entete />
       <main>
         <Accueil />
         <Programme />
