@@ -37,7 +37,9 @@
   border-radius: 999px;
   background: none;
   font: inherit;
-  font-family: var(--mono);
+  font-family: var(--sans);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   font-size: 13px;
   color: var(--texte-doux);
   cursor: pointer;
@@ -103,7 +105,9 @@
 }
 .formule__repere {
   margin: 0 0 12px;
-  font-family: var(--mono);
+  font-family: var(--sans);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   color: var(--or);
 }
@@ -151,7 +155,9 @@
 }
 .formule__delai {
   margin: 6px 0 16px;
-  font-family: var(--mono);
+  font-family: var(--sans);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   color: var(--texte-doux);
 }

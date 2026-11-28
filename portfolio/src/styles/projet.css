@@ -162,7 +162,9 @@
 }
 
 .projet-contenu code {
-  font-family: var(--mono);
+  font-family: var(--sans);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   font-size: 0.9em;
 }
 

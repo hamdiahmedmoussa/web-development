@@ -50,7 +50,7 @@ export function Projets() {
 
   return (
     <div className="vitrine">
-      <Titre numero={section.numero} titre={section.titre} italique={section.italique} />
+      <Titre titre={section.titre} />
 
       {/* La carte posée au-dessus de la main */}
       <div className="vitrine__plateau">
@@ -69,8 +69,7 @@ export function Projets() {
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={p.id} {...apparition}>
             <p className="mono vitrine__nature">
-              {String(n + 1).padStart(2, "0")} / {String(projets.length).padStart(2, "0")} ·{" "}
-              {p.nature === "concept" ? "Projet concept" : "Maquette pour un vrai commerce"}
+              {p.nature === "concept" ? "Projet concept : le commerce est inventé" : "Maquette pour un vrai commerce"}
             </p>
             <h3>{p.nom}</h3>
             <p className="vitrine__metier">{p.metier}</p>

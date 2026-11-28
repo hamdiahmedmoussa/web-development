@@ -66,14 +66,14 @@ Prospection : Han'sCake n'a pas acheté, mais **a accepté que Hamdi montre le s
 ## Projet 3 : `portfolio/` (portfolio de Hamdi)
 
 - Scène 3D (Three.js via @react-three/fiber) : étoiles, mer de nuages, poussière, caméra pilotée par le défilement (Lenis).
-- Intro : « PORTFOLIO » en particules dorées → « HAMDI ». Noir chaud + or vif (dégradé or → ambre) ; Manrope (titres 800) + Martian Mono.
+- Intro : « PORTFOLIO » en particules dorées → « HAMDI ». Noir chaud + or vif (dégradé or → ambre) ; une seule police, Manrope (titres 800, petites indications 600). Plus de police mono (zéro barré, capitales espacées = « fait par IA » selon Hamdi), plus de numéros « (07) » ni de mot en or dans les titres : titres = phrases.
 - Main en or (`src/scene/main/`, modèle WebXR MIT, squelette « à plat » → cinématique faite à la main) : monte des nuages, index levé, rayons au bout du doigt.
 - Menu : plus de barre en haut ; barre incurvée en verre sur le bord droit (`interface/Rail.tsx`, en bas sur téléphone).
 - Étape 2 faite : section « boîte à outils » (500vh, sticky), la main vient devant la caméra et compte 1 à 5 (`competences` dans data.ts, `poseDuCompte` dans poses.ts).
 - Étape 3 faite : section Projets « collée » (un écran par projet), la main ouverte en plateau présente la carte (capture + vrai chiffre de `details`).
 - Offres faites (`offres` et `devises` dans data.ts, recopiés de offre/offre.md) : sélecteur FDJ / € / $ avec particules ; dollar au taux officiel 177,721, euro indicatif (à mettre à jour).
 - Services, Process, Contact (WhatsApp pro), pied de page (HAMDI géant) faits.
-- Parcours (dit par Hamdi le 28/11/2026) : bac au lycée LAFA ; Université de Djibouti, école d'ingénieurs, licence en dernière année (2026-2027) ; conception de sites en autodidacte depuis plus d'un an ; premier stage prévu avril-mai 2027. À confirmer : intitulé exact de la licence, sens de « 2 diplômes ».
+- Parcours (dit par Hamdi le 28/11/2026) : bac au lycée LAFA ; Université de Djibouti, école d'ingénieurs : 2 années validées (2024-2026), 3e année en cours (2026-2027) pour la licence ; sites en autodidacte depuis 2 ans ; premier stage prévu avril-mai 2027. À confirmer : intitulé exact de la licence.
 - Faites : étapes 1, 2 et 4 (projets). À venir : accueil + photo, manifeste, compétences,
   parcours, contact. Chiffres et certifications : uniquement des vrais.
 - Contenu dans `src/data.ts`. Téléphone : particules ÷ 3, sans effets lourds.

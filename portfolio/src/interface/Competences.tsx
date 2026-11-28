@@ -33,7 +33,7 @@ export function Competences() {
 
   return (
     <div className="compte">
-      <Titre numero={section.numero} titre={section.titre} italique={section.italique} />
+      <Titre titre={section.titre} />
 
       <div className="compte__carte">
         <p className="compte__numero" aria-hidden="true">

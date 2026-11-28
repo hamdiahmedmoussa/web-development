@@ -51,13 +51,7 @@ export default function App() {
         <section id="accueil" className={`accueil ${introFinie ? "est-visible" : ""}`}>
           <h1 className="sr-only">{moi.prenom}, portfolio</h1>
           <p className="accueil-sous-titre">{moi.sousTitre}</p>
-          <p className="accueil-coin mono">
-            <span>{moi.domaines.join(" · ")}</span>
-            <span>
-              {moi.ville} — {moi.annee}
-            </span>
-          </p>
-          <p className="accueil-defiler mono">Défiler</p>
+          <p className="accueil-defiler mono">Descendez : ma main va compter.</p>
         </section>
 
         {/* Les sections : la boîte à outils et les projets ont leur propre mise en page (avec la main). */}
@@ -69,7 +63,7 @@ export default function App() {
             </section>
           ) : (
             <section key={s.id} id={s.id} className="section">
-              <Titre numero={s.numero} titre={s.titre} italique={s.italique} />
+              <Titre titre={s.titre} />
               {s.id === "services" && <Services />}
               {s.id === "process" && <Process />}
               {s.id === "offres" && <Offres />}

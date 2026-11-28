@@ -15,10 +15,10 @@
   --texte-doux: #9a9286;
   --trait: rgba(245, 196, 81, 0.22);
 
-  /* Deux familles : Manrope (titres très gras et texte), Martian Mono (petits repères techniques). */
+  /* Une seule famille, Manrope : très grasse pour les titres, normale pour le texte,
+     demi-grasse pour les petites indications. */
   --serif: "Manrope Variable", "Segoe UI", system-ui, sans-serif;
   --sans: "Manrope Variable", "Segoe UI", system-ui, sans-serif;
-  --mono: "Martian Mono Variable", ui-monospace, monospace;
 
   --marge: 16px;
   /* Courbe « expo.out » : démarre vite, termine très doucement. */
@@ -72,11 +72,13 @@ a {
   outline-offset: 4px;
 }
 
+/* Petites indications : même police que le texte, en demi-gras, en minuscules.
+   (Plus de police « machine à écrire » ni de capitales espacées : ça faisait modèle tout fait.) */
 .mono {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--texte-doux);
 }
 

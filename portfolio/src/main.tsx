@@ -1,5 +1,4 @@
 import "@fontsource-variable/manrope";
-import "@fontsource-variable/martian-mono";
 import "./styles/base.css";
 import "./styles/interface.css";
 import "./styles/projets.css";

@@ -11,7 +11,7 @@ export function PiedDePage() {
     <footer className="pied">
       <div className="pied__ligne">
         <span>
-          {moi.ville} — {moi.annee}
+          Fait à la main, à {moi.ville}, en {moi.annee}.
         </span>
         <a href={moi.github} target="_blank" rel="noopener noreferrer">
           GitHub

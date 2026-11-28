@@ -7,9 +7,7 @@ export const moi = {
   prenom: "Hamdi",
   /** Lettre du logo en haut à gauche (« H. »). */
   initiale: "H",
-  sousTitre: "Étudiant en Électricité & Énergie · Développeur web",
-  /** Micro-texte en bas à droite de l'accueil. */
-  domaines: ["Web", "Énergie", "Interfaces"],
+  sousTitre: "Étudiant ingénieur en électricité à Djibouti. Je fais des sites pour les commerces.",
   ville: "Djibouti",
   annee: 2026,
   /** Numéro WhatsApp professionnel (le même que celui des démos), sans « + » ni espaces. */
@@ -25,15 +23,18 @@ export const intro = {
   mot2: "HAMDI",
 };
 
-/** Les sections, dans l'ordre. Le numéro s'affiche devant le titre (02) et dans la barre incurvée. */
+/**
+ * Les sections, dans l'ordre. `numero` s'affiche dans la barre incurvée ; `titre` est le grand titre
+ * de la section, écrit comme une phrase (pas de « Les offres » : on dit ce qu'il y a dedans).
+ */
 export const sections = [
-  { id: "competences", numero: "02", titre: "La", italique: "boîte à outils", court: "Compétences" },
-  { id: "projets", numero: "03", titre: "Projets", italique: "choisis", court: "Projets" },
-  { id: "services", numero: "04", titre: "Ce que je fais", italique: "pour vous", court: "Services" },
-  { id: "process", numero: "05", titre: "Comment", italique: "ça se passe", court: "Process" },
-  { id: "offres", numero: "06", titre: "Les", italique: "offres", court: "Offres" },
-  { id: "parcours", numero: "07", titre: "Le", italique: "parcours", court: "Parcours" },
-  { id: "contact", numero: "08", titre: "Construisons", italique: "quelque chose", court: "Contact" },
+  { id: "competences", numero: "02", titre: "Ce que je sais faire, sur les doigts d'une main", court: "Compétences" },
+  { id: "projets", numero: "03", titre: "Cinq sites, cinq métiers", court: "Projets" },
+  { id: "services", numero: "04", titre: "Ce que je fais pour un commerce", court: "Services" },
+  { id: "process", numero: "05", titre: "De la première discussion au site en ligne", court: "Étapes" },
+  { id: "offres", numero: "06", titre: "Combien ça coûte", court: "Prix" },
+  { id: "parcours", numero: "07", titre: "D'où je viens", court: "Parcours" },
+  { id: "contact", numero: "08", titre: "Parlons de votre commerce", court: "Contact" },
 ];
 
 /** La barre incurvée (bord droit) : l'accueil, puis chaque section. */
@@ -333,16 +334,22 @@ export const etapes = [
 export const parcours = [
   { quand: "Lycée", titre: "Baccalauréat", lieu: "Lycée LAFA, Djibouti", detail: "" },
   {
-    quand: "Depuis plus d'un an",
+    quand: "2024 – 2026",
+    titre: "Deux années validées",
+    lieu: "Université de Djibouti, école d'ingénieurs",
+    detail: "Électricité et énergie.",
+  },
+  {
+    quand: "Depuis 2 ans",
     titre: "Conception de sites, en autodidacte",
     lieu: "Formations en ligne et projets",
     detail: "HTML, CSS, JavaScript, puis React et TypeScript. Les sites de la section Projets en sont le résultat.",
   },
   {
     quand: "2026 – 2027",
-    titre: "Licence, dernière année",
+    titre: "Troisième année, pour la licence",
     lieu: "Université de Djibouti, école d'ingénieurs",
-    detail: "Électricité et énergie.",
+    detail: "La dernière année avant le bac+3.",
     maintenant: true,
   },
   { quand: "Avril – mai 2027", titre: "Premier stage", lieu: "À venir", detail: "", avenir: true },
