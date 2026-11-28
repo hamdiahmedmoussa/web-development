@@ -10,7 +10,7 @@
   le doigt se replie toujours vers la paume, quel que soit l'angle du modèle.
 */
 import { useGLTF } from "@react-three/drei";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
@@ -46,6 +46,7 @@ export function Main() {
   const { scene } = useGLTF(FICHIER);
   const modele = useMemo(() => clone(scene), [scene]);
   const groupe = useRef<THREE.Group>(null);
+  const { gl, camera, scene: monde } = useThree();
 
   // Toutes les articulations sont sous la même racine : leurs positions « locales » sont dans un même repère.
   const chaines = useMemo(() => {
@@ -83,14 +84,43 @@ export function Main() {
       clearcoatRoughness: 0.18,
       envMapIntensity: 1.25,
     });
+    // La main passe DEVANT le brouillard : elle est dessinée après lui (renderOrder), dans la passe
+    // des objets transparents. Pour ne pas voir la coupure du poignet, le poignet s'efface en fondu.
+    or.transparent = true;
     modele.traverse((o) => {
       const m = o as THREE.Mesh;
-      if (m.isMesh) {
-        m.material = or;
-        m.frustumCulled = false;
-      }
+      if (!m.isMesh) return;
+      m.material = or;
+      m.frustumCulled = false;
+      m.renderOrder = 10;
+      // Dans le modèle, les doigts pointent vers -Y : le poignet est en haut (Y le plus grand).
+      m.geometry.computeBoundingBox();
+      const boite = m.geometry.boundingBox!;
+      const hauteur = boite.max.y - boite.min.y;
+      or.onBeforeCompile = (shader) => {
+        shader.uniforms.uPoignet = { value: boite.max.y };
+        shader.uniforms.uFondu = { value: hauteur * 0.22 };
+        shader.vertexShader = shader.vertexShader
+          .replace("#include <common>", "#include <common>\nvarying float vYModele;")
+          .replace("#include <begin_vertex>", "#include <begin_vertex>\nvYModele = position.y;");
+        shader.fragmentShader = shader.fragmentShader
+          .replace("#include <common>", "#include <common>\nuniform float uPoignet;\nuniform float uFondu;\nvarying float vYModele;")
+          .replace("#include <dithering_fragment>", "#include <dithering_fragment>\ngl_FragColor.a *= smoothstep(uPoignet, uPoignet - uFondu, vYModele);");
+      };
     });
   }, [modele]);
+
+  // On prépare l'or (compilation du shader) dès le chargement, quand le navigateur est au repos,
+  // et non au moment où la main apparaît : sinon l'image se fige une fraction de seconde.
+  useEffect(() => {
+    const preparer = () => gl.compile(modele, camera, monde);
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(preparer, { timeout: 1500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const minuteur = setTimeout(preparer, 200);
+    return () => clearTimeout(minuteur);
+  }, [gl, camera, monde, modele]);
 
   // Tableaux de travail réutilisés à chaque image (pas de nouvel objet 60 fois par seconde).
   const travail = useMemo(() => ({ pos: [] as THREE.Vector3[], rot: [] as THREE.Quaternion[], R: new THREE.Quaternion(), v: new THREE.Vector3() }), []);

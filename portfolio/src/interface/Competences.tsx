@@ -44,9 +44,9 @@ export function Competences() {
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={doigt}
-            initial={sansMouvement ? false : { opacity: 0, y: 18, filter: "blur(6px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            exit={sansMouvement ? undefined : { opacity: 0, y: -14, filter: "blur(6px)" }}
+            initial={sansMouvement ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={sansMouvement ? undefined : { opacity: 0, y: -14 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           >
             <h3>{c.nom}</h3>

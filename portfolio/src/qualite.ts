@@ -45,13 +45,20 @@ export const qualite = {
   niveau: debut.niveau as Niveau,
   /** Niveau imposé par l'adresse (?qualite=…) : la surveillance ne le change pas. */
   fixe: debut.fixe,
+  /** La netteté (pixels) est choisie une fois au départ : la changer en cours de route fait sauter l'image. */
+  dpr: REGLAGES[debut.niveau].dpr as number,
 };
+
+// Le CSS lit le niveau (<html data-qualite="bas">) : en dessous de « haut », on coupe le flou
+// derrière les plaques de verre (backdrop-filter), très coûteux au-dessus d'une scène 3D qui bouge.
+document.documentElement.dataset.qualite = REGLAGES[debut.niveau].nom;
 
 const abonnes = new Set<() => void>();
 
 export function changerNiveau(n: Niveau) {
   if (n === qualite.niveau) return;
   qualite.niveau = n;
+  document.documentElement.dataset.qualite = REGLAGES[n].nom;
   if (import.meta.env.DEV) console.info(`Qualité : ${REGLAGES[n].nom}`);
   abonnes.forEach((f) => f());
 }

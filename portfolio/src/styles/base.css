@@ -151,3 +151,18 @@ a {
     top: 14px;
   }
 }
+
+/* ---------- Qualité « moyen » ou « bas » (voir qualite.ts) ----------
+   Le flou derrière les plaques de verre (backdrop-filter) est recalculé à chaque image
+   quand la scène 3D bouge derrière : très coûteux. On le coupe et on fonce un peu les plaques. */
+:root[data-qualite="moyen"] *,
+:root[data-qualite="moyen"] *::before,
+:root[data-qualite="bas"] *,
+:root[data-qualite="bas"] *::before {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+:root[data-qualite="moyen"] :is(.compte__carte, .vitrine__carte, .formule, .rail__verre, .langue, .devise),
+:root[data-qualite="bas"] :is(.compte__carte, .vitrine__carte, .formule, .rail__verre, .langue, .devise) {
+  background-color: rgba(14, 11, 8, 0.86);
+}

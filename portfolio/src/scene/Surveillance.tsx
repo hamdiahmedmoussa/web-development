@@ -2,25 +2,30 @@
   LA SURVEILLANCE DE LA FLUIDITÉ
   Toutes les 2 secondes, on calcule le nombre moyen d'images par seconde.
   - Deux mesures de suite sous 40 images/s : on baisse la qualité d'un niveau.
-  - Quatre mesures de suite au-dessus de 57 images/s : on la remonte d'un niveau
-    (au plus deux fois, pour ne pas faire le yo-yo entre deux niveaux).
+  - Cinq mesures de suite au-dessus de 57 images/s : on la remonte d'un niveau
+    (une seule fois, pour ne pas faire le yo-yo entre deux niveaux).
   On ne compte pas quand l'onglet est caché (le navigateur ralentit alors exprès).
-  Ici aussi on applique la netteté (nombre de pixels) du niveau choisi.
+  Pour éviter les sauts : un changement n'est appliqué que lorsque le visiteur ne défile pas
+  (0,8 s sans défilement), et la netteté (pixels) reste celle du départ.
 */
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useRef } from "react";
-import { changerNiveau, qualite, useQualite, type Niveau } from "../qualite";
+import { surDefilement } from "../defilement";
+import { changerNiveau, qualite, type Niveau } from "../qualite";
 
 const FENETRE = 2; // secondes par mesure
 
 export function Surveillance() {
-  const reglage = useQualite();
   const setDpr = useThree((s) => s.setDpr);
-  const mesure = useRef({ temps: 0, images: 0, lents: 0, rapides: 0, montees: 0, pause: 0 });
+  const mesure = useRef({ temps: 0, images: 0, lents: 0, rapides: 0, montees: 0, pause: 0, enAttente: null as Niveau | null });
+  const dernierDefilement = useRef(0);
 
+  // Netteté choisie une fois pour toutes (la changer redimensionne l'image : ça saute).
   useEffect(() => {
-    setDpr(Math.min(window.devicePixelRatio || 1, reglage.dpr));
-  }, [reglage.dpr, setDpr]);
+    setDpr(Math.min(window.devicePixelRatio || 1, qualite.dpr));
+  }, [setDpr]);
+
+  useEffect(() => surDefilement(() => (dernierDefilement.current = performance.now())), []);
 
   // Après un retour sur l'onglet, on attend un peu avant de mesurer.
   useEffect(() => {
@@ -36,6 +41,13 @@ export function Surveillance() {
   useFrame((_, delta) => {
     const m = mesure.current;
     if (qualite.fixe || document.hidden) return;
+    // Un changement décidé attend que le visiteur arrête de défiler.
+    if (m.enAttente !== null && performance.now() - dernierDefilement.current > 800) {
+      changerNiveau(m.enAttente);
+      m.enAttente = null;
+      m.pause = 1.5; // le temps que le changement prenne effet
+      return;
+    }
     if (m.pause > 0) {
       m.pause -= delta;
       return;
@@ -49,18 +61,17 @@ export function Surveillance() {
     m.images = 0;
     if (ips < 40) {
       m.rapides = 0;
-      if (++m.lents >= 2 && qualite.niveau > 0) {
-        changerNiveau((qualite.niveau - 1) as Niveau);
+      if (++m.lents >= 2 && qualite.niveau > 0 && m.enAttente === null) {
+        m.enAttente = (qualite.niveau - 1) as Niveau;
         m.lents = 0;
-        m.pause = 1; // le temps que le changement prenne effet
       }
     } else if (ips > 57) {
       m.lents = 0;
-      if (++m.rapides >= 4 && qualite.niveau < 2 && m.montees < 2) {
-        changerNiveau((qualite.niveau + 1) as Niveau);
+      // Remonter : une seule fois, après 10 s très fluides (5 mesures de suite).
+      if (++m.rapides >= 5 && qualite.niveau < 2 && m.montees < 1 && m.enAttente === null) {
+        m.enAttente = (qualite.niveau + 1) as Niveau;
         m.rapides = 0;
         m.montees++;
-        m.pause = 1;
       }
     } else {
       m.lents = 0;
