@@ -4,6 +4,7 @@ import "./styles/base.css";
 import "./styles/interface.css";
 import "./styles/projets.css";
 import "./styles/offres.css";
+import "./styles/sections.css";
 import "./styles/projet.css";
 
 import { lazy, StrictMode, Suspense } from "react";

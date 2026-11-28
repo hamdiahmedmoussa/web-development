@@ -5,9 +5,13 @@ import { moi, sections } from "./data";
 import { demarrerDefilement } from "./defilement";
 import { Competences } from "./interface/Competences";
 import { Entete } from "./interface/Entete";
+import { Contact } from "./interface/Contact";
 import { Offres } from "./interface/Offres";
+import { PiedDePage } from "./interface/PiedDePage";
+import { Process } from "./interface/Process";
 import { Projets } from "./interface/Projets";
 import { Rail } from "./interface/Rail";
+import { Services } from "./interface/Services";
 import { Titre } from "./interface/Titre";
 import { Viseur } from "./interface/Viseur";
 import { FIN_INTRO } from "./scene/MotEnParticules";
@@ -65,11 +69,15 @@ export default function App() {
           ) : (
             <section key={s.id} id={s.id} className="section">
               <Titre numero={s.numero} titre={s.titre} italique={s.italique} />
+              {s.id === "services" && <Services />}
+              {s.id === "process" && <Process />}
               {s.id === "offres" && <Offres />}
+              {s.id === "contact" && <Contact />}
             </section>
           ),
         )}
       </main>
+      <PiedDePage />
     </>
   );
 }

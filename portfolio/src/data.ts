@@ -12,6 +12,11 @@ export const moi = {
   domaines: ["Web", "Énergie", "Interfaces"],
   ville: "Djibouti",
   annee: 2026,
+  /** Numéro WhatsApp professionnel (le même que celui des démos), sans « + » ni espaces. */
+  whatsapp: "25377583719",
+  /** Le même numéro, lisible. */
+  whatsappLisible: "+253 77 58 37 19",
+  github: "https://github.com/hamdiahmedmoussa",
 };
 
 /** Les deux mots de l'intro : le premier se forme, puis se transforme en second. */
@@ -24,8 +29,9 @@ export const intro = {
 export const sections = [
   { id: "competences", numero: "02", titre: "La", italique: "boîte à outils", court: "Compétences" },
   { id: "projets", numero: "03", titre: "Projets", italique: "choisis", court: "Projets" },
-  { id: "offres", numero: "04", titre: "Les", italique: "offres", court: "Offres" },
-  { id: "parcours", numero: "05", titre: "Le", italique: "parcours", court: "Parcours" },
+  { id: "services", numero: "04", titre: "Ce que je fais", italique: "pour vous", court: "Services" },
+  { id: "process", numero: "05", titre: "Comment", italique: "ça se passe", court: "Process" },
+  { id: "offres", numero: "06", titre: "Les", italique: "offres", court: "Offres" },
   { id: "contact", numero: "07", titre: "Construisons", italique: "quelque chose", court: "Contact" },
 ];
 
@@ -282,3 +288,39 @@ export const devises = [
   { code: "USD", symbole: "$", parFdj: 177.721 },
 ] as const;
 export const tauxEuroMisAJour = "novembre 2026";
+
+/**
+ * CE QUE JE FAIS (section « Services »)
+ * `exemple` : l'id d'un projet qui le montre (lien vers sa page), pour que chaque promesse ait une preuve.
+ */
+export const services = [
+  {
+    titre: "Un site pensé pour le téléphone",
+    detail: "Vos produits, vos prix, vos horaires avec « ouvert » ou « fermé » à l'heure de Djibouti, et un bouton pour vous écrire, vous appeler ou venir.",
+    exemple: "hanscake",
+  },
+  {
+    titre: "Les commandes et rendez-vous sur WhatsApp",
+    detail: "Le client choisit, le site prépare le message. Vous recevez une demande complète : quoi, combien, quand, où.",
+    exemple: "allo-pizza",
+  },
+  {
+    titre: "Votre fiche Google Maps",
+    detail: "Créée ou remise à jour, avec vos photos et vos horaires, pour que l'on vous trouve quand on vous cherche.",
+    exemple: "",
+  },
+  {
+    titre: "Le suivi chaque mois",
+    detail: "Nouveaux produits, nouveaux prix, périodes fortes (Ramadan, Aïd, fin d'année) : je mets le site à jour pour vous.",
+    exemple: "",
+  },
+];
+
+/** COMMENT ÇA SE PASSE (section « Process ») : les étapes, de la première discussion au suivi. */
+export const etapes = [
+  { titre: "On en parle sur WhatsApp", detail: "Vous me dites ce que vous vendez et à qui. Je vous conseille une formule." },
+  { titre: "Vous m'envoyez le contenu", detail: "Vos photos, vos produits ou prestations avec leurs prix, vos horaires, votre adresse, votre logo si vous en avez un." },
+  { titre: "Je construis le site", detail: "7, 10 ou 14 jours selon la formule, après réception de vos photos et informations." },
+  { titre: "Vous validez avant de payer le solde", detail: "Vous testez le site sur votre téléphone. Le solde de 50 % se paie à la mise en ligne." },
+  { titre: "Mise en ligne, à votre nom", detail: "Le nom de domaine est à votre nom. Si vous arrêtez l'abonnement, vous gardez tout." },
+];
