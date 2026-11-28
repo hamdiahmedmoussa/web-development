@@ -190,7 +190,7 @@
   align-self: start;
   padding: 24px;
   border-radius: 4px;
-  background: var(--encre);
+  background: var(--fond-encre);
   color: var(--mousse);
 }
 
@@ -260,6 +260,6 @@
   }
   .recap {
     position: sticky;
-    top: 24px;
+    top: 96px; /* sous la barre en verre */
   }
 }

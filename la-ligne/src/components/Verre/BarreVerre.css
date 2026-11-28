@@ -1,0 +1,67 @@
+/*
+  Variables à définir par le site (dans variables.css) :
+  --verre-fond    teinte du verre (assez dense pour que le texte reste lisible sur les photos)
+  --verre-texte   couleur du texte posé sur le verre
+  --verre-filet   couleur du filet lumineux
+*/
+.barre-verre {
+  position: sticky;
+  top: 10px;
+  z-index: 40;
+  /* La barre se pose PAR-DESSUS l'ouverture (photo), puis reste en haut au défilement. */
+  margin-bottom: -82px;
+  padding: 10px var(--marge) 0;
+  pointer-events: none;
+}
+
+.barre-verre__plaque {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  max-width: var(--largeur-max);
+  min-height: 60px;
+  margin: 0 auto;
+  padding: 0 12px 0 22px;
+  clip-path: url(#forme-barre-verre);
+  background: var(--verre-fond);
+  color: var(--verre-texte);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  pointer-events: auto;
+}
+
+.barre-verre__plaque > * {
+  position: relative;
+}
+
+.barre-verre__filet {
+  position: absolute !important;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.barre-verre__filet path {
+  fill: none;
+  stroke: url(#filet-barre-verre);
+  stroke-width: 2;
+}
+
+/* Téléphone : un flou plus léger, moins coûteux pour un petit processeur. */
+@media (max-width: 859px) {
+  .barre-verre__plaque {
+    gap: 12px;
+    padding-left: 16px;
+    backdrop-filter: blur(10px) saturate(1.3);
+    -webkit-backdrop-filter: blur(10px) saturate(1.3);
+  }
+}
+
+/* Navigateur sans flou : un verre presque opaque, toujours lisible. */
+@supports not (backdrop-filter: blur(1px)) {
+  .barre-verre__plaque {
+    background: var(--verre-plein, var(--verre-fond));
+  }
+}

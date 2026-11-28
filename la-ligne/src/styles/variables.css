@@ -14,6 +14,16 @@
   --trait: rgba(14, 23, 36, 0.12);
   --trait-fort: rgba(14, 23, 36, 0.28);
 
+  /* Barre en verre : verre fumé bleu nuit, filet laiton */
+  --verre-fond: linear-gradient(180deg, rgb(24 36 58 / 0.72), rgb(14 23 36 / 0.62));
+  --verre-plein: rgb(14 23 36 / 0.95);
+  --verre-texte: var(--mousse);
+  --verre-filet: var(--laiton);
+
+  /* Dégradés doux de la même famille (60 % mousse, 30 % encre, 10 % laiton pour les actions) */
+  --fond-page: linear-gradient(180deg, var(--mousse) 0%, #ebe6dc 100%);
+  --fond-encre: radial-gradient(120% 90% at 90% 0%, var(--encre-claire), var(--encre) 65%);
+
   --police-titre: "Bodoni Moda Variable", Georgia, serif;
   --police-texte: "Archivo Variable", "Segoe UI", system-ui, sans-serif;
 

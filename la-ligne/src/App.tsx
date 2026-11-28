@@ -1,4 +1,5 @@
 import { Accueil } from "./components/Accueil/Accueil";
+import { Entete } from "./components/Entete/Entete";
 import { Reservation } from "./components/Reservation/Reservation";
 import { Salon } from "./components/Salon/Salon";
 import { config } from "./config";
@@ -10,6 +11,7 @@ export default function App() {
       {config.estUnConcept && (
         <p className="bandeau-maquette">Projet concept : salon fictif, créé pour montrer une réservation en ligne.</p>
       )}
+      <Entete />
       <main>
         <Accueil />
         <Reservation />
