@@ -4,19 +4,20 @@
 */
 import { motion } from "motion/react";
 import { appareil } from "../appareil";
-import { moi } from "../data";
+import { useContenu } from "../langue";
 
 export function PiedDePage() {
+  const { moi, ui } = useContenu();
   return (
     <footer className="pied">
       <div className="pied__ligne">
         <span>
-          Fait à la main, à {moi.ville}, en {moi.annee}.
+          {ui.faitMain(moi.ville, moi.annee)}
         </span>
         <a href={moi.github} target="_blank" rel="noopener noreferrer">
           GitHub
         </a>
-        <a href="#accueil">Retour en haut</a>
+        <a href="#accueil">{ui.retourEnHaut}</a>
       </div>
       <motion.p
         className="pied__nom"

@@ -7,7 +7,7 @@
   Pour savoir quelle section est à l'écran, un IntersectionObserver surveille le milieu de l'écran.
 */
 import { useEffect, useState } from "react";
-import { menu } from "../data";
+import { useContenu } from "../langue";
 
 /** Bord gauche bombé vers la page, bord droit collé à l'écran. Unités : 0 à 1 (la taille de la barre). */
 const FORME = "M0.34,0 Q-0.22,0.5 0.34,1 L1,1 L1,0 Z";
@@ -17,6 +17,7 @@ const FORME_TEL = "M0,0.34 Q0.5,-0.22 1,0.34 L1,1 L0,1 Z";
 const FILET_TEL = "M0,0.34 Q0.5,-0.22 1,0.34";
 
 export function Rail({ visible }: { visible: boolean }) {
+  const { menu, ui } = useContenu();
   const [active, setActive] = useState("accueil");
 
   useEffect(() => {
@@ -31,7 +32,7 @@ export function Rail({ visible }: { visible: boolean }) {
   }, []);
 
   return (
-    <nav className={`rail ${visible ? "est-visible" : ""}`} aria-label="Sections">
+    <nav className={`rail ${visible ? "est-visible" : ""}`} aria-label={ui.sectionsAria}>
       <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
         <clipPath id="forme-rail" clipPathUnits="objectBoundingBox">
           <path d={FORME} />

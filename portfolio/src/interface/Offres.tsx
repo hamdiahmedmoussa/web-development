@@ -6,20 +6,22 @@
   Le choix de devise est retenu dans le navigateur du visiteur (s'il le permet).
 */
 import NumberFlow from "@number-flow/react";
-import { useState } from "react";
-import { devises, moi, offres, tauxEuroMisAJour } from "../data";
+import { useEffect, useState } from "react";
+import { devises } from "../data";
+import { useContenu, useLangue } from "../langue";
 import { convertir, Devise, type CodeDevise } from "./Devise";
 
 const CLE = "portfolio-devise";
 
-function lireDevise(): CodeDevise {
+/** La devise retenue ; sinon FDJ pour le site en français, dollar pour le site en anglais. */
+function lireDevise(parDefaut: CodeDevise): CodeDevise {
   try {
     const v = localStorage.getItem(CLE);
     if (v && devises.some((d) => d.code === v)) return v as CodeDevise;
   } catch {
-    // Stockage bloqué (navigation privée…) : on reste en FDJ.
+    // Stockage bloqué (navigation privée…) : devise par défaut.
   }
-  return "FDJ";
+  return parDefaut;
 }
 
 /** Un prix animé, dans la devise choisie. « ≈ » devant les prix convertis : ce sont des arrondis. */
@@ -38,7 +40,15 @@ function Prix({ fdj, devise, className }: { fdj: number; devise: CodeDevise; cla
 }
 
 export function Offres() {
-  const [devise, setDevise] = useState<CodeDevise>(lireDevise);
+  const { moi, offres, tauxEuroMisAJour, ui } = useContenu();
+  const { langue } = useLangue();
+  const parDefaut: CodeDevise = langue === "en" ? "USD" : "FDJ";
+  const [devise, setDevise] = useState<CodeDevise>(() => lireDevise(parDefaut));
+
+  // Le visiteur change de langue sans avoir choisi de devise : on suit la langue (FDJ ou dollar).
+  useEffect(() => {
+    setDevise(lireDevise(parDefaut));
+  }, [parDefaut]);
 
   function changer(c: CodeDevise) {
     setDevise(c);
@@ -59,16 +69,16 @@ export function Offres() {
       <ol className="offres__formules">
         {offres.creation.map((o) => (
           <li key={o.nom} className={`formule ${o.enAvant ? "formule--avant" : ""}`}>
-            {o.enAvant && <p className="formule__repere">Celle que je conseille aux commerces</p>}
+            {o.enAvant && <p className="formule__repere">{ui.conseillee}</p>}
             <h3>{o.nom}</h3>
             <p className="formule__pour">{o.pourQui}</p>
             <p className="formule__prix">
               <Prix fdj={o.prix} devise={devise} />
-              <s aria-label="prix normal">
+              <s aria-label={ui.prixNormal}>
                 <Prix fdj={o.prixNormal} devise={devise} />
               </s>
             </p>
-            <p className="formule__delai">Prêt en {o.delai} après réception de vos photos</p>
+            <p className="formule__delai">{ui.pret(o.delai)}</p>
             <ul>
               {o.inclus.map((x) => (
                 <li key={x}>{x}</li>
@@ -82,8 +92,8 @@ export function Offres() {
 
       <div className="offres__suite">
         <div>
-          <h3>Abonnement mensuel</h3>
-          <p className="offres__note">Engagement de 3 mois, puis sans engagement.</p>
+          <h3>{ui.abonnement}</h3>
+          <p className="offres__note">{ui.engagement}</p>
           <ul className="offres__lignes">
             {offres.abonnements.map((a) => (
               <li key={a.nom}>
@@ -96,7 +106,7 @@ export function Offres() {
           </ul>
         </div>
         <div>
-          <h3>En option</h3>
+          <h3>{ui.enOption}</h3>
           <ul className="offres__lignes">
             {offres.options.map((a) => (
               <li key={a.nom}>
@@ -107,10 +117,7 @@ export function Offres() {
               </li>
             ))}
           </ul>
-          <p className="offres__note">
-            Prix fixés en FDJ. Dollar : taux officiel (1 $ = 177,721 FDJ). Euro : taux indicatif de {tauxEuroMisAJour}. Une seule personne à
-            contacter : {moi.prenom}, sur WhatsApp.
-          </p>
+          <p className="offres__note">{ui.noteTaux(tauxEuroMisAJour, moi.prenom)}</p>
         </div>
       </div>
     </div>

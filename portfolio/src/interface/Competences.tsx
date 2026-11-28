@@ -10,14 +10,15 @@ import NumberFlow from "@number-flow/react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { appareil } from "../appareil";
-import { competences, sections } from "../data";
+import { useContenu } from "../langue";
 import { defilement, surDefilement } from "../defilement";
 import { doigtCourant } from "../scene/main/poses";
 import { Titre } from "./Titre";
 
-const section = sections.find((s) => s.id === "competences")!;
 
 export function Competences() {
+  const { competences, sections } = useContenu();
+  const section = sections.find((s) => s.id === "competences")!;
   const [doigt, setDoigt] = useState(0);
 
   // On relit l'avancée après chaque mise à jour du défilement (la même valeur que la main 3D) ;

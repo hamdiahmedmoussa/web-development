@@ -10,6 +10,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { appareil } from "../appareil";
 import { devises } from "../data";
+import { useContenu } from "../langue";
 
 export type CodeDevise = (typeof devises)[number]["code"];
 
@@ -49,6 +50,7 @@ function Gerbe() {
 
 export function Devise({ valeur, changer }: { valeur: CodeDevise; changer: (c: CodeDevise) => void }) {
   // Chaque changement crée une nouvelle gerbe (la clé change, Motion la rejoue).
+  const { ui } = useContenu();
   const [gerbe, setGerbe] = useState(0);
   const boutons = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -69,7 +71,7 @@ export function Devise({ valeur, changer }: { valeur: CodeDevise; changer: (c: C
   }
 
   return (
-    <div className="devise" role="radiogroup" aria-label="Devise des prix" onKeyDown={auClavier}>
+    <div className="devise" role="radiogroup" aria-label={ui.deviseAria} onKeyDown={auClavier}>
       {devises.map((d, i) => {
         const actif = d.code === valeur;
         return (

@@ -4,9 +4,10 @@
   et quand il existe, le projet qui le montre (chaque promesse a sa preuve).
 */
 import { Link } from "react-router";
-import { projets, services } from "../data";
+import { useContenu } from "../langue";
 
 export function Services() {
+  const { projets, services, ui } = useContenu();
   return (
     <ol className="services">
       {services.map((s) => {
@@ -17,7 +18,7 @@ export function Services() {
             <p>{s.detail}</p>
             {exemple && (
               <Link className="service__exemple" to={`/projets/${exemple.id}`}>
-                Exemple : {exemple.nom}
+                {ui.exemple} {exemple.nom}
               </Link>
             )}
           </li>

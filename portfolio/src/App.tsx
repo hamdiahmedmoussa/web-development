@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router";
 import { appareil } from "./appareil";
-import { moi, sections } from "./data";
+import { useContenu } from "./langue";
 import { demarrerDefilement } from "./defilement";
 import { Competences } from "./interface/Competences";
 import { Entete } from "./interface/Entete";
@@ -20,8 +20,14 @@ import { Scene } from "./scene/Scene";
 
 export default function App() {
   // Retour depuis une page projet (« /#projets ») : on ne refait pas attendre l'intro.
+  const { moi, sections, ui } = useContenu();
   const { hash } = useLocation();
   // L'interface (menu, sous-titre) apparaît quand « HAMDI » est formé.
+  // Le titre de l'onglet (il change sur les pages projets).
+  useEffect(() => {
+    document.title = ui.titrePage;
+  }, [ui]);
+
   const [introFinie, setIntroFinie] = useState(appareil.mouvementReduit || hash !== "");
 
   useEffect(() => demarrerDefilement(appareil.mouvementReduit), []);
@@ -49,9 +55,9 @@ export default function App() {
       <main>
         {/* Accueil : le nom en particules est dans la scène 3D, derrière ce bloc. */}
         <section id="accueil" className={`accueil ${introFinie ? "est-visible" : ""}`}>
-          <h1 className="sr-only">{moi.prenom}, portfolio</h1>
+          <h1 className="sr-only">{ui.h1}</h1>
           <p className="accueil-sous-titre">
-            {moi.sousTitre.map((ligne) => (
+            {moi.sousTitre.map((ligne: string) => (
               <span key={ligne}>{ligne}</span>
             ))}
           </p>

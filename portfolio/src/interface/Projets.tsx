@@ -10,15 +10,15 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { appareil } from "../appareil";
-import { details, projets, sections } from "../data";
+import * as donnees from "../data";
+import { useContenu } from "../langue";
 import { defilement, surDefilement } from "../defilement";
 import { Titre } from "./Titre";
 
-const section = sections.find((s) => s.id === "projets")!;
 
 /** Quel projet (0 à 4) selon l'avancée : chaque projet occupe la même part du défilement. */
 function projetCourant(avance: number) {
-  return Math.min(projets.length - 1, Math.floor(avance * projets.length));
+  return Math.min(donnees.projets.length - 1, Math.floor(avance * donnees.projets.length));
 }
 
 /** Défile jusqu'au projet n (pour la liste du bas). */
@@ -26,11 +26,13 @@ function allerAuProjet(n: number) {
   const el = document.getElementById("projets");
   if (!el) return;
   const haut = el.getBoundingClientRect().top + window.scrollY;
-  const pas = (el.offsetHeight - window.innerHeight) / projets.length;
+  const pas = (el.offsetHeight - window.innerHeight) / donnees.projets.length;
   window.scrollTo({ top: haut + pas * (n + 0.5), behavior: appareil.mouvementReduit ? "auto" : "smooth" });
 }
 
 export function Projets() {
+  const { details, projets, sections, ui } = useContenu();
+  const section = sections.find((s) => s.id === "projets")!;
   const [n, setN] = useState(0);
   useEffect(() => {
     const mettreAJour = () => setN(projetCourant(defilement.projets.avance));
@@ -56,7 +58,7 @@ export function Projets() {
       <div className="vitrine__plateau">
         <AnimatePresence mode="wait" initial={false}>
           <motion.figure key={p.id} className="vitrine__carte" {...apparition}>
-            <img src={p.image} alt={`Page d’accueil du site ${p.nom}`} width={1200} height={750} decoding="async" />
+            <img src={p.image} alt={ui.altCapture(p.nom)} width={1200} height={750} decoding="async" />
             <figcaption>
               <strong>{d.chiffre.valeur}</strong>
               <span>{d.chiffre.libelle}</span>
@@ -69,7 +71,7 @@ export function Projets() {
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={p.id} {...apparition}>
             <p className="mono vitrine__nature">
-              {p.nature === "concept" ? "Projet concept : le commerce est inventé" : "Maquette pour un vrai commerce"}
+              {p.nature === "concept" ? ui.natureConcept : ui.natureVrai}
             </p>
             <h3>{p.nom}</h3>
             <p className="vitrine__metier">{p.metier}</p>
@@ -81,11 +83,11 @@ export function Projets() {
             </ul>
             <div className="projet-actions">
               <Link className="projet-lien" to={`/projets/${p.id}`}>
-                Voir le projet
+                {ui.voirProjet}
               </Link>
               {p.lien && (
                 <a className="projet-lien projet-lien--discret" href={p.lien} target="_blank" rel="noopener noreferrer">
-                  Site en ligne
+                  {ui.siteEnLigne}
                 </a>
               )}
             </div>
@@ -93,7 +95,7 @@ export function Projets() {
         </AnimatePresence>
       </div>
 
-      <ol className="vitrine__liste" aria-label="Tous les projets">
+      <ol className="vitrine__liste" aria-label={ui.tousLesProjets}>
         {projets.map((x, i) => (
           <li key={x.id}>
             <button type="button" aria-current={i === n ? "true" : undefined} onClick={() => allerAuProjet(i)}>

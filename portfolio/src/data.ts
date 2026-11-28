@@ -290,7 +290,7 @@ export const devises = [
   { code: "EUR", symbole: "€", parFdj: 206 },
   { code: "USD", symbole: "$", parFdj: 177.721 },
 ] as const;
-export const tauxEuroMisAJour = "novembre 2026";
+export const tauxEuroMisAJour: string = "novembre 2026";
 
 /**
  * CE QUE JE FAIS (section « Services »)
@@ -355,3 +355,70 @@ export const parcours = [
   },
   { quand: "Avril – mai 2027", titre: "Premier stage", lieu: "À venir", detail: "", avenir: true },
 ];
+
+/**
+ * LES PETITS TEXTES DE L'INTERFACE (boutons, étiquettes, textes pour lecteurs d'écran).
+ * La version anglaise est dans data.en.ts, avec exactement les mêmes clés.
+ */
+export const ui = {
+  titrePage: "Hamdi · Portfolio",
+  h1: "Hamdi, portfolio",
+  retourHaut: "Hamdi, retour en haut",
+  sectionsAria: "Sections",
+  langueAria: "Langue du site",
+  // Projets
+  natureConcept: "Projet concept : le commerce est inventé",
+  natureVrai: "Maquette pour un vrai commerce",
+  altCapture: (nom: string) => `Page d'accueil du site ${nom}`,
+  voirProjet: "Voir le projet",
+  siteEnLigne: "Site en ligne",
+  tousLesProjets: "Tous les projets",
+  exemple: "Exemple :",
+  // Prix
+  conseillee: "Celle que je conseille aux commerces",
+  prixNormal: "prix normal",
+  pret: (delai: string) => `Prêt en ${delai} après réception de vos photos`,
+  abonnement: "Abonnement mensuel",
+  engagement: "Engagement de 3 mois, puis sans engagement.",
+  enOption: "En option",
+  noteTaux: (date: string, prenom: string) =>
+    `Prix fixés en FDJ. Dollar : taux officiel (1 $ = 177,721 FDJ). Euro : taux indicatif de ${date}. Une seule personne à contacter : ${prenom}, sur WhatsApp.`,
+  deviseAria: "Devise des prix",
+  // Parcours
+  enCours: "en cours",
+  // Contact
+  contactPhrase:
+    "Vous avez un commerce ou une activité ? Dites-moi ce que vous vendez : je vous réponds dans la journée, avec la formule qui vous convient.",
+  contactMessage: "Bonjour Hamdi, j'ai vu votre portfolio. J'ai une activité et je voudrais un site : ",
+  contactBouton: "Écrire sur WhatsApp",
+  contactAppeler: "ou appeler le",
+  // Pied de page
+  faitMain: (ville: string, annee: number) => `Fait à la main, à ${ville}, en ${annee}.`,
+  retourEnHaut: "Retour en haut",
+  // Pages projets
+  projet: {
+    apercu: "Aperçu",
+    fonctionnalites: "Fonctionnalités",
+    stack: "Stack technique",
+    verifie: "Ce qui est vérifié",
+    code: "Code source",
+    demo: "Démo",
+    natureConcept: "Projet concept",
+    natureVrai: "Vrai commerce",
+    titre: (nom: string) => `${nom} · Projet de Hamdi`,
+    introuvable: "Ce projet n’existe pas.",
+    introuvableTitre: "Projet introuvable",
+    retourPortfolio: "Retour au portfolio",
+    themeClair: "Thème clair",
+    themeSombre: "Thème sombre",
+    changerTheme: "Changer de thème",
+    codePublic: "Le code est public, dans ce dossier de mon dépôt GitHub :",
+    voirCode: "Voir le code sur GitHub",
+    ouvrirSite: "Ouvrir le site en ligne",
+    pasEnLigne: "Pas encore en ligne. Le site tourne en local avec npm run dev, dans ce dossier :",
+    sectionsAria: "Sections du projet",
+    navAria: (nom: string) => `Navigation du projet ${nom}`,
+    replier: "Replier la barre",
+    deplier: "Déplier la barre",
+  },
+};

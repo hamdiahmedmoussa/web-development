@@ -6,9 +6,10 @@
 import { motion, useScroll } from "motion/react";
 import { useRef } from "react";
 import { appareil } from "../appareil";
-import { etapes } from "../data";
+import { useContenu } from "../langue";
 
 export function Process() {
+  const { etapes } = useContenu();
   const liste = useRef<HTMLOListElement>(null);
   // 0 quand le haut de la liste passe au milieu de l'écran, 1 quand son bas y passe.
   const { scrollYProgress } = useScroll({ target: liste, offset: ["start 60%", "end 60%"] });

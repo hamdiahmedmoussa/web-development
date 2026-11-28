@@ -6,12 +6,14 @@
 */
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
-import { details, projets } from "../data";
+import { useContenu } from "../langue";
 import { BarreIncurvee, FormeBarre, type Element } from "./BarreIncurvee";
 
 const DEPOT = "https://github.com/hamdiahmedmoussa/web-development/tree/claude/bonsoir-dfiqdz";
 
 export function PageProjet() {
+  const { details, projets, ui } = useContenu();
+  const t = ui.projet;
   const { id = "" } = useParams();
   const projet = projets.find((p) => p.id === id);
   const detail = details[id];
@@ -22,24 +24,24 @@ export function PageProjet() {
     () =>
       detail
         ? [
-            { id: "apercu", libelle: "Aperçu", icone: "apercu" },
+            { id: "apercu", libelle: t.apercu, icone: "apercu" },
             {
-              id: "fonctionnalites", libelle: "Fonctionnalités", icone: "fonctions",
+              id: "fonctionnalites", libelle: t.fonctionnalites, icone: "fonctions",
               enfants: detail.fonctionnalites.map((f, i) => ({ id: `fonction-${i + 1}`, libelle: f.titre })),
             },
-            { id: "stack", libelle: "Stack technique", icone: "stack" },
-            { id: "resultats", libelle: "Ce qui est vérifié", icone: "resultats" },
-            { id: "code", libelle: "Code source", icone: "code" },
-            { id: "demo", libelle: "Démo", icone: "demo" },
+            { id: "stack", libelle: t.stack, icone: "stack" },
+            { id: "resultats", libelle: t.verifie, icone: "resultats" },
+            { id: "code", libelle: t.code, icone: "code" },
+            { id: "demo", libelle: t.demo, icone: "demo" },
           ]
         : [],
-    [detail],
+    [detail, t],
   );
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = projet ? `${projet.nom} · Projet de Hamdi` : "Projet introuvable";
-  }, [projet]);
+    document.title = projet ? t.titre(projet.nom) : t.introuvableTitre;
+  }, [projet, t]);
 
   // Scroll spy : la section qui traverse le haut du tiers de l'écran devient active.
   useEffect(() => {
@@ -56,8 +58,8 @@ export function PageProjet() {
   if (!projet || !detail) {
     return (
       <main className="page-projet introuvable">
-        <h1>Ce projet n’existe pas.</h1>
-        <Link to="/#projets">Retour au portfolio</Link>
+        <h1>{t.introuvable}</h1>
+        <Link to="/#projets">{t.retourPortfolio}</Link>
       </main>
     );
   }
@@ -69,7 +71,7 @@ export function PageProjet() {
     bloc.scrollIntoView({ behavior: doux ? "smooth" : "auto", block: "start" });
   };
 
-  const nature = projet.nature === "concept" ? "Projet concept" : "Vrai commerce";
+  const nature = projet.nature === "concept" ? t.natureConcept : t.natureVrai;
 
   return (
     <div className={`page-projet theme-${theme} ${detail.barre ? "avec-barre" : "plein-ecran"}`}>
@@ -77,6 +79,7 @@ export function PageProjet() {
       {detail.barre ? (
         <BarreIncurvee
           projet={projet.nom}
+          textes={t}
           nature={nature}
           chiffre={detail.chiffre}
           elements={elements}
@@ -87,9 +90,9 @@ export function PageProjet() {
         />
       ) : (
         <header className="projet-entete">
-          <Link to="/#projets">← Retour au portfolio</Link>
+          <Link to="/#projets">← {t.retourPortfolio}</Link>
           <button type="button" onClick={() => setTheme((t) => (t === "sombre" ? "clair" : "sombre"))}>
-            {theme === "sombre" ? "Thème clair" : "Thème sombre"}
+            {theme === "sombre" ? t.themeClair : t.themeSombre}
           </button>
         </header>
       )}
@@ -100,12 +103,12 @@ export function PageProjet() {
           <h1>{projet.nom}</h1>
           <p className="projet-lead">{projet.resume}</p>
           <figure>
-            <img src={projet.image} alt={`Page d’accueil du site ${projet.nom}`} width={1200} height={750} />
+            <img src={projet.image} alt={ui.altCapture(projet.nom)} width={1200} height={750} />
           </figure>
         </section>
 
         <section id="fonctionnalites" data-section>
-          <h2>Fonctionnalités</h2>
+          <h2>{t.fonctionnalites}</h2>
           <ol className="fonctions">
             {detail.fonctionnalites.map((f, i) => (
               <li key={f.titre} id={`fonction-${i + 1}`} data-section>
@@ -118,28 +121,28 @@ export function PageProjet() {
         </section>
 
         <section id="stack" data-section>
-          <h2>Stack technique</h2>
+          <h2>{t.stack}</h2>
           <ul className="puces-stack">{detail.stack.map((s) => <li key={s}>{s}</li>)}</ul>
         </section>
 
         <section id="resultats" data-section>
-          <h2>Ce qui est vérifié</h2>
+          <h2>{t.verifie}</h2>
           <p className="grand-chiffre"><b>{detail.chiffre.valeur}</b> {detail.chiffre.libelle}</p>
           <ul className="verifie">{detail.verifie.map((v) => <li key={v}>{v}</li>)}</ul>
         </section>
 
         <section id="code" data-section>
-          <h2>Code source</h2>
-          <p>Le code est public, dans le dossier <code>{detail.dossier}/</code> de mon dépôt GitHub.</p>
-          <a className="bouton-or" href={`${DEPOT}/${detail.dossier}`} target="_blank" rel="noopener noreferrer">Voir le code sur GitHub</a>
+          <h2>{t.code}</h2>
+          <p>{t.codePublic} <code>{detail.dossier}/</code></p>
+          <a className="bouton-or" href={`${DEPOT}/${detail.dossier}`} target="_blank" rel="noopener noreferrer">{t.voirCode}</a>
         </section>
 
         <section id="demo" data-section>
-          <h2>Démo</h2>
+          <h2>{t.demo}</h2>
           {projet.lien ? (
-            <a className="bouton-or" href={projet.lien} target="_blank" rel="noopener noreferrer">Ouvrir le site en ligne</a>
+            <a className="bouton-or" href={projet.lien} target="_blank" rel="noopener noreferrer">{t.ouvrirSite}</a>
           ) : (
-            <p>Pas encore en ligne. Le site tourne en local avec <code>npm run dev</code> dans le dossier <code>{detail.dossier}/</code>.</p>
+            <p>{t.pasEnLigne} <code>{detail.dossier}/</code></p>
           )}
         </section>
       </main>

@@ -100,3 +100,54 @@ a {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Le bouton FR / EN, en haut à droite sur toutes les pages ---------- */
+.langue {
+  position: fixed;
+  top: 18px;
+  right: var(--marge);
+  z-index: 30;
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(20, 15, 10, 0.6);
+  border: 1px solid rgba(245, 196, 81, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.langue__choix {
+  position: relative;
+  min-width: 40px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--texte-doux);
+  cursor: pointer;
+  transition: color 0.3s var(--doux);
+}
+.langue__choix[aria-checked="true"] {
+  color: var(--fond);
+}
+.langue__choix:focus-visible {
+  outline: 1px solid var(--or);
+  outline-offset: 3px;
+}
+.langue__texte {
+  position: relative;
+  z-index: 1;
+}
+.langue__curseur {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--or-degrade);
+}
+@media (max-width: 760px) {
+  .langue {
+    top: 14px;
+  }
+}

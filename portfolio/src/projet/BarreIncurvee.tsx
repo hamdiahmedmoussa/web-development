@@ -11,7 +11,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import { Link } from "react-router";
-import { moi } from "../data";
+import { moi, ui } from "../data";
 import { Icone, type NomIcone } from "./Icones";
 
 export interface Element {
@@ -24,6 +24,8 @@ export interface Element {
 
 interface Props {
   projet: string;
+  /** Les petits textes de la barre, dans la langue choisie. */
+  textes: typeof ui.projet;
   nature: string;
   chiffre: { valeur: string; libelle: string };
   elements: Element[];
@@ -61,7 +63,7 @@ function Filet({ chemin }: { chemin: string }) {
 
 const ressort = { type: "spring", stiffness: 260, damping: 30 } as const;
 
-export function BarreIncurvee({ projet, nature, chiffre, elements, actif, aller, theme, changerTheme }: Props) {
+export function BarreIncurvee({ projet, textes, nature, chiffre, elements, actif, aller, theme, changerTheme }: Props) {
   const [ouverte, setOuverte] = useState(false);
   const [accordeon, setAccordeon] = useState<string | null>(null);
   const [tiroir, setTiroir] = useState(false);
@@ -87,7 +89,7 @@ export function BarreIncurvee({ projet, nature, chiffre, elements, actif, aller,
         )}
       </div>
 
-      <nav className="barre-nav" aria-label="Sections du projet">
+      <nav className="barre-nav" aria-label={textes.sectionsAria}>
         <ul>
           {elements.map((el, i) => {
             const estActif = actif === el.id || el.enfants?.some((e) => e.id === actif);
@@ -147,13 +149,13 @@ export function BarreIncurvee({ projet, nature, chiffre, elements, actif, aller,
       </div>
 
       <div className="barre-bas">
-        <button type="button" className="barre-lien" onClick={changerTheme} title={deplie ? undefined : "Changer de thème"}>
+        <button type="button" className="barre-lien" onClick={changerTheme} title={deplie ? undefined : textes.changerTheme}>
           <Icone nom={theme === "sombre" ? "soleil" : "lune"} />
-          {deplie && <Libelle i={elements.length + 1} texte={theme === "sombre" ? "Thème clair" : "Thème sombre"} />}
+          {deplie && <Libelle i={elements.length + 1} texte={theme === "sombre" ? textes.themeClair : textes.themeSombre} />}
         </button>
-        <Link to="/#projets" className="barre-lien" title={deplie ? undefined : "Retour au portfolio"}>
+        <Link to="/#projets" className="barre-lien" title={deplie ? undefined : textes.retourPortfolio}>
           <Icone nom="retour" />
-          {deplie && <Libelle i={elements.length + 2} texte="Retour au portfolio" />}
+          {deplie && <Libelle i={elements.length + 2} texte={textes.retourPortfolio} />}
         </Link>
       </div>
     </>
@@ -169,10 +171,10 @@ export function BarreIncurvee({ projet, nature, chiffre, elements, actif, aller,
         transition={reduire ? { duration: 0 } : ressort}
         onPointerEnter={(e) => e.pointerType === "mouse" && setOuverte(true)}
         onPointerLeave={(e) => e.pointerType === "mouse" && setOuverte(false)}
-        aria-label={`Navigation du projet ${projet}`}
+        aria-label={textes.navAria(projet)}
       >
         <Filet chemin={CHEMIN_VERTICAL} />
-        <button type="button" className="barre-bouton" onClick={() => setOuverte((o) => !o)} aria-expanded={ouverte} aria-label={ouverte ? "Replier la barre" : "Déplier la barre"}>
+        <button type="button" className="barre-bouton" onClick={() => setOuverte((o) => !o)} aria-expanded={ouverte} aria-label={ouverte ? textes.replier : textes.deplier}>
           <Icone nom={ouverte ? "replier" : "deplier"} />
         </button>
         {contenu(ouverte)}
@@ -196,7 +198,7 @@ export function BarreIncurvee({ projet, nature, chiffre, elements, actif, aller,
                 animate={{ y: 0 }}
                 exit={{ y: "100%" }}
                 transition={reduire ? { duration: 0 } : ressort}
-                aria-label={`Navigation du projet ${projet}`}
+                aria-label={textes.navAria(projet)}
               >
                 <Filet chemin={CHEMIN_HORIZONTAL} />
                 {contenu(true, () => setTiroir(false))}

@@ -36,6 +36,7 @@ export function LogoParticules({ texte }: { texte: string }) {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const l = c.clientWidth;
       const h = c.clientHeight;
+      if (!l || !h) return; // zone pas encore affichée
       c.width = l * dpr;
       c.height = h * dpr;
 

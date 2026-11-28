@@ -4,9 +4,10 @@
   l'étape à venir est en pointillés. Sur ordinateur, la frise est horizontale ;
   sur téléphone, verticale.
 */
-import { parcours } from "../data";
+import { useContenu } from "../langue";
 
 export function Parcours() {
+  const { parcours, ui } = useContenu();
   return (
     <ol className="parcours">
       {parcours.map((e) => (
@@ -18,7 +19,7 @@ export function Parcours() {
           <span className="jalon__point" aria-hidden="true" />
           <p className="jalon__quand">
             {e.quand}
-            {"maintenant" in e && e.maintenant && <span> · en cours</span>}
+            {"maintenant" in e && e.maintenant && <span> · {ui.enCours}</span>}
           </p>
           <h3>{e.titre}</h3>
           <p className="jalon__lieu">{e.lieu}</p>

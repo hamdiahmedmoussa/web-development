@@ -5,15 +5,16 @@
   pour que le logo reste devant le texte. Le lien ramène en haut de la page.
   Le menu est dans la barre incurvée (Rail.tsx).
 */
-import { intro, moi } from "../data";
+import { useContenu } from "../langue";
 import { LogoParticules } from "./LogoParticules";
 
 export function Entete({ visible }: { visible: boolean }) {
+  const { intro, ui } = useContenu();
   return (
     <header className={`entete ${visible ? "est-visible" : ""}`}>
       <a href="#accueil" className="logo">
         <LogoParticules texte={intro.mot2} />
-        <span className="sr-only">{moi.prenom}, retour en haut</span>
+        <span className="sr-only">{ui.retourHaut}</span>
       </a>
     </header>
   );
