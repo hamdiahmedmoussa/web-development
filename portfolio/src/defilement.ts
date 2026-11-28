@@ -7,18 +7,25 @@
 */
 import Lenis from "lenis";
 
+/** Où en est une section « collée » à l'écran (chaque valeur va de 0 à 1). */
+export interface Avancee {
+  /** La section arrive : 0 quand son haut touche le bas de l'écran, 1 quand il touche le haut. */
+  entree: number;
+  /** Le défilement à l'intérieur de la section. */
+  avance: number;
+  /** La section s'en va : 0 quand son bas touche le bas de l'écran, 1 quand il touche le haut. */
+  sortie: number;
+}
+
+const zero = (): Avancee => ({ entree: 0, avance: 0, sortie: 0 });
+
 export const defilement = {
   /** 0 en haut de la page, 1 tout en bas. */
   progression: 0,
-  /** La section « boîte à outils », où la main compte (chaque valeur va de 0 à 1). */
-  competences: {
-    /** La section arrive : 0 quand son haut touche le bas de l'écran, 1 quand il touche le haut. */
-    entree: 0,
-    /** Le défilement à l'intérieur de la section (la main compte de 1 à 5). */
-    avance: 0,
-    /** La section s'en va : 0 quand son bas touche le bas de l'écran, 1 quand il touche le haut. */
-    sortie: 0,
-  },
+  /** « La boîte à outils » : la main compte. */
+  competences: zero(),
+  /** « Projets choisis » : la main présente chaque projet. */
+  projets: zero(),
 };
 
 /** Fonctions appelées après chaque mise à jour du défilement (pour l'interface React). */
@@ -32,12 +39,11 @@ export function surDefilement(f: () => void): () => void {
 
 const borne = (v: number) => Math.min(1, Math.max(0, v));
 
-function mettreAJourCompetences() {
-  const el = document.getElementById("competences");
+function suivre(id: string, c: Avancee) {
+  const el = document.getElementById(id);
   if (!el) return;
   const r = el.getBoundingClientRect();
   const h = window.innerHeight;
-  const c = defilement.competences;
   c.entree = borne((h - r.top) / h);
   c.avance = borne(-r.top / Math.max(1, r.height - h));
   c.sortie = borne((h - r.bottom) / h);
@@ -51,7 +57,8 @@ function mettreAJour(y: number) {
   defilement.progression = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
   // La barre fine sur le bord droit lit cette variable CSS.
   document.documentElement.style.setProperty("--progression", String(defilement.progression));
-  mettreAJourCompetences();
+  suivre("competences", defilement.competences);
+  suivre("projets", defilement.projets);
   abonnes.forEach((f) => f());
 }
 

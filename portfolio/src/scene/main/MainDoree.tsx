@@ -23,6 +23,8 @@ export const REGLAGE_MAIN = {
   accueil: {
     position: [4.5, -0.35, 4.2] as [number, number, number],
     echelle: 22,
+    /** Sur téléphone, le nom est plus petit : la main se met sous le nom, un peu à droite. */
+    telephone: { position: [1.3, -0.1, 6] as [number, number, number], echelle: 12 },
     // Le modèle est livré doigts vers le bas, paume sur le côté : demi-tour (Z) puis quart de tour (Y)
     // = doigts vers le ciel, dos de la main face à nous, légèrement de trois quarts.
     rotation: [0, Math.PI / 2 - 0.35, Math.PI] as [number, number, number],
@@ -33,7 +35,30 @@ export const REGLAGE_MAIN = {
     telephone: { position: [0, -0.2, -7] as [number, number, number], echelle: 12 },
     rotation: [0.05, Math.PI / 2 - 0.12, Math.PI] as [number, number, number],
   },
+  /** Pendant les projets : la main tendue en plateau, sous la carte du projet (à gauche ; en haut sur téléphone). */
+  projets: {
+    ordinateur: { position: [-2.75, -1.2, -7] as [number, number, number], echelle: 15 },
+    telephone: { position: [-0.55, -0.35, -7] as [number, number, number], echelle: 10 },
+    /** Direction de la paume et des doigts, vues depuis la caméra (x : droite, y : haut, z : vers nous). */
+    paume: [0.0, 0.8, 0.6] as [number, number, number],
+    doigts: [1, 0.1, -0.45] as [number, number, number],
+  },
 };
+
+/**
+ * Orientation à partir de deux directions voulues (vues de la caméra).
+ * Dans le modèle : la paume regarde vers -X, les doigts vers -Y.
+ */
+function orientation(paume: [number, number, number], doigts: [number, number, number]) {
+  const p = new THREE.Vector3(...paume).normalize();
+  // Les doigts doivent être perpendiculaires à la paume : on retire la partie parallèle.
+  const d = new THREE.Vector3(...doigts);
+  d.sub(p.clone().multiplyScalar(d.dot(p))).normalize();
+  const x = p.clone().negate();
+  const y = d.clone().negate();
+  const z = new THREE.Vector3().crossVectors(x, y);
+  return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
+}
 
 /** Combien la main a quitté le décor pour la section « boîte à outils » (0 = accueil, 1 = devant la caméra). */
 function presenceCompte() {
@@ -111,9 +136,13 @@ export function MainDoree() {
     () => ({
       posAccueil: new THREE.Vector3(...r.accueil.position),
       rotAccueil: new THREE.Quaternion().setFromEuler(new THREE.Euler(...r.accueil.rotation)),
+      posAccueilTel: new THREE.Vector3(...r.accueil.telephone.position),
       rotCompte: new THREE.Quaternion().setFromEuler(new THREE.Euler(...r.compte.rotation)),
+      rotProjets: orientation(r.projets.paume, r.projets.doigts),
       pos: new THREE.Vector3(),
       rot: new THREE.Quaternion(),
+      pos2: new THREE.Vector3(),
+      rot2: new THREE.Quaternion(),
       derriere: new THREE.Vector3(),
     }),
     [r],
@@ -123,18 +152,31 @@ export function MainDoree() {
   useFrame(({ camera, size }) => {
     const g = groupe.current;
     if (!g) return;
+    const tel = size.width < 760;
+    const accueil = tel ? r.accueil.telephone : r.accueil;
+    const compte = tel ? r.compte.telephone : r.compte.ordinateur;
+    const projets = tel ? r.projets.telephone : r.projets.ordinateur;
     const k = presenceCompte();
-    const reglage = size.width < 760 ? r.compte.telephone : r.compte.ordinateur;
+    const kp = lisse(defilement.projets.entree);
 
-    // Place devant la caméra ; à la sortie de la section, la main descend hors de l'écran.
-    const descente = lisse(defilement.competences.sortie) * 6;
-    fixe.pos.set(reglage.position[0], reglage.position[1] - descente, reglage.position[2]);
-    fixe.pos.applyQuaternion(camera.quaternion).add(camera.position);
+    // 1. De l'accueil (dans le décor) à la place du compte (devant la caméra).
+    fixe.pos.set(...compte.position).applyQuaternion(camera.quaternion).add(camera.position);
     fixe.rot.copy(camera.quaternion).multiply(fixe.rotCompte);
-
-    g.position.lerpVectors(fixe.posAccueil, fixe.pos, k);
+    g.position.lerpVectors(tel ? fixe.posAccueilTel : fixe.posAccueil, fixe.pos, k);
     g.quaternion.slerpQuaternions(fixe.rotAccueil, fixe.rot, k);
-    g.scale.setScalar(r.accueil.echelle + (reglage.echelle - r.accueil.echelle) * k);
+    let echelle = accueil.echelle + (compte.echelle - accueil.echelle) * k;
+
+    // 2. Du compte au plateau des projets ; à la fin des projets, la main descend hors de l'écran.
+    if (kp > 0) {
+      const descente = lisse(defilement.projets.sortie) * 7;
+      fixe.pos2.set(projets.position[0], projets.position[1] - descente, projets.position[2]);
+      fixe.pos2.applyQuaternion(camera.quaternion).add(camera.position);
+      fixe.rot2.copy(camera.quaternion).multiply(fixe.rotProjets);
+      g.position.lerp(fixe.pos2, kp);
+      g.quaternion.slerp(fixe.rot2, kp);
+      echelle += (projets.echelle - echelle) * kp;
+    }
+    g.scale.setScalar(echelle);
 
     // La lumière de contour ambre reste derrière la main, en haut à gauche (vu de la caméra).
     if (contour.current) {

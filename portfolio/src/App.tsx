@@ -54,16 +54,16 @@ export default function App() {
           <p className="accueil-defiler mono">Défiler</p>
         </section>
 
-        {/* Les sections : la boîte à outils (la main qui compte) a sa propre mise en page. */}
+        {/* Les sections : la boîte à outils et les projets ont leur propre mise en page (avec la main). */}
         {sections.map((s) =>
-          s.id === "competences" ? (
-            <section key={s.id} id={s.id} className="section-compte">
-              <Competences />
+          s.id === "competences" || s.id === "projets" ? (
+            // Sections « collées » : un écran de défilement par doigt ou par projet.
+            <section key={s.id} id={s.id} className="section-collee">
+              {s.id === "competences" ? <Competences /> : <Projets />}
             </section>
           ) : (
             <section key={s.id} id={s.id} className="section">
               <Titre numero={s.numero} titre={s.titre} italique={s.italique} />
-              {s.id === "projets" && <Projets />}
             </section>
           ),
         )}

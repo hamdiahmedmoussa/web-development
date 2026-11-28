@@ -1,155 +1,230 @@
 /*
-  SECTION PROJETS : panneaux de verre sous projecteur
-  Verre dépoli (flou de ce qu'il y a derrière), un filet clair en haut comme une lumière
-  qui tombe dessus, et l'or pâle du portfolio pour les petits repères.
+  LES PROJETS : LA VITRINE TENUE PAR LA MAIN
+  Ordinateur : titre en haut ; à gauche la carte du projet, qui flotte au-dessus de la main 3D ;
+  à droite le texte ; en bas la liste de tous les projets.
+  Téléphone : titre, carte, main (au milieu), puis le nom et les boutons en bas.
 */
-.projets {
-  list-style: none;
-  margin: 56px 0 0;
-  padding: 0;
+.vitrine {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
   display: grid;
-  gap: 28px;
-  max-width: 1180px;
+  grid-template-columns: minmax(300px, 0.9fr) minmax(320px, 1fr);
+  grid-template-rows: auto 1fr auto;
+  gap: 20px 56px;
+  padding: 96px calc(var(--marge) + 74px) 40px var(--marge);
+}
+.vitrine .titre {
+  grid-column: 1 / -1;
 }
 
-.projet {
-  position: relative;
-  display: grid;
-  gap: 22px;
-  padding: 18px;
-  border: 1px solid var(--trait);
-  border-radius: 14px;
-  background: linear-gradient(180deg, rgba(255, 246, 221, 0.07), rgba(255, 255, 255, 0.02) 35%), rgba(13, 15, 22, 0.55);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+/* La carte au-dessus de la paume : elle flotte doucement (respiration de 6 s). */
+.vitrine__plateau {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  justify-self: center;
+  width: min(100%, 380px);
+  margin-top: 8px;
+  perspective: 900px;
 }
-
-/* Le « projecteur » : un filet de lumière dorée sur le bord haut du verre. */
-.projet::before {
-  content: "";
-  position: absolute;
-  inset: -1px 12% auto;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--or), transparent);
-  opacity: 0.7;
-}
-
-.projet-image {
+.vitrine__carte {
+  margin: 0;
+  border-radius: 16px;
   overflow: hidden;
-  border-radius: 8px;
-  border: 1px solid var(--trait);
-  background: var(--fond-haut);
+  background: rgba(20, 15, 10, 0.6);
+  border: 1px solid rgba(245, 196, 81, 0.35);
+  box-shadow:
+    0 30px 60px -20px rgba(0, 0, 0, 0.8),
+    0 0 60px -10px rgba(255, 157, 61, 0.35);
+  transform: rotateX(8deg);
+  animation: flotter 6s ease-in-out infinite;
 }
-
-.projet-image img {
+@keyframes flotter {
+  50% {
+    translate: 0 -8px;
+  }
+}
+.vitrine__carte img {
   display: block;
   width: 100%;
   height: auto;
-  transition: transform 0.8s var(--doux);
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.vitrine__carte figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 16px;
+  border-top: 1px solid rgba(245, 196, 81, 0.25);
+  background: linear-gradient(160deg, rgba(255, 231, 163, 0.08), rgba(20, 15, 10, 0.7));
+}
+.vitrine__carte strong {
+  flex: none;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  background: var(--or-degrade);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.vitrine__carte figcaption span {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--brume);
 }
 
-.projet:hover .projet-image img {
-  transform: scale(1.02);
+/* Le texte du projet, à droite */
+.vitrine__texte {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
+  max-width: 520px;
 }
-
-.projet-texte .mono {
+.vitrine__nature {
+  margin: 0 0 10px;
+  font-size: 11px;
+  color: var(--or);
+}
+.vitrine__texte h3 {
+  margin: 0;
+  font-size: clamp(36px, 4.4vw, 60px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.vitrine__metier {
+  margin: 8px 0 16px;
+  color: var(--texte-doux);
+}
+.vitrine__resume {
+  margin: 0 0 14px;
+  color: var(--brume);
+}
+.vitrine__points {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--texte-doux);
+}
+.vitrine__points li::before {
+  content: "— ";
   color: var(--or);
 }
 
-.projet h3 {
-  margin: 10px 0 0;
-  font-family: var(--serif);
-  font-weight: 750;
-  letter-spacing: -0.03em;
-  font-size: clamp(34px, 4vw, 48px);
-  line-height: 1;
-}
-
-.projet-metier {
-  margin: 6px 0 0;
-  color: var(--texte-doux);
-}
-
-.projet-resume {
-  margin: 16px 0 0;
-  max-width: 52ch;
-}
-
-.projet ul {
-  list-style: none;
-  margin: 16px 0 0;
+/* La liste de tous les projets, en bas : un clic fait défiler jusqu'au projet. */
+.vitrine__liste {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 0;
   padding: 0;
-  display: grid;
-  gap: 6px;
-  font-size: 15px;
-  color: #c9c5bc;
+  list-style: none;
+}
+.vitrine__liste button {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--texte-doux);
+  cursor: pointer;
+  transition: color 0.4s var(--doux);
+}
+.vitrine__liste button:hover,
+.vitrine__liste button[aria-current="true"] {
+  color: var(--or);
+}
+.vitrine__liste button:focus-visible {
+  outline: 1px solid var(--or);
+  outline-offset: 4px;
 }
 
-.projet ul li {
-  position: relative;
-  padding-left: 18px;
-}
-
-.projet ul li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.75em;
-  width: 8px;
-  height: 1px;
-  background: var(--or);
-}
-
-.projet-lien {
-  display: inline-block;
-  margin-top: 22px;
-  padding: 12px 18px;
-  border: 1px solid var(--or);
-  border-radius: 999px;
-  color: var(--or-vif);
-  text-decoration: none;
-}
-
-.projet-lien:hover {
-  background: var(--or);
-  color: var(--fond);
-}
-
-.projet-bientot {
-  margin-top: 22px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .projet-image img {
-    transition: none;
-  }
-}
-
-@media (min-width: 960px) {
-  .projet {
-    grid-template-columns: 1.35fr 1fr;
-    align-items: center;
-    gap: 40px;
-    padding: 24px;
-  }
-  /* Un projet sur deux : l'image passe à droite, pour donner du rythme. */
-  .projet:nth-child(even) .projet-image {
-    order: 2;
-  }
-}
-
+/* Boutons « Voir le projet » et « Site en ligne » */
 .projet-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 22px;
 }
-
-.projet-actions .projet-lien {
-  margin-top: 0;
+.projet-lien {
+  display: inline-block;
+  padding: 12px 18px;
+  border: 1px solid var(--or);
+  border-radius: 999px;
+  color: var(--or-vif);
+  text-decoration: none;
+  transition:
+    background 0.3s var(--doux),
+    color 0.3s var(--doux);
 }
-
+.projet-lien:hover {
+  background: var(--or);
+  color: var(--fond);
+}
 .projet-lien--discret {
   border-color: var(--trait);
   color: var(--texte);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vitrine__carte {
+    animation: none;
+  }
+}
+
+/* Téléphone : tout en colonne ; le résumé et les points restent sur la page du projet. */
+@media (max-width: 760px) {
+  .vitrine {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 12px;
+    padding: 84px var(--marge) 96px;
+  }
+  .vitrine__plateau {
+    grid-row: 2;
+    width: min(78%, 300px);
+    margin-top: 0;
+  }
+  .vitrine__carte strong {
+    font-size: 30px;
+  }
+  .vitrine__carte figcaption {
+    padding: 10px 12px;
+  }
+  .vitrine__texte {
+    grid-column: 1;
+    grid-row: 4;
+    align-self: end;
+  }
+  .vitrine__resume,
+  .vitrine__points {
+    display: none;
+  }
+  .vitrine__texte h3 {
+    font-size: 34px;
+  }
+  .vitrine__metier {
+    margin-bottom: 0;
+    font-size: 14px;
+  }
+  .projet-actions {
+    margin-top: 12px;
+  }
+  .projet-lien {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+  .vitrine__liste {
+    display: none;
+  }
 }

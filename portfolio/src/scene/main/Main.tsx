@@ -15,10 +15,10 @@ import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { appareil } from "../../appareil";
+import { defilement } from "../../defilement";
 import { horloge, lisse } from "../horloge";
 import { FIN_INTRO } from "../MotEnParticules";
-import { defilement } from "../../defilement";
-import { DOIGTS, poseDuCompte, type Doigt } from "./poses";
+import { DOIGTS, POSES, melanger, poseDuCompte, type Doigt } from "./poses";
 
 const FICHIER = "/models/main-droite.glb";
 
@@ -97,8 +97,9 @@ export function Main() {
 
   useFrame((etat) => {
     const { pos, rot, R, v } = travail;
-    // La pose suit le défilement : index seul à l'accueil, puis la main compte jusqu'à 5.
-    const pose = poseDuCompte(defilement.competences.avance);
+    // La pose suit le défilement : index seul à l'accueil, puis la main compte jusqu'à 5,
+    // puis elle s'ouvre en plateau pour présenter les projets.
+    const pose = melanger(poseDuCompte(defilement.competences.avance), POSES.presente, lisse(defilement.projets.entree));
     for (const [doigt, c] of chaines) {
       const n = c.os.length;
       for (let i = 0; i < n; i++) {

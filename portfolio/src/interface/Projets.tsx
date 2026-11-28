@@ -1,39 +1,108 @@
-import { Link } from "react-router";
-import { projets } from "../data";
-
 /*
-  LES PROJETS : des « panneaux de verre sous projecteur »
-  Chaque projet est une plaque de verre dépoli posée devant la scène 3D,
-  éclairée par le haut. Le texte dit clairement si c'est un vrai commerce
-  ou un projet concept (commerce inventé).
+  LES PROJETS : LA MAIN PRÉSENTE CHAQUE PROJET
+  Comme la boîte à outils, la section est haute (un écran par projet) et son contenu reste
+  collé à l'écran. La main en or (scène 3D) s'ouvre en plateau, à gauche ; au-dessus d'elle
+  flotte la carte du projet (capture + un chiffre VRAI, tiré de `details`). À droite : le texte.
+  La carte et le texte changent quand on passe au projet suivant.
+  En bas, la liste de tous les projets reste accessible (clavier, lecteurs d'écran).
 */
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useState } from "react";
+import { Link } from "react-router";
+import { appareil } from "../appareil";
+import { details, projets, sections } from "../data";
+import { defilement, surDefilement } from "../defilement";
+import { Titre } from "./Titre";
+
+const section = sections.find((s) => s.id === "projets")!;
+
+/** Quel projet (0 à 4) selon l'avancée : chaque projet occupe la même part du défilement. */
+function projetCourant(avance: number) {
+  return Math.min(projets.length - 1, Math.floor(avance * projets.length));
+}
+
+/** Défile jusqu'au projet n (pour la liste du bas). */
+function allerAuProjet(n: number) {
+  const el = document.getElementById("projets");
+  if (!el) return;
+  const haut = el.getBoundingClientRect().top + window.scrollY;
+  const pas = (el.offsetHeight - window.innerHeight) / projets.length;
+  window.scrollTo({ top: haut + pas * (n + 0.5), behavior: appareil.mouvementReduit ? "auto" : "smooth" });
+}
+
 export function Projets() {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    const mettreAJour = () => setN(projetCourant(defilement.projets.avance));
+    mettreAJour();
+    return surDefilement(mettreAJour);
+  }, []);
+
+  const p = projets[n];
+  const d = details[p.id];
+  const sansMouvement = appareil.mouvementReduit;
+  const apparition = {
+    initial: sansMouvement ? false : { opacity: 0, y: 24, filter: "blur(8px)" },
+    animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+    exit: sansMouvement ? undefined : { opacity: 0, y: -18, filter: "blur(8px)" },
+    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] as const },
+  };
+
   return (
-    <ol className="projets">
-      {projets.map((p, i) => (
-        <li key={p.id} className="projet">
-          <div className="projet-image">
-            <img src={p.image} alt={`Page d’accueil du site ${p.nom}`} width={1200} height={750} loading="lazy" decoding="async" />
-          </div>
-          <div className="projet-texte">
-            <p className="mono">
-              {String(i + 1).padStart(2, "0")} · {p.nature === "concept" ? "Projet concept" : "Maquette pour un vrai commerce"}
+    <div className="vitrine">
+      <Titre numero={section.numero} titre={section.titre} italique={section.italique} />
+
+      {/* La carte posée au-dessus de la main */}
+      <div className="vitrine__plateau">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.figure key={p.id} className="vitrine__carte" {...apparition}>
+            <img src={p.image} alt={`Page d’accueil du site ${p.nom}`} width={1200} height={750} decoding="async" />
+            <figcaption>
+              <strong>{d.chiffre.valeur}</strong>
+              <span>{d.chiffre.libelle}</span>
+            </figcaption>
+          </motion.figure>
+        </AnimatePresence>
+      </div>
+
+      <div className="vitrine__texte">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div key={p.id} {...apparition}>
+            <p className="mono vitrine__nature">
+              {String(n + 1).padStart(2, "0")} / {String(projets.length).padStart(2, "0")} ·{" "}
+              {p.nature === "concept" ? "Projet concept" : "Maquette pour un vrai commerce"}
             </p>
             <h3>{p.nom}</h3>
-            <p className="projet-metier">{p.metier}</p>
-            <p className="projet-resume">{p.resume}</p>
-            <ul>
-              {p.points.map((point) => <li key={point}>{point}</li>)}
+            <p className="vitrine__metier">{p.metier}</p>
+            <p className="vitrine__resume">{p.resume}</p>
+            <ul className="vitrine__points">
+              {p.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
             </ul>
             <div className="projet-actions">
-              <Link className="projet-lien" to={`/projets/${p.id}`}>Voir le projet</Link>
+              <Link className="projet-lien" to={`/projets/${p.id}`}>
+                Voir le projet
+              </Link>
               {p.lien && (
-                <a className="projet-lien projet-lien--discret" href={p.lien} target="_blank" rel="noopener noreferrer">Site en ligne</a>
+                <a className="projet-lien projet-lien--discret" href={p.lien} target="_blank" rel="noopener noreferrer">
+                  Site en ligne
+                </a>
               )}
             </div>
-          </div>
-        </li>
-      ))}
-    </ol>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      <ol className="vitrine__liste" aria-label="Tous les projets">
+        {projets.map((x, i) => (
+          <li key={x.id}>
+            <button type="button" aria-current={i === n ? "true" : undefined} onClick={() => allerAuProjet(i)}>
+              {x.nom}
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }

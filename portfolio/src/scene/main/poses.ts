@@ -28,6 +28,11 @@ export const POSES = {
   },
   /** Main ouverte, paume vers le haut (pour les offres, plus tard). */
   ouverte: { plie: tendu, poignet: [0, 0, 0] },
+  /** La main présente un projet : paume ouverte, doigts à peine arrondis, comme un plateau. */
+  presente: {
+    plie: { thumb: 0.15, "index-finger": 0.12, "middle-finger": 0.14, "ring-finger": 0.18, "pinky-finger": 0.22 },
+    poignet: [0, 0, 0],
+  },
 } satisfies Record<string, Pose>;
 
 /** Mélange deux poses : t = 0 donne a, t = 1 donne b. */
