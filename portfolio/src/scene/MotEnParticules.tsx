@@ -12,6 +12,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { appareil, combien } from "../appareil";
 import { intro } from "../data";
+import { defilement } from "../defilement";
 import { pointsDuMot } from "./echantillonner";
 import { horloge, lisse } from "./horloge";
 
@@ -64,6 +65,7 @@ const vertexShader = /* glsl */ `
 `;
 
 const fragmentShader = /* glsl */ `
+  uniform float uVisible;
   varying float vHasard;
   varying float vEclat;
 
@@ -71,14 +73,13 @@ const fragmentShader = /* glsl */ `
     float d = length(gl_PointCoord - 0.5);
     if (d > 0.5) discard;
     float doux = smoothstep(0.5, 0.05, d);
-    // 3 particules sur 4 dorées (or pâle), 1 sur 4 argentée.
     // Or vif, ambre et quelques éclats crème : un or « actif » plutôt qu'un or pâle.
     vec3 or = vec3(0.96, 0.77, 0.32);
     vec3 ambre = vec3(1.0, 0.62, 0.24);
     vec3 creme = vec3(1.0, 0.91, 0.64);
     vec3 couleur = mix(or, ambre, step(0.55, vHasard));
     couleur = mix(couleur, creme, step(0.85, vHasard));
-    gl_FragColor = vec4(couleur * (0.75 + vEclat * 0.35), doux * vEclat * 0.6);
+    gl_FragColor = vec4(couleur * (0.75 + vEclat * 0.35), doux * vEclat * 0.6 * uVisible);
   }
 `;
 
@@ -147,6 +148,8 @@ export function MotEnParticules() {
       uPixel: { value: Math.min(window.devicePixelRatio, 1.5) * 1000 },
       uCalme: { value: appareil.mouvementReduit ? 0 : 1 },
       uEchelle: { value: 1 },
+      /** 1 = mot visible ; descend à 0 quand la section « boîte à outils » arrive (le titre prend la place). */
+      uVisible: { value: 1 },
     }),
     [],
   );
@@ -160,6 +163,8 @@ export function MotEnParticules() {
       m.uniforms.uForme1.value = lisse((t - TEMPS.debutMot1) / TEMPS.dureeMot1);
       m.uniforms.uForme2.value = lisse((t - TEMPS.debutMot2) / TEMPS.dureeMot2);
     }
+
+    m.uniforms.uVisible.value = 1 - lisse(defilement.competences.entree * 1.4);
 
     // Sur un écran étroit (téléphone), on réduit le mot pour qu'il tienne en largeur.
     if (groupe.current) {

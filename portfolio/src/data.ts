@@ -20,20 +20,48 @@ export const intro = {
   mot2: "HAMDI",
 };
 
-/** Le menu en haut à droite. Chaque « id » correspond à une section de la page. */
-export const menu = [
-  { id: "projets", label: "Projets" },
-  { id: "competences", label: "Compétences" },
-  { id: "parcours", label: "Parcours" },
-  { id: "contact", label: "Contact" },
+/** Les sections, dans l'ordre. Le numéro s'affiche devant le titre (02) et dans la barre incurvée. */
+export const sections = [
+  { id: "competences", numero: "02", titre: "La", italique: "boîte à outils", court: "Compétences" },
+  { id: "projets", numero: "03", titre: "Projets", italique: "choisis", court: "Projets" },
+  { id: "parcours", numero: "05", titre: "Le", italique: "parcours", court: "Parcours" },
+  { id: "contact", numero: "07", titre: "Construisons", italique: "quelque chose", court: "Contact" },
 ];
 
-/** Les sections, dans l'ordre. Le numéro s'affiche en petit devant le titre : (02), (03)… */
-export const sections = [
-  { id: "projets", numero: "02", titre: "Projets", italique: "choisis" },
-  { id: "competences", numero: "03", titre: "La", italique: "boîte à outils" },
-  { id: "parcours", numero: "05", titre: "Le", italique: "parcours" },
-  { id: "contact", numero: "07", titre: "Construisons", italique: "quelque chose" },
+/** La barre incurvée (bord droit) : l'accueil, puis chaque section. */
+export const menu = [{ id: "accueil", numero: "01", label: "Accueil" }, ...sections.map((s) => ({ id: s.id, numero: s.numero, label: s.court }))];
+
+/**
+ * LA MAIN QUI COMPTE (section « La boîte à outils »)
+ * En défilant, la main lève un doigt de plus pour chaque compétence (1 à 5).
+ * `preuve` : où le visiteur peut le vérifier. Rien d'inventé : si ce n'est pas encore testé, on le dit.
+ */
+export const competences = [
+  {
+    nom: "HTML & CSS",
+    detail: "Des pages pensées pour le téléphone d'abord, lisibles au clavier, légères (images en WebP).",
+    preuve: "Les 5 sites de la section Projets",
+  },
+  {
+    nom: "JavaScript & TypeScript",
+    detail: "Les calculs qui comptent pour un commerce : total du panier, créneaux libres, prix d'un séjour, ouvert ou fermé.",
+    preuve: "Calculs vérifiés par des tests automatiques",
+  },
+  {
+    nom: "React",
+    detail: "Des interfaces en composants, animées avec Motion, construites avec Vite.",
+    preuve: "Ce portfolio et les pages de commande",
+  },
+  {
+    nom: "3D dans le navigateur",
+    detail: "Three.js : la mer de nuages, les particules et cette main en or. En apprentissage.",
+    preuve: "La scène de ce portfolio",
+  },
+  {
+    nom: "Électricité & énergie",
+    detail: "Ma formation. Compteur d'énergie et suivi de panneau solaire sur ESP32.",
+    preuve: "Code écrit et testé en simulation, pas encore sur du vrai matériel",
+  },
 ];
 
 /**

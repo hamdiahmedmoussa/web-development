@@ -17,12 +17,13 @@ import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { appareil } from "../../appareil";
 import { horloge, lisse } from "../horloge";
 import { FIN_INTRO } from "../MotEnParticules";
-import { DOIGTS, POSES, type Doigt, type Pose } from "./poses";
+import { defilement } from "../../defilement";
+import { DOIGTS, poseDuCompte, type Doigt } from "./poses";
 
 const FICHIER = "/models/main-droite.glb";
 
-/** Position du bout de l'index dans la scène, mise à jour à chaque image : les rayons et la lueur s'y accrochent. */
-export const boutIndex = new THREE.Vector3(0, -100, 0);
+/** L'os du bout de l'index : la lueur et les rayons s'y accrochent (voir MainDoree). */
+export const bout: { index: THREE.Object3D | null } = { index: null };
 
 /** La chaîne de chaque doigt, de la paume vers le bout, et l'angle maximal de chaque articulation. */
 const CHAINES: Record<Doigt, { articulations: string[]; angles: number[] }> = {
@@ -41,7 +42,7 @@ interface Chaine {
   axe: THREE.Vector3;
 }
 
-export function Main({ pose = POSES.accueil as Pose }: { pose?: Pose }) {
+export function Main() {
   const { scene } = useGLTF(FICHIER);
   const modele = useMemo(() => clone(scene), [scene]);
   const groupe = useRef<THREE.Group>(null);
@@ -96,6 +97,8 @@ export function Main({ pose = POSES.accueil as Pose }: { pose?: Pose }) {
 
   useFrame((etat) => {
     const { pos, rot, R, v } = travail;
+    // La pose suit le défilement : index seul à l'accueil, puis la main compte jusqu'à 5.
+    const pose = poseDuCompte(defilement.competences.avance);
     for (const [doigt, c] of chaines) {
       const n = c.os.length;
       for (let i = 0; i < n; i++) {
@@ -128,9 +131,7 @@ export function Main({ pose = POSES.accueil as Pose }: { pose?: Pose }) {
     g.position.y = (montee - 1) * 0.25 + souffle;
     g.rotation.set(pose.poignet[0], pose.poignet[1] + (appareil.mouvementReduit ? 0 : Math.sin(temps * 0.4) * 0.04), pose.poignet[2]);
     g.visible = montee > 0.001;
-
-    // Où est le bout de l'index maintenant ? (pour la lueur et les rayons)
-    chaines.get("index-finger")!.os.at(-1)!.getWorldPosition(boutIndex);
+    bout.index = chaines.get("index-finger")!.os.at(-1)!;
   });
 
   return (

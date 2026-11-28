@@ -67,7 +67,10 @@ Prospection : Han'sCake n'a pas acheté, mais **a accepté que Hamdi montre le s
 
 - Scène 3D (Three.js via @react-three/fiber) : étoiles, mer de nuages, poussière, caméra pilotée par le défilement (Lenis).
 - Intro : « PORTFOLIO » en particules dorées → « HAMDI ». Noir chaud + or vif (dégradé or → ambre) ; Manrope (titres 800) + Martian Mono.
-- Main en or (`src/scene/main/`, modèle WebXR MIT, squelette « à plat » → cinématique faite à la main) : monte des nuages, index levé, rayons au bout du doigt. Suite : tuiles de compétences, main qui compte au défilement.
+- Main en or (`src/scene/main/`, modèle WebXR MIT, squelette « à plat » → cinématique faite à la main) : monte des nuages, index levé, rayons au bout du doigt.
+- Menu : plus de barre en haut ; barre incurvée en verre sur le bord droit (`interface/Rail.tsx`, en bas sur téléphone).
+- Étape 2 faite : section « boîte à outils » (500vh, sticky), la main vient devant la caméra et compte 1 à 5 (`competences` dans data.ts, `poseDuCompte` dans poses.ts).
+- Suite : main dans la section Projets (tient la carte), main ouverte pour les offres, contact, pied de page.
 - Faites : étapes 1, 2 et 4 (projets). À venir : accueil + photo, manifeste, compétences,
   parcours, contact. Chiffres et certifications : uniquement des vrais.
 - Contenu dans `src/data.ts`. Téléphone : particules ÷ 3, sans effets lourds.

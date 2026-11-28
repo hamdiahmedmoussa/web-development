@@ -3,8 +3,10 @@ import { useLocation } from "react-router";
 import { appareil } from "./appareil";
 import { moi, sections } from "./data";
 import { demarrerDefilement } from "./defilement";
+import { Competences } from "./interface/Competences";
 import { Entete } from "./interface/Entete";
 import { Projets } from "./interface/Projets";
+import { Rail } from "./interface/Rail";
 import { Titre } from "./interface/Titre";
 import { Viseur } from "./interface/Viseur";
 import { FIN_INTRO } from "./scene/MotEnParticules";
@@ -35,8 +37,8 @@ export default function App() {
     <>
       <Scene />
       <Entete visible={introFinie} />
+      <Rail visible={introFinie} />
       {appareil.pointeurFin && !appareil.mouvementReduit && <Viseur />}
-      <div className="barre-progression" aria-hidden="true" />
 
       <main>
         {/* Accueil : le nom en particules est dans la scène 3D, derrière ce bloc. */}
@@ -52,13 +54,19 @@ export default function App() {
           <p className="accueil-defiler mono">Défiler</p>
         </section>
 
-        {/* Les sections : Projets est remplie (étape 4), les autres arrivent aux étapes suivantes. */}
-        {sections.map((s) => (
-          <section key={s.id} id={s.id} className="section">
-            <Titre numero={s.numero} titre={s.titre} italique={s.italique} />
-            {s.id === "projets" && <Projets />}
-          </section>
-        ))}
+        {/* Les sections : la boîte à outils (la main qui compte) a sa propre mise en page. */}
+        {sections.map((s) =>
+          s.id === "competences" ? (
+            <section key={s.id} id={s.id} className="section-compte">
+              <Competences />
+            </section>
+          ) : (
+            <section key={s.id} id={s.id} className="section">
+              <Titre numero={s.numero} titre={s.titre} italique={s.italique} />
+              {s.id === "projets" && <Projets />}
+            </section>
+          ),
+        )}
       </main>
     </>
   );

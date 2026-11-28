@@ -73,7 +73,7 @@ export function Camera() {
     camera.position.copy(pos);
     regard.current.copy(cible);
     camera.lookAt(regard.current);
-  });
+  }, -2); // -2 : la caméra bouge avant tout le reste (la main se place ensuite par rapport à elle).
 
   return null;
 }

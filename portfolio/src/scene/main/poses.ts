@@ -37,3 +37,32 @@ export function melanger(a: Pose, b: Pose, t: number): Pose {
   const poignet = a.poignet.map((v, i) => v + (b.poignet[i] - v) * t) as Pose["poignet"];
   return { plie, poignet };
 }
+
+/** Compter sur ses doigts : 1 = l'index, 2 = + le majeur, 3 = + l'annulaire, 4 = + l'auriculaire, 5 = + le pouce. */
+const pouceReplie = 0.9;
+export const COMPTE: Pose[] = [
+  POSES.accueil,
+  { plie: { thumb: pouceReplie, "index-finger": 0, "middle-finger": 0, "ring-finger": 1, "pinky-finger": 1 }, poignet: [0, 0, 0] },
+  { plie: { thumb: pouceReplie, "index-finger": 0, "middle-finger": 0, "ring-finger": 0, "pinky-finger": 1 }, poignet: [0, 0, 0] },
+  { plie: { thumb: pouceReplie, "index-finger": 0, "middle-finger": 0, "ring-finger": 0, "pinky-finger": 0 }, poignet: [0, 0, 0] },
+  { plie: tendu, poignet: [0, 0, 0] },
+];
+
+/** Quel doigt (0 à 4) selon l'avancée dans la section : chaque doigt occupe 1/5 du défilement. */
+export function doigtCourant(avance: number): number {
+  return Math.min(COMPTE.length - 1, Math.floor(avance * COMPTE.length));
+}
+
+/**
+ * La pose selon l'avancée : la main garde chaque compte un moment,
+ * puis lève le doigt suivant dans le dernier quart de chaque tranche.
+ */
+export function poseDuCompte(avance: number): Pose {
+  const n = COMPTE.length;
+  const x = Math.min(avance * n, n - 0.0001);
+  const i = Math.floor(x);
+  if (i >= n - 1) return COMPTE[n - 1];
+  const t = Math.min(1, Math.max(0, (x - i - 0.75) / 0.25));
+  const doux = t * t * (3 - 2 * t);
+  return melanger(COMPTE[i], COMPTE[i + 1], doux);
+}
