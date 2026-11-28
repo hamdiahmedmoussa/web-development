@@ -79,7 +79,10 @@ Prospection : Han'sCake n'a pas acheté, mais **a accepté que Hamdi montre le s
 - **La Ligne** (barbier) et **Maison Corail** (maison d'hôtes à Tadjourah) : **projets concept**, commerces inventés,
   bandeau « Projet concept » visible. Servent d'exemples pour prospecter barbiers et hébergements.
 - Photos d'illustration Unsplash (chargées depuis Unsplash, en WebP/AVIF).
-- Portfolio, étape 4 faite : les 5 projets en « panneaux de verre » (`projets` dans `portfolio/src/data.ts`), liens vides tant que rien n'est en ligne.
+- Portfolio, étape 4 faite : les 5 projets en « panneaux de verre » (`projets` dans `portfolio/src/data.ts`).
+- Portfolio : pages `/projets/:id` (React Router) avec la barre latérale incurvée en verre (`src/projet/`), données dans `details`.
+  Fusion avec le prompt « main 3D » demandée par Hamdi : garder le portfolio actuel, prendre le meilleur du prompt
+  (barre incurvée, Services, Process, Offres avec les vrais prix de `offre/offre.md`, Contact). Main 3D : il faut un `hand.glb`.
 
 ## Projets d'ingénierie : dépôt séparé `hamdiahmedmoussa/engineering-project`
 

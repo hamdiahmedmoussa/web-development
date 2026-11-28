@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router";
 import { appareil } from "./appareil";
 import { moi, sections } from "./data";
 import { demarrerDefilement } from "./defilement";
@@ -10,10 +11,19 @@ import { FIN_INTRO } from "./scene/MotEnParticules";
 import { Scene } from "./scene/Scene";
 
 export default function App() {
+  // Retour depuis une page projet (« /#projets ») : on ne refait pas attendre l'intro.
+  const { hash } = useLocation();
   // L'interface (menu, sous-titre) apparaît quand « HAMDI » est formé.
-  const [introFinie, setIntroFinie] = useState(appareil.mouvementReduit);
+  const [introFinie, setIntroFinie] = useState(appareil.mouvementReduit || hash !== "");
 
   useEffect(() => demarrerDefilement(appareil.mouvementReduit), []);
+
+  // On descend jusqu'à la section demandée une fois la page affichée.
+  useEffect(() => {
+    if (!hash) return;
+    const minuteur = window.setTimeout(() => document.querySelector(hash)?.scrollIntoView(), 50);
+    return () => window.clearTimeout(minuteur);
+  }, [hash]);
 
   useEffect(() => {
     if (introFinie) return;

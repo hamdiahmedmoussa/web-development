@@ -63,7 +63,7 @@ export const projets: Projet[] = [
       "Maquette pour une vraie pâtisserie : les gâteaux en pâte à sucre se commandent sur WhatsApp, avec les règles de la boutique (8 parts minimum, commande la veille).",
     points: ["Arc 3D de leurs gâteaux", "Calculateur de parts", "Boutiques ouvertes ou fermées à l'heure de Djibouti", "Message WhatsApp prêt à envoyer"],
     image: "/projets/hanscake.webp",
-    lien: "",
+    lien: "https://web-development.hamdiahmedmoussa.workers.dev",
   },
   {
     id: "diva-salon",
@@ -110,3 +110,85 @@ export const projets: Projet[] = [
     lien: "",
   },
 ];
+
+/**
+ * PAGES DÉTAILLÉES DES PROJETS (/projets/:id)
+ * `barre` : true = page avec la barre latérale incurvée, false = page simple plein écran.
+ * `chiffre` : UNIQUEMENT un fait vrai et vérifiable (pas de « 2.4x » inventé).
+ */
+export interface DetailProjet {
+  barre: boolean;
+  dossier: string;
+  chiffre: { valeur: string; libelle: string };
+  fonctionnalites: { titre: string; detail: string }[];
+  stack: string[];
+  verifie: string[];
+}
+
+export const details: Record<string, DetailProjet> = {
+  hanscake: {
+    barre: false,
+    dossier: "hanscake",
+    chiffre: { valeur: "2", libelle: "boutiques à Djibouti, rue de Rome et Cité Saoudi" },
+    fonctionnalites: [
+      { titre: "Arc 3D des gâteaux", detail: "Leurs vrais gâteaux, en cartes qui tournent au défilement." },
+      { titre: "Calculateur de parts", detail: "Le nombre de parts selon les invités, avec le minimum de 8 parts." },
+      { titre: "Ouvert ou fermé", detail: "L'état des deux boutiques, calculé à l'heure de Djibouti." },
+      { titre: "Commande WhatsApp", detail: "Le message est prêt à envoyer, avec un aperçu avant l'envoi." },
+    ],
+    stack: ["React", "Vite", "TypeScript", "Motion", "CSS simple", "Cloudflare Workers"],
+    verifie: ["Règles de commande tirées d'une vraie conversation WhatsApp avec la boutique", "Site en ligne sur Cloudflare"],
+  },
+  "diva-salon": {
+    barre: true,
+    dossier: "diva-salon",
+    chiffre: { valeur: "1 500", libelle: "abonnées Instagram environ, la clientèle visée par le site" },
+    fonctionnalites: [
+      { titre: "Motif de henné", detail: "Le seul moment animé : un motif qui se dessine à l'ouverture." },
+      { titre: "Réservation d'un toucher", detail: "Chaque prestation s'ajoute à la demande de rendez-vous." },
+      { titre: "« Je veux ce style »", detail: "Depuis la galerie, la cliente envoie le modèle qu'elle aime." },
+      { titre: "Moment de la journée", detail: "Matin, après-midi ou fin de journée, confirmé par le salon." },
+    ],
+    stack: ["React", "Vite", "TypeScript", "Motion", "CSS simple", "Vitest"],
+    verifie: ["Réservé aux femmes, au Bawadi Mall (Instagram et Facebook du salon)", "Aucun prix affiché tant qu'il n'est pas confirmé"],
+  },
+  "allo-pizza": {
+    barre: true,
+    dossier: "allo-pizza",
+    chiffre: { valeur: "16", libelle: "tests automatiques sur le panier, le message et les horaires" },
+    fonctionnalites: [
+      { titre: "Panier", detail: "Quantités, total animé, photo qui rejoint le panier à l'ajout." },
+      { titre: "Livraison", detail: "Prénom, quartier et repère pour le livreur." },
+      { titre: "Commande WhatsApp", detail: "Le restaurant reçoit une commande complète, prête à confirmer." },
+      { titre: "Horaires", detail: "« Ouvert jusqu'à 23 h » ou « Nous ouvrons à 16 h », à l'heure de Djibouti." },
+    ],
+    stack: ["React", "Vite", "TypeScript", "Motion", "NumberFlow", "Vitest"],
+    verifie: ["Seul fait vérifié sur Allo Pizza : la livraison", "Carte et prix affichés comme exemples"],
+  },
+  "la-ligne": {
+    barre: true,
+    dossier: "la-ligne",
+    chiffre: { valeur: "17", libelle: "tests automatiques, dont les créneaux du vendredi après-midi" },
+    fonctionnalites: [
+      { titre: "Prestations", detail: "Une ou plusieurs, avec le total et la durée en direct." },
+      { titre: "Barbier", detail: "Un barbier précis, ou le premier disponible." },
+      { titre: "Créneaux", detail: "Toutes les 20 minutes, en tenant compte de la durée et de l'heure actuelle." },
+      { titre: "Récapitulatif", detail: "Envoyé sur WhatsApp en un toucher." },
+    ],
+    stack: ["React", "Vite", "TypeScript", "Motion", "NumberFlow", "Vitest"],
+    verifie: ["Projet concept : le salon n'existe pas, c'est écrit sur le site"],
+  },
+  "maison-corail": {
+    barre: true,
+    dossier: "maison-corail",
+    chiffre: { valeur: "7", libelle: "tests automatiques sur le prix du séjour et la saison" },
+    fonctionnalites: [
+      { titre: "Calcul du séjour", detail: "Chambre, nuits, voyageurs et excursion : le prix change en direct." },
+      { titre: "Saison des requins-baleines", detail: "Affichée selon la date du jour (novembre à février)." },
+      { titre: "Programme", detail: "Trois jours à Tadjourah, chaque activité est facultative." },
+      { titre: "Questions fréquentes", detail: "Accès, ce que comprend le prix, paiement sur place." },
+    ],
+    stack: ["React", "Vite", "TypeScript", "Motion", "NumberFlow", "Vitest"],
+    verifie: ["Projet concept : la maison d'hôtes n'existe pas, c'est écrit sur le site"],
+  },
+};

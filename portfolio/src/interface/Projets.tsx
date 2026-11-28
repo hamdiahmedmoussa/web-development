@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { projets } from "../data";
 
 /*
@@ -24,11 +25,12 @@ export function Projets() {
             <ul>
               {p.points.map((point) => <li key={point}>{point}</li>)}
             </ul>
-            {p.lien ? (
-              <a className="projet-lien" href={p.lien} target="_blank" rel="noopener noreferrer">Voir le site</a>
-            ) : (
-              <p className="mono projet-bientot">Mise en ligne à venir</p>
-            )}
+            <div className="projet-actions">
+              <Link className="projet-lien" to={`/projets/${p.id}`}>Voir le projet</Link>
+              {p.lien && (
+                <a className="projet-lien projet-lien--discret" href={p.lien} target="_blank" rel="noopener noreferrer">Site en ligne</a>
+              )}
+            </div>
           </div>
         </li>
       ))}
