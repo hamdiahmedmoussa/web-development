@@ -1,0 +1,9 @@
+# Réglages de cache lus par Cloudflare.
+# Les fichiers de /assets/ ont un nom qui change à chaque nouvelle version (ex. three-BkWwxx9f.js) :
+# le navigateur peut les garder un an sans risque de montrer une ancienne version.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Le modèle 3D de la main change très rarement : un mois.
+/models/*
+  Cache-Control: public, max-age=2592000

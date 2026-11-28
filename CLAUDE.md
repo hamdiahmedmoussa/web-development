@@ -79,9 +79,10 @@ Prospection : Han'sCake n'a pas acheté, mais **a accepté que Hamdi montre le s
 - Parcours (dit par Hamdi le 28/11/2026) : bac au lycée LAFA ; Université de Djibouti, école d'ingénieurs : 2 années validées (2024-2026), 3e année en cours (2026-2027) pour la licence en ingénierie électrique et énergétique ; sites en autodidacte depuis 2 ans ; premier stage prévu avril-mai 2027.
 - Faites : étapes 1, 2 et 4 (projets). À venir : accueil + photo, manifeste, compétences,
   parcours, contact. Chiffres et certifications : uniquement des vrais.
+- En ligne : https://hamdi-portfolio.hamdiahmedmoussa.workers.dev (Worker Cloudflare « hamdi-portfolio », construit depuis `main`, dossier `portfolio`). Publier = pull request de la branche vers main. Cache : `public/_headers`. PageSpeed 28/11 : téléphone 49, ordinateur 59, le reste 100.
 - Contenu dans `src/data.ts`.
 - Chargement découpé (vite.config.ts, codeSplitting) : page + React + animations d'abord (~160 Ko gzip), Three.js chargé quand le navigateur est au repos (requestIdleCallback), effets de lumière seulement si la qualité les demande. L'intro démarre quand la scène est prête (horloge.demarrer). Lighthouse local (Performance) : 32 → 48 ; mesure fiable = PageSpeed Insights une fois en ligne.
-- Qualité adaptative (`src/qualite.ts`, `scene/Surveillance.tsx`) : 3 niveaux (bas, moyen, haut). Départ selon connexion (2G, économie de données, 3G), mémoire et appareil ; puis mesure des images/s toutes les 2 s (< 40 deux fois : on baisse ; > 57 quatre fois : on remonte, 2 fois max). Change particules, étoiles, netteté, effets de lumière. Test : `?qualite=bas|moyen|haut`.
+- Qualité adaptative (`src/qualite.ts`, `scene/Surveillance.tsx`) : 3 niveaux (bas, moyen, haut). Départ selon carte graphique (rendu logiciel SwiftShader/llvmpipe → bas), connexion (2G, économie de données, 3G), mémoire et appareil ; puis mesure des images/s toutes les 2 s (< 40 deux fois : on baisse ; > 57 quatre fois : on remonte, 2 fois max). Change particules, étoiles, netteté, effets de lumière. Test : `?qualite=bas|moyen|haut`.
 - Contact : WhatsApp pro, téléphone, e-mail hamdiahmedmoussa@gmail.com (publié avec l'accord de Hamdi). À ajouter quand il les envoie : liens Upwork et Fiverr.
 
 ## Projets 4 à 6 : `allo-pizza/`, `la-ligne/`, `maison-corail/`

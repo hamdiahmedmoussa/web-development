@@ -1,7 +1,8 @@
 /*
   LA QUALITÉ S'ADAPTE À L'APPAREIL ET À LA CONNEXION
   Trois niveaux : 0 = bas, 1 = moyen, 2 = haut.
-  1. Au départ, on devine : connexion lente ou « économie de données » → bas ;
+  1. Au départ, on devine : pas de carte graphique (rendu logiciel), connexion lente
+     ou « économie de données » → bas ;
      connexion moyenne (3G) ou petit appareil → moyen ; sinon → haut.
   2. Pendant la visite, on mesure la fluidité (images par seconde, voir Surveillance.tsx) :
      si ça rame, on descend d'un niveau ; si ça redevient très fluide, on remonte.
@@ -26,10 +27,32 @@ interface Connexion {
   saveData?: boolean;
 }
 
+/**
+ * La 3D est-elle calculée sans carte graphique ? (« rendu logiciel » : SwiftShader, llvmpipe…)
+ * C'est le cas des vieux ordinateurs, de certains PC de bureau et des serveurs de test.
+ * On crée un petit contexte WebGL jetable, on lit le nom du moteur de rendu, puis on le libère.
+ */
+function sansCarteGraphique(): boolean {
+  try {
+    const toile = document.createElement("canvas");
+    const gl = toile.getContext("webgl2") ?? toile.getContext("webgl");
+    if (!gl) return true; // pas de WebGL du tout : le plus léger possible
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    const moteur = String(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(moteur);
+  } catch {
+    return false;
+  }
+}
+
 function depart(): { niveau: Niveau; fixe: boolean } {
   const demande = new URLSearchParams(window.location.search).get("qualite");
   const parNom = REGLAGES.findIndex((r) => r.nom === demande);
   if (parNom >= 0) return { niveau: parNom as Niveau, fixe: true };
+
+  // Sans carte graphique, chaque particule coûte cher au processeur : niveau bas dès le départ.
+  if (sansCarteGraphique()) return { niveau: 0, fixe: false };
 
   const connexion = (navigator as Navigator & { connection?: Connexion }).connection;
   const memoire = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
