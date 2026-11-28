@@ -1,0 +1,243 @@
+/*
+  LES OFFRES ET LE SÉLECTEUR DE DEVISE
+  Trois plaques de verre ; celle du milieu (Commandes) est bordée d'or et un peu plus haute.
+*/
+.offres {
+  max-width: 1120px;
+  margin-top: 48px;
+}
+.offres__entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 28px;
+}
+.offres__condition {
+  margin: 0;
+  color: var(--brume);
+}
+
+/* ---------- Le sélecteur : un rail de verre, un curseur doré qui glisse ---------- */
+.devise {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(20, 15, 10, 0.6);
+  border: 1px solid rgba(245, 196, 81, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.devise__choix {
+  position: relative;
+  min-width: 58px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--texte-doux);
+  cursor: pointer;
+  transition: color 0.3s var(--doux);
+}
+.devise__choix[aria-checked="true"] {
+  color: var(--fond);
+}
+.devise__choix:focus-visible {
+  outline: 1px solid var(--or);
+  outline-offset: 3px;
+}
+.devise__texte {
+  position: relative;
+  z-index: 1;
+}
+.devise__curseur {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--or-degrade);
+  box-shadow: 0 0 22px rgba(255, 157, 61, 0.45);
+}
+/* Les particules partent du centre du curseur. */
+.devise__gerbe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+}
+.devise__gerbe span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  background: #ffe7a3;
+  box-shadow: 0 0 6px #ff9d3d;
+}
+
+/* ---------- Les trois formules ---------- */
+.offres__formules {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: end;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.formule {
+  padding: 26px 24px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(255, 231, 163, 0.06), rgba(20, 15, 10, 0.6));
+  border: 1px solid var(--trait);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.formule--avant {
+  padding-top: 34px;
+  padding-bottom: 34px;
+  border-color: rgba(245, 196, 81, 0.6);
+  box-shadow: 0 0 60px -18px rgba(255, 157, 61, 0.5);
+}
+.formule__repere {
+  margin: 0 0 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--or);
+}
+.formule h3 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.formule__pour {
+  margin: 4px 0 18px;
+  font-size: 14px;
+  color: var(--texte-doux);
+}
+.formule__prix {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--or-vif);
+}
+/* Prix normal barré : un trait dessiné en CSS (NumberFlow dessine ses chiffres à part,
+   le « text-decoration » ne les atteint pas). */
+.formule__prix s {
+  position: relative;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--texte-doux);
+}
+.formule__prix s::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 52%;
+  height: 1px;
+  background: var(--texte-doux);
+}
+.formule__delai {
+  margin: 6px 0 16px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--texte-doux);
+}
+.formule ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--trait);
+  list-style: none;
+  font-size: 14px;
+  color: var(--brume);
+}
+.formule li::before {
+  content: "— ";
+  color: var(--or);
+}
+
+.offres__paiement {
+  margin: 20px 0 48px;
+  font-size: 14px;
+  color: var(--texte-doux);
+}
+
+/* ---------- Abonnements et options ---------- */
+.offres__suite {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 40px;
+}
+.offres__suite h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.offres__note {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--texte-doux);
+}
+.offres__lignes {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.offres__lignes li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--trait);
+  font-size: 14px;
+  color: var(--texte-doux);
+}
+.offres__lignes strong {
+  display: block;
+  font-size: 16px;
+  color: var(--texte);
+}
+.offres__montant {
+  flex: none;
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--or);
+}
+
+/* Téléphone et tablette : une formule par ligne, Commandes en premier. */
+@media (max-width: 900px) {
+  .offres__formules {
+    grid-template-columns: 1fr;
+  }
+  .formule--avant {
+    order: -1;
+  }
+  .offres__suite {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+@media (max-width: 760px) {
+  .offres {
+    margin-top: 28px;
+  }
+  .formule__prix {
+    font-size: 30px;
+  }
+}

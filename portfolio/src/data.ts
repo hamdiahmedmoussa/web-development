@@ -24,6 +24,7 @@ export const intro = {
 export const sections = [
   { id: "competences", numero: "02", titre: "La", italique: "boîte à outils", court: "Compétences" },
   { id: "projets", numero: "03", titre: "Projets", italique: "choisis", court: "Projets" },
+  { id: "offres", numero: "04", titre: "Les", italique: "offres", court: "Offres" },
   { id: "parcours", numero: "05", titre: "Le", italique: "parcours", court: "Parcours" },
   { id: "contact", numero: "07", titre: "Construisons", italique: "quelque chose", court: "Contact" },
 ];
@@ -220,3 +221,64 @@ export const details: Record<string, DetailProjet> = {
     verifie: ["Projet concept : la maison d'hôtes n'existe pas, c'est écrit sur le site"],
   },
 };
+
+/**
+ * LES OFFRES (section « Offres »), recopiées de `offre/offre.md` : si un prix change là-bas, le changer ici aussi.
+ * Les prix sont en francs de Djibouti (FDJ). Le visiteur peut les voir en euros ou en dollars (voir `devises`).
+ */
+export const offres = {
+  creation: [
+    {
+      nom: "Essentiel",
+      pourQui: "Être trouvé sur Google et joint en un clic",
+      prix: 35000,
+      prixNormal: 50000,
+      delai: "7 jours",
+      inclus: ["Site sur une page, pensé téléphone", "Jusqu'à 10 produits ou prestations", "WhatsApp, appel, itinéraire Google Maps", "Ouvert / fermé à l'heure de Djibouti", "Fiche Google Maps et nom de domaine"],
+      enAvant: false,
+    },
+    {
+      nom: "Commandes",
+      pourQui: "Recevoir des demandes déjà complètes",
+      prix: 60000,
+      prixNormal: 80000,
+      delai: "10 jours",
+      inclus: ["Tout Essentiel, jusqu'à 30 produits", "Commande ou rendez-vous préparé sur WhatsApp", "Galerie « Je veux celui-ci »", "Réponses aux questions fréquentes"],
+      enAvant: true,
+    },
+    {
+      nom: "Signature",
+      pourQui: "Une marque qui marque les esprits",
+      prix: 100000,
+      prixNormal: 130000,
+      delai: "14 jours",
+      inclus: ["Tout Commandes, produits sans limite", "Une animation d'ouverture faite pour vous", "Une séance photo sur place", "Site en français et en anglais"],
+      enAvant: false,
+    },
+  ],
+  /** Prix de lancement : pour les 3 premiers clients, en échange d'un avis et de l'accord de montrer le site. */
+  conditionLancement: "Prix de lancement pour mes 3 premiers clients, en échange d'un avis.",
+  paiement: "Paiement en deux fois : 50 % au lancement, 50 % à la mise en ligne, après votre validation.",
+  abonnements: [
+    { nom: "Tranquille", prix: 2500, detail: "Hébergement et domaine renouvelés, 1 modification par mois" },
+    { nom: "Suivi", prix: 5000, detail: "4 modifications, périodes fortes, fiche Google, bilan du mois" },
+    { nom: "Croissance", prix: 15000, detail: "8 modifications et 8 publications Instagram par mois" },
+  ],
+  options: [
+    { nom: "Séance photo", prix: 8000 },
+    { nom: "Modification en plus", prix: 1000 },
+  ],
+};
+
+/**
+ * LES DEVISES DU SÉLECTEUR
+ * `parFdj` : combien de FDJ pour 1 unité de la devise.
+ * - Dollar : taux fixe officiel (le franc de Djibouti est rattaché au dollar), 177,721 FDJ.
+ * - Euro : taux INDICATIF, il bouge chaque jour. À mettre à jour de temps en temps (date ci-dessous).
+ */
+export const devises = [
+  { code: "FDJ", symbole: "FDJ", parFdj: 1 },
+  { code: "EUR", symbole: "€", parFdj: 206 },
+  { code: "USD", symbole: "$", parFdj: 177.721 },
+] as const;
+export const tauxEuroMisAJour = "novembre 2026";

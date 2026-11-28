@@ -5,6 +5,7 @@ import { moi, sections } from "./data";
 import { demarrerDefilement } from "./defilement";
 import { Competences } from "./interface/Competences";
 import { Entete } from "./interface/Entete";
+import { Offres } from "./interface/Offres";
 import { Projets } from "./interface/Projets";
 import { Rail } from "./interface/Rail";
 import { Titre } from "./interface/Titre";
@@ -64,6 +65,7 @@ export default function App() {
           ) : (
             <section key={s.id} id={s.id} className="section">
               <Titre numero={s.numero} titre={s.titre} italique={s.italique} />
+              {s.id === "offres" && <Offres />}
             </section>
           ),
         )}

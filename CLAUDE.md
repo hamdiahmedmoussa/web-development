@@ -71,7 +71,8 @@ Prospection : Han'sCake n'a pas acheté, mais **a accepté que Hamdi montre le s
 - Menu : plus de barre en haut ; barre incurvée en verre sur le bord droit (`interface/Rail.tsx`, en bas sur téléphone).
 - Étape 2 faite : section « boîte à outils » (500vh, sticky), la main vient devant la caméra et compte 1 à 5 (`competences` dans data.ts, `poseDuCompte` dans poses.ts).
 - Étape 3 faite : section Projets « collée » (un écran par projet), la main ouverte en plateau présente la carte (capture + vrai chiffre de `details`).
-- Suite : Services, Process, Offres (vrais prix de `offre/offre.md`), Contact, pied de page.
+- Offres faites (`offres` et `devises` dans data.ts, recopiés de offre/offre.md) : sélecteur FDJ / € / $ avec particules ; dollar au taux officiel 177,721, euro indicatif (à mettre à jour).
+- Suite : Services, Process, Contact, pied de page.
 - Faites : étapes 1, 2 et 4 (projets). À venir : accueil + photo, manifeste, compétences,
   parcours, contact. Chiffres et certifications : uniquement des vrais.
 - Contenu dans `src/data.ts`. Téléphone : particules ÷ 3, sans effets lourds.
