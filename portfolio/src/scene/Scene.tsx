@@ -5,7 +5,7 @@
 */
 import { Canvas } from "@react-three/fiber";
 import { lazy, Suspense, useEffect, useRef } from "react";
-import { useQualite } from "../qualite";
+import { qualite, useQualite } from "../qualite";
 import { Brume } from "./Brume";
 import { horloge } from "./horloge";
 import { Camera } from "./Camera";
@@ -30,7 +30,7 @@ export function Scene({ surPret }: { surPret?: () => void }) {
     <div className="scene" aria-hidden="true">
       <Canvas
         camera={{ fov: 45, near: 0.1, far: 400, position: [0, 46, 34] }}
-        dpr={[1, q.dpr]}
+        dpr={[1, qualite.dpr]}
         gl={{ antialias: false, powerPreference: "high-performance" }}
       >
         <color attach="background" args={["#080706"]} />

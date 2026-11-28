@@ -49,9 +49,9 @@ export function Projets() {
   const d = details[p.id];
   const sansMouvement = appareil.mouvementReduit;
   const apparition = {
-    initial: sansMouvement ? false : { opacity: 0, y: 24, filter: "blur(8px)" },
-    animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-    exit: sansMouvement ? undefined : { opacity: 0, y: -18, filter: "blur(8px)" },
+    initial: sansMouvement ? false : { opacity: 0, y: 24 },
+    animate: { opacity: 1, y: 0 },
+    exit: sansMouvement ? undefined : { opacity: 0, y: -18 },
     transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] as const },
   };
 
