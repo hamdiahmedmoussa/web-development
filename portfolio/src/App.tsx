@@ -50,7 +50,11 @@ export default function App() {
         {/* Accueil : le nom en particules est dans la scène 3D, derrière ce bloc. */}
         <section id="accueil" className={`accueil ${introFinie ? "est-visible" : ""}`}>
           <h1 className="sr-only">{moi.prenom}, portfolio</h1>
-          <p className="accueil-sous-titre">{moi.sousTitre}</p>
+          <p className="accueil-sous-titre">
+            {moi.sousTitre.map((ligne) => (
+              <span key={ligne}>{ligne}</span>
+            ))}
+          </p>
           <p className="accueil-defiler mono">Descendez : ma main va compter.</p>
         </section>
 

@@ -32,17 +32,38 @@ main button {
     transform 1.2s var(--doux);
   pointer-events: none;
 }
+/* Un fondu sombre en haut de l'écran, sous le logo : le texte qui monte s'y efface,
+   le logo reste lisible. Il n'apparaît qu'une fois le logo posé (--relais-logo). */
+.entete::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: 88px;
+  background: linear-gradient(var(--fond) 45%, rgba(8, 7, 6, 0));
+  opacity: var(--relais-logo, 0);
+  pointer-events: none;
+}
 .entete.est-visible {
   opacity: 1;
   transform: none;
   pointer-events: auto;
 }
 
-/* Zone cliquable posée sur le logo en particules (même place, même taille). */
+/* Le logo : même place et même taille que le nom en particules de la scène 3D
+   (centre à 36 px du haut, 118 px de large ; 30 px et 92 px sur téléphone). */
 .logo {
+  position: fixed;
+  top: 18px;
+  left: var(--marge);
   display: block;
   width: 118px;
   height: 36px;
+}
+.logo__toile {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
 }
 .logo:focus-visible {
   outline: 1px solid var(--or);
@@ -51,6 +72,7 @@ main button {
 }
 @media (max-width: 760px) {
   .logo {
+    top: 16px;
     width: 92px;
     height: 28px;
   }
@@ -455,6 +477,13 @@ main button {
     transform 1.4s var(--doux),
     filter 1.4s var(--doux);
 }
+/* Une ligne par phrase. La seconde, plus discrète. */
+.accueil-sous-titre span {
+  display: block;
+}
+.accueil-sous-titre span + span {
+  color: var(--brume);
+}
 .accueil.est-visible > p {
   opacity: 1;
   transform: none;
@@ -465,13 +494,22 @@ main button {
   top: 66vh;
   margin: 66vh var(--marge) 0;
   text-align: center;
-  font-size: clamp(14px, 1.6vw, 17px);
+  font-size: clamp(15px, 1.7vw, 18px);
+  line-height: 1.5;
   color: var(--texte);
   transform: translateY(24px);
   filter: blur(6px);
   transition-delay: 0.1s;
 }
 
+
+/* Une ligne par phrase. La seconde, plus discrète. */
+.accueil-sous-titre span {
+  display: block;
+}
+.accueil-sous-titre span + span {
+  color: var(--brume);
+}
 
 .accueil-defiler {
   top: calc(100vh - 70px);
@@ -492,7 +530,15 @@ main button {
   }
 /* Téléphone : « Défiler » remonte au-dessus de la barre incurvée posée en bas. */
 @media (max-width: 760px) {
-  .accueil-defiler {
+  /* Une ligne par phrase. La seconde, plus discrète. */
+.accueil-sous-titre span {
+  display: block;
+}
+.accueil-sous-titre span + span {
+  color: var(--brume);
+}
+
+.accueil-defiler {
     top: calc(100svh - 150px);
   }
 }

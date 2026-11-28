@@ -15,6 +15,7 @@ import * as THREE from "three";
 import { appareil, combien } from "../appareil";
 import { intro } from "../data";
 import { defilement } from "../defilement";
+import { relaisLogo } from "../interface/LogoParticules";
 import { pointsDuMot } from "./echantillonner";
 import { horloge, lisse } from "./horloge";
 
@@ -31,6 +32,7 @@ const vertexShader = /* glsl */ `
   uniform mat4 uLogoMatrice;
   uniform float uLogoTaille;
   attribute vec3 aDepart;
+  varying float vLogo;
   attribute vec3 aMot1;
   attribute vec3 aMot2;
   attribute float aHasard;
@@ -67,6 +69,7 @@ const vertexShader = /* glsl */ `
     vec3 logo = (uLogoMatrice * vec4(aMot2, 1.0)).xyz;
     vec3 courbe = vec3(sin(aHasard * 50.0), 1.0, cos(aHasard * 50.0)) * sin(l * 3.14159) * 1.2;
     vec3 monde = mix(accueil, logo, l) + courbe;
+    vLogo = l;
 
     vec4 mv = viewMatrix * vec4(monde, 1.0);
     gl_Position = projectionMatrix * mv;
@@ -80,7 +83,9 @@ const vertexShader = /* glsl */ `
 
 const fragmentShader = /* glsl */ `
   uniform float uVisible;
+  uniform float uRelais;
   varying float vHasard;
+  varying float vLogo;
   varying float vEclat;
 
   void main() {
@@ -93,7 +98,7 @@ const fragmentShader = /* glsl */ `
     vec3 creme = vec3(1.0, 0.91, 0.64);
     vec3 couleur = mix(or, ambre, step(0.55, vHasard));
     couleur = mix(couleur, creme, step(0.85, vHasard));
-    gl_FragColor = vec4(couleur * (0.75 + vEclat * 0.35), doux * vEclat * 0.6 * uVisible);
+    gl_FragColor = vec4(couleur * (0.75 + vEclat * 0.35), doux * vEclat * 0.6 * uVisible * (1.0 - uRelais * smoothstep(0.95, 1.0, vLogo)));
   }
 `;
 
@@ -168,6 +173,8 @@ export function MotEnParticules() {
       /** Pour cacher le mot si besoin (1 = visible). */
       uVisible: { value: 1 },
       uLogo: { value: 0 },
+      /** Le logo du premier plan (LogoParticules) prend le relais : celui de la scène s'efface. */
+      uRelais: { value: 0 },
       uLogoMatrice: { value: new THREE.Matrix4() },
       /** Taille des particules dans le logo (le logo est petit : particules fines). */
       uLogoTaille: { value: 0.16 },
@@ -202,6 +209,7 @@ export function MotEnParticules() {
       logoEchelle.setScalar(largeurPx / pxParUnite / LARGEUR_MOT2);
       (m.uniforms.uLogoMatrice.value as THREE.Matrix4).compose(logoPos, cam.quaternion, logoEchelle);
       m.uniforms.uLogo.value = defilement.quitteAccueil;
+      m.uniforms.uRelais.value = relaisLogo();
     }
 
     // Sur un écran étroit (téléphone), on réduit le mot pour qu'il tienne en largeur.

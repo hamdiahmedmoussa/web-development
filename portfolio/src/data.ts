@@ -7,7 +7,8 @@ export const moi = {
   prenom: "Hamdi",
   /** Lettre du logo en haut à gauche (« H. »). */
   initiale: "H",
-  sousTitre: "Étudiant en ingénierie électrique et énergétique à Djibouti. Je fais des sites pour les commerces.",
+  /** Le sous-titre de l'accueil : une ligne par élément. Pas de ville : Hamdi vise aussi l'international (Upwork, Fiverr). */
+  sousTitre: ["Étudiant en ingénierie électrique et énergétique.", "Je crée des sites web qui font venir des clients."],
   ville: "Djibouti",
   annee: 2026,
   /** Numéro WhatsApp professionnel (le même que celui des démos), sans « + » ni espaces. */
@@ -242,7 +243,7 @@ export const offres = {
       prix: 35000,
       prixNormal: 50000,
       delai: "7 jours",
-      inclus: ["Site sur une page, pensé téléphone", "Jusqu'à 10 produits ou prestations", "WhatsApp, appel, itinéraire Google Maps", "Ouvert / fermé à l'heure de Djibouti", "Fiche Google Maps et nom de domaine"],
+      inclus: ["Site sur une page, pensé téléphone", "Jusqu'à 10 produits ou prestations", "WhatsApp, appel, itinéraire Google Maps", "Ouvert / fermé à votre heure locale", "Fiche Google Maps et nom de domaine"],
       enAvant: false,
     },
     {
@@ -298,7 +299,7 @@ export const tauxEuroMisAJour = "novembre 2026";
 export const services = [
   {
     titre: "Un site pensé pour le téléphone",
-    detail: "Vos produits, vos prix, vos horaires avec « ouvert » ou « fermé » à l'heure de Djibouti, et un bouton pour vous écrire, vous appeler ou venir.",
+    detail: "Vos produits, vos prix, vos horaires avec « ouvert » ou « fermé » à votre heure locale, et un bouton pour vous écrire, vous appeler ou venir.",
     exemple: "hanscake",
   },
   {

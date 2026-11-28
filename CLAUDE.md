@@ -68,7 +68,8 @@ Prospection : Han'sCake n'a pas acheté, mais **a accepté que Hamdi montre le s
 - Scène 3D (Three.js via @react-three/fiber) : étoiles, mer de nuages, poussière, caméra pilotée par le défilement (Lenis).
 - Intro : « PORTFOLIO » en particules dorées → « HAMDI ». Noir chaud + or vif (dégradé or → ambre) ; une seule police, Manrope (titres 800, petites indications 600). Plus de police mono (zéro barré, capitales espacées = « fait par IA » selon Hamdi), plus de numéros « (07) » ni de mot en or dans les titres : titres = phrases.
 - Main en or (`src/scene/main/`, modèle WebXR MIT, squelette « à plat » → cinématique faite à la main) : monte des nuages, index levé, rayons au bout du doigt.
-- Logo : plus de « H. ». Quand on quitte l'accueil, les particules de HAMDI volent en haut à gauche et forment le logo (uLogo dans MotEnParticules.tsx) ; Entete.tsx = lien invisible au même endroit.
+- Logo : plus de « H. ». Quand on quitte l'accueil, les particules de HAMDI volent en haut à gauche et forment le logo (uLogo dans MotEnParticules.tsx) ; une fois posé, LogoParticules.tsx (canvas 2D dans l'en-tête) prend le relais au premier plan, avec un fondu sombre en haut de l'écran.
+- Accueil : pas de ville dans le sous-titre (Hamdi vise aussi Upwork et Fiverr), deux lignes.
 - Menu : plus de barre en haut ; barre incurvée en verre sur le bord droit (`interface/Rail.tsx`, en bas sur téléphone).
 - Étape 2 faite : section « boîte à outils » (500vh, sticky), la main vient devant la caméra et compte 1 à 5 (`competences` dans data.ts, `poseDuCompte` dans poses.ts).
 - Étape 3 faite : section Projets « collée » (un écran par projet), la main ouverte en plateau présente la carte (capture + vrai chiffre de `details`).

@@ -5,14 +5,14 @@
 */
 import { moi } from "../data";
 
-const message = "Bonjour Hamdi, j'ai vu votre portfolio. J'ai un commerce et je voudrais un site : ";
+const message = "Bonjour Hamdi, j'ai vu votre portfolio. J'ai une activité et je voudrais un site : ";
 
 export function Contact() {
   const lien = `https://wa.me/${moi.whatsapp}?text=${encodeURIComponent(message)}`;
   return (
     <div className="contact">
       <p className="contact__phrase">
-        Vous avez un commerce à {moi.ville} ? Dites-moi ce que vous vendez : je vous réponds dans la journée, avec la formule qui vous convient.
+        Vous avez un commerce ou une activité ? Dites-moi ce que vous vendez : je vous réponds dans la journée, avec la formule qui vous convient.
       </p>
       <a className="contact__bouton" href={lien} target="_blank" rel="noopener noreferrer">
         Écrire sur WhatsApp
