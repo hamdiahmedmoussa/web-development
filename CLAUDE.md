@@ -8,7 +8,15 @@
   (Upwork, Fiverr, Malt). Modèle visé : site + fiche Google + **abonnement mensuel** (revenus récurrents).
 - Les démos envoient les commandes au numéro professionnel de Hamdi (voir `config.ts` de chaque projet).
 - Branche de travail : `claude/bonsoir-dfiqdz` (ne pas toucher `main`). Un commit par étape, puis push.
+- Mention de co-auteur dans les commits : Hamdi la garde (il a changé d'avis le 16/11/2026), ne pas réécrire l'historique.
 - Sur son PC (Windows, Git Bash / VS Code) : `git pull`, puis `npm install`, puis `npm run dev`.
+
+## Apprentissage (`cours/`)
+
+- Hamdi veut comprendre chaque projet en détail, puis le **reconstruire seul** dans `entrainement/` (ignoré par Git).
+- Ordre : Diva Salon (cours 1 écrit) → Han'sCake → drone → bras → portfolio, puis Python (détecteur, labo Modbus).
+- Format d'un cours : conception, notions React avec renvoi aux fichiers, tableau d'étapes de reconstruction,
+  questions avec réponses repliées, variante personnelle.
 
 ## Règles de style décidées avec Hamdi
 
@@ -41,6 +49,9 @@ Le site :
 - `config.whatsappCommandes` = numéro de Hamdi pendant la démo ; remettre `25377525293` pour le vrai site.
 - À confirmer avec eux : noms et prix des gâteaux, horaires, adresse Cité Saoudi, liens Facebook/TikTok, logo.
 
+En ligne : https://web-development.hamdiahmedmoussa.workers.dev (Cloudflare Workers, construit depuis `main`,
+dossier `hanscake`). Pour publier : fusionner la branche de travail dans `main`.
+
 Prospection : Han'sCake n'a pas acheté, mais **a accepté que Hamdi montre le site comme exemple** (portfolio, prospection) : c'est aussi une publicité pour eux.
 
 ## Projet 2 : `diva-salon/` (salon de beauté)
@@ -69,6 +80,35 @@ Prospection : Han'sCake n'a pas acheté, mais **a accepté que Hamdi montre le s
   bandeau « Projet concept » visible. Servent d'exemples pour prospecter barbiers et hébergements.
 - Photos d'illustration Unsplash (chargées depuis Unsplash, en WebP/AVIF).
 - Portfolio, étape 4 faite : les 5 projets en « panneaux de verre » (`projets` dans `portfolio/src/data.ts`), liens vides tant que rien n'est en ligne.
+
+## Projets d'ingénierie : dépôt séparé `hamdiahmedmoussa/engineering-project`
+
+- Branche de travail : **`claude/projets-ingenierie`** (contient tout ; `claude/drone-gestes` = ancienne).
+- `compteur-energie/` : ESP32 + pince SCT-013-030, tableau de bord web servi par l'ESP32 (W, kWh, FDJ selon
+  le tarif saisi), mode simulation, tests des calculs en C++. Pas encore compilé pour ESP32 (outils Arduino
+  inaccessibles depuis cette session) : premier téléversement à faire par Hamdi. Suite prévue : PZEM-004T.
+- `suivi-solaire/` : ESP32 + INA219 + DS18B20, production, perte due à la chaleur, puissance à 25 °C,
+  courbe du jour, repère de nettoyage (poussière). Même style d'interface que le compteur (sable, terre cuite, phrases).
+- Interfaces des projets ESP32 : chaleureuses et douces (demande de Hamdi), pas de tableau de bord sombre générique.
+- `coupure-clim/` : ESP32 + LED et récepteur infrarouge (IRremoteESP8266, protocole selon la marque) + radar LD2410 + DHT22.
+  Aucun 220 V. Règles testées (pièce vide 15 min, jamais la nuit 22 h-7 h, éco 24 °C une fois, alerte surchauffe).
+- `bras-gestes/` : bras + main à 5 doigts (9 servos) : React + MediaPipe (points image + 3D) → Web Serial (USB) → ESP32 → PCA9685.
+  Doigts = somme des angles des articulations (3D), poignet = rotation type poignée de porte.
+  Limites en double (reglages.ts et limites.h), un test vérifie qu'elles sont identiques ; l'ESP32 refuse tout hors limites.
+- `station-meteo/` : ESP32 + BME280 + PMS5003 (réveillé 30 s / 5 min), ressenti NOAA, niveaux PM EPA 2024, tendance pression.
+- Les 5 projets prévus sont faits (code + tests ; aucun encore compilé pour ESP32 ni testé avec du vrai matériel).
+- Sécurité (`SECURITE.md`, `commun/securite.h` recopié par `outils/verifier-securite.sh`) : Digest auth sur chaque page,
+  compilation refusée avec mots de passe d'exemple, en-tête X-Tableau contre CSRF (clim).
+  Règle cyber : jamais sans autorisation écrite.
+- `detecteur-arnaques/` : règles explicables + Bayes naïf maison (Python stdlib), page locale port 8090.
+  L'IA seule ne peut pas accuser. Données = exemples écrits pour l'apprentissage (à compléter, anonymisés).
+- `labo-ot/` : poste électrique simulé (Modbus écrit à la main, Python sans dépendance), pare-feu Modbus
+  (regles.py), supervision web soft, démo d'attaque bornée (--labo, IP privées). 13 tests.
+  Version ESP32 faite (firmware/automate-esp32, réseau Wi-Fi isolé « Labo-OT », poste.h testé). Suite : pare-feu sur Raspberry Pi.
+- `drone-gestes/` : simulateur de drone piloté par les gestes
+  (webcam + MediaPipe + 3D, 15 tests). Suite : vrai drone DJI Tello via un pont Python (`djitellopy`).
+  Vérifier la réglementation drones à Djibouti avant achat.
+- Ce dépôt-ci (`web-development`) reste réservé aux sites web.
 
 ## Autres prospects repérés (à vérifier avant contact)
 
