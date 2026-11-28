@@ -20,8 +20,9 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--rouge);
-  color: #fff;
+  /* 10 % : le rouge reste réservé aux actions, les numéros passent en brun */
+  background: var(--texte);
+  color: var(--fond);
   font-weight: 700;
 }
 

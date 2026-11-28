@@ -1,5 +1,6 @@
 .carte {
-  background: var(--panneau);
+  /* 30 % : le blanc des cartes, éclairé en haut à droite comme sous une lampe */
+  background: radial-gradient(90% 70% at 100% 0%, #fff8ee, var(--panneau) 60%);
   border-block: 1px solid var(--trait);
   padding-block: 56px;
 }

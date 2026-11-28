@@ -1,5 +1,5 @@
 .infos {
-  background: var(--fonce);
+  background: radial-gradient(120% 90% at 85% 0%, var(--fonce-2), var(--fonce) 60%);
   color: var(--sur-fonce);
   padding-block: 56px;
 }

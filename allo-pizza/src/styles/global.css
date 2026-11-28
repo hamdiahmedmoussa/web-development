@@ -12,7 +12,8 @@ html {
 body {
   margin: 0;
   overflow-x: clip;
-  background: var(--fond);
+  /* 60 % : la farine, en dégradé très doux du clair au plus chaud */
+  background: linear-gradient(180deg, var(--fond) 0%, var(--fond-chaud) 100%);
   color: var(--texte);
   font-family: var(--police-texte);
   font-size: 1.0625rem;
