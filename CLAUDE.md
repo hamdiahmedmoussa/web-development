@@ -66,7 +66,8 @@ Prospection : Han'sCake n'a pas acheté, mais **a accepté que Hamdi montre le s
 ## Projet 3 : `portfolio/` (portfolio de Hamdi)
 
 - Scène 3D (Three.js via @react-three/fiber) : étoiles, mer de nuages, poussière, caméra pilotée par le défilement (Lenis).
-- Intro : « PORTFOLIO » en particules dorées → « HAMDI ». Noir bleuté + or pâle ; Instrument Serif, Inter, JetBrains Mono.
+- Intro : « PORTFOLIO » en particules dorées → « HAMDI ». Noir chaud + or vif (dégradé or → ambre) ; Manrope (titres 800) + Martian Mono.
+- Main en or (`src/scene/main/`, modèle WebXR MIT, squelette « à plat » → cinématique faite à la main) : monte des nuages, index levé, rayons au bout du doigt. Suite : tuiles de compétences, main qui compte au défilement.
 - Faites : étapes 1, 2 et 4 (projets). À venir : accueil + photo, manifeste, compétences,
   parcours, contact. Chiffres et certifications : uniquement des vrais.
 - Contenu dans `src/data.ts`. Téléphone : particules ÷ 3, sans effets lourds.

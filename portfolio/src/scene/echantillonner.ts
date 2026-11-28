@@ -12,9 +12,11 @@ export async function pointsDuMot(
   /** Largeur du mot dans la scène 3D, en unités. */
   largeur: number,
   police: string,
+  /** Épaisseur du trait (400 = normal, 800 = très gras : plus de particules par lettre). */
+  graisse = 400,
 ): Promise<Float32Array> {
   const taille = 240;
-  const fonte = `400 ${taille}px "${police}"`;
+  const fonte = `${graisse} ${taille}px "${police}"`;
   // On attend que la police soit chargée, sinon le canvas utiliserait une police de secours.
   await document.fonts.load(fonte);
 

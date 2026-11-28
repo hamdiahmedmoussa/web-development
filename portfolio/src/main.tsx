@@ -1,7 +1,5 @@
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
-import "@fontsource-variable/inter";
-import "@fontsource-variable/jetbrains-mono";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/martian-mono";
 import "./styles/base.css";
 import "./styles/interface.css";
 import "./styles/projets.css";

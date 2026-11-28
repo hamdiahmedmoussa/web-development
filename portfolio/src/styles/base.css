@@ -1,21 +1,24 @@
 /*
   COULEURS, POLICES ET RÈGLES DE BASE
-  Noir bleuté, brume gris chaud, un seul éclat : l'or pâle.
+  60 % noir chaud, 30 % brume et texte crème, 10 % or vif (du jaune soleil à l'ambre).
 */
 :root {
-  --fond: #07080c;
-  --fond-haut: #0d0f16;
-  --brume: #cfccc4;
-  --or: #f3e6c4;
-  --or-vif: #fff6dd;
-  --texte: #ece8df;
-  --texte-doux: #8a8a90;
-  --trait: rgba(255, 255, 255, 0.18);
+  --fond: #080706;
+  --fond-haut: #110d09;
+  --brume: #d6cfc2;
+  --or: #f5c451;
+  --or-vif: #ffe7a3;
+  --ambre: #ff9d3d;
+  /* L'or « actif » : un dégradé plutôt qu'une couleur plate (titres en relief, filets, boutons). */
+  --or-degrade: linear-gradient(100deg, #ffe7a3 0%, #f5c451 40%, #ff9d3d 100%);
+  --texte: #f1ebe0;
+  --texte-doux: #9a9286;
+  --trait: rgba(245, 196, 81, 0.22);
 
-  /* Trois familles : serif pour les titres, sans-serif pour le texte, mono pour les petits repères. */
-  --serif: "Instrument Serif", "Times New Roman", serif;
-  --sans: "Inter Variable", "Segoe UI", system-ui, sans-serif;
-  --mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  /* Deux familles : Manrope (titres très gras et texte), Martian Mono (petits repères techniques). */
+  --serif: "Manrope Variable", "Segoe UI", system-ui, sans-serif;
+  --sans: "Manrope Variable", "Segoe UI", system-ui, sans-serif;
+  --mono: "Martian Mono Variable", ui-monospace, monospace;
 
   --marge: 16px;
   /* Courbe « expo.out » : démarre vite, termine très doucement. */

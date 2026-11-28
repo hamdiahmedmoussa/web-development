@@ -1,0 +1,143 @@
+/*
+  LA MAIN EN OR
+  Le modèle (public/models/main-droite.glb, licence MIT) vient de la réalité virtuelle : son squelette
+  est « à plat ». Chaque articulation est posée directement sous la racine, sans parent-enfant,
+  car un casque VR donne la position de chaque articulation séparément.
+  Plier une phalange ne déplace donc PAS les suivantes : on fait nous-mêmes la « cinématique directe ».
+  Pour chaque doigt, de la paume vers le bout : l'articulation tourne d'un angle, et tout ce qui suit
+  (articulations et bout du doigt) tourne avec elle autour de son centre.
+  L'axe de pliage est calculé au chargement (direction du doigt × direction de la paume) :
+  le doigt se replie toujours vers la paume, quel que soit l'angle du modèle.
+*/
+import { useGLTF } from "@react-three/drei";
+import { useFrame } from "@react-three/fiber";
+import { useEffect, useMemo, useRef } from "react";
+import * as THREE from "three";
+import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
+import { appareil } from "../../appareil";
+import { horloge, lisse } from "../horloge";
+import { FIN_INTRO } from "../MotEnParticules";
+import { DOIGTS, POSES, type Doigt, type Pose } from "./poses";
+
+const FICHIER = "/models/main-droite.glb";
+
+/** Position du bout de l'index dans la scène, mise à jour à chaque image : les rayons et la lueur s'y accrochent. */
+export const boutIndex = new THREE.Vector3(0, -100, 0);
+
+/** La chaîne de chaque doigt, de la paume vers le bout, et l'angle maximal de chaque articulation. */
+const CHAINES: Record<Doigt, { articulations: string[]; angles: number[] }> = {
+  thumb: { articulations: ["metacarpal", "phalanx-proximal", "phalanx-distal", "tip"], angles: [0.5, 0.6, 0.9] },
+  "index-finger": { articulations: ["metacarpal", "phalanx-proximal", "phalanx-intermediate", "phalanx-distal", "tip"], angles: [0, 1.45, 1.6, 1.1] },
+  "middle-finger": { articulations: ["metacarpal", "phalanx-proximal", "phalanx-intermediate", "phalanx-distal", "tip"], angles: [0, 1.45, 1.6, 1.1] },
+  "ring-finger": { articulations: ["metacarpal", "phalanx-proximal", "phalanx-intermediate", "phalanx-distal", "tip"], angles: [0, 1.45, 1.6, 1.1] },
+  "pinky-finger": { articulations: ["metacarpal", "phalanx-proximal", "phalanx-intermediate", "phalanx-distal", "tip"], angles: [0, 1.4, 1.5, 1.0] },
+};
+
+interface Chaine {
+  os: THREE.Object3D[];
+  reposPos: THREE.Vector3[];
+  reposRot: THREE.Quaternion[];
+  angles: number[];
+  axe: THREE.Vector3;
+}
+
+export function Main({ pose = POSES.accueil as Pose }: { pose?: Pose }) {
+  const { scene } = useGLTF(FICHIER);
+  const modele = useMemo(() => clone(scene), [scene]);
+  const groupe = useRef<THREE.Group>(null);
+
+  // Toutes les articulations sont sous la même racine : leurs positions « locales » sont dans un même repère.
+  const chaines = useMemo(() => {
+    const trouver = (nom: string) => modele.getObjectByName(nom)!;
+    const p = (nom: string) => trouver(nom).position.clone();
+    const paume = p("middle-finger-tip").sub(p("wrist")).cross(p("pinky-finger-tip").sub(p("index-finger-tip"))).normalize();
+
+    const resultat = new Map<Doigt, Chaine>();
+    for (const doigt of DOIGTS) {
+      const { articulations, angles } = CHAINES[doigt];
+      const os = articulations.map((a) => trouver(`${doigt}-${a}`));
+      const base = doigt === "thumb" ? 0 : 1;
+      const direction = os[os.length - 1].position.clone().sub(os[base].position).normalize();
+      resultat.set(doigt, {
+        os,
+        reposPos: os.map((o) => o.position.clone()),
+        reposRot: os.map((o) => o.quaternion.clone()),
+        angles,
+        axe: direction.cross(paume).normalize(),
+      });
+    }
+    return resultat;
+  }, [modele]);
+
+  // La liste des os dans la console (pour régler les poses), et le matériau or.
+  useEffect(() => {
+    const noms: string[] = [];
+    modele.traverse((o) => o.name && (o.name.includes("finger") || o.name.startsWith("thumb") || o.name === "wrist") && noms.push(o.name));
+    console.info("Main 3D, os disponibles :", noms.join(", "));
+    const or = new THREE.MeshPhysicalMaterial({
+      color: "#e8b04a",
+      metalness: 1,
+      roughness: 0.24,
+      clearcoat: 0.7,
+      clearcoatRoughness: 0.18,
+      envMapIntensity: 1.25,
+    });
+    modele.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (m.isMesh) {
+        m.material = or;
+        m.frustumCulled = false;
+      }
+    });
+  }, [modele]);
+
+  // Tableaux de travail réutilisés à chaque image (pas de nouvel objet 60 fois par seconde).
+  const travail = useMemo(() => ({ pos: [] as THREE.Vector3[], rot: [] as THREE.Quaternion[], R: new THREE.Quaternion(), v: new THREE.Vector3() }), []);
+
+  useFrame((etat) => {
+    const { pos, rot, R, v } = travail;
+    for (const [doigt, c] of chaines) {
+      const n = c.os.length;
+      for (let i = 0; i < n; i++) {
+        (pos[i] ??= new THREE.Vector3()).copy(c.reposPos[i]);
+        (rot[i] ??= new THREE.Quaternion()).copy(c.reposRot[i]);
+      }
+      // De la paume vers le bout : chaque articulation entraîne tout ce qui la suit.
+      for (let k = 0; k < c.angles.length; k++) {
+        const angle = c.angles[k] * pose.plie[doigt];
+        if (angle === 0) continue;
+        R.setFromAxisAngle(c.axe, angle);
+        for (let i = k; i < n; i++) {
+          if (i > k) pos[i].copy(v.copy(pos[i]).sub(pos[k]).applyQuaternion(R).add(pos[k]));
+          rot[i].premultiply(R);
+        }
+      }
+      for (let i = 0; i < n; i++) {
+        c.os[i].position.copy(pos[i]);
+        c.os[i].quaternion.copy(rot[i]);
+      }
+    }
+
+    const g = groupe.current;
+    if (!g) return;
+    // La main monte de la mer de nuages à la fin de l'intro, puis « respire » doucement.
+    const t = horloge.depuisDebut();
+    const montee = appareil.mouvementReduit ? 1 : lisse((t - (FIN_INTRO - 1.2)) / 2.2);
+    const temps = etat.clock.elapsedTime;
+    const souffle = appareil.mouvementReduit ? 0 : Math.sin(temps * 0.9) * 0.003;
+    g.position.y = (montee - 1) * 0.25 + souffle;
+    g.rotation.set(pose.poignet[0], pose.poignet[1] + (appareil.mouvementReduit ? 0 : Math.sin(temps * 0.4) * 0.04), pose.poignet[2]);
+    g.visible = montee > 0.001;
+
+    // Où est le bout de l'index maintenant ? (pour la lueur et les rayons)
+    chaines.get("index-finger")!.os.at(-1)!.getWorldPosition(boutIndex);
+  });
+
+  return (
+    <group ref={groupe}>
+      <primitive object={modele} />
+    </group>
+  );
+}
+
+useGLTF.preload(FICHIER);

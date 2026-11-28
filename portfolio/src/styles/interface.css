@@ -40,7 +40,9 @@ main button {
 
 .logo {
   font-family: var(--serif);
-  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-size: 28px;
   line-height: 1;
   text-decoration: none;
 }
@@ -193,11 +195,16 @@ main button {
 .titre h2 {
   margin: 8px 0 0;
   font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(44px, 7vw, 96px);
-  line-height: 1;
-  letter-spacing: -0.01em;
+  font-weight: 800;
+  font-size: clamp(40px, 6.5vw, 88px);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
 }
+/* Le mot mis en avant : pas d'italique, un or en dégradé (le 10 % de la page). */
 .titre em {
-  color: #b9b4aa;
+  font-style: normal;
+  background: var(--or-degrade);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

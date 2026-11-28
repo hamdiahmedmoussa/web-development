@@ -72,9 +72,12 @@ const fragmentShader = /* glsl */ `
     if (d > 0.5) discard;
     float doux = smoothstep(0.5, 0.05, d);
     // 3 particules sur 4 dorées (or pâle), 1 sur 4 argentée.
-    vec3 or = vec3(0.98, 0.84, 0.58);
-    vec3 argent = vec3(0.80, 0.82, 0.88);
-    vec3 couleur = mix(or, argent, step(0.75, vHasard));
+    // Or vif, ambre et quelques éclats crème : un or « actif » plutôt qu'un or pâle.
+    vec3 or = vec3(0.96, 0.77, 0.32);
+    vec3 ambre = vec3(1.0, 0.62, 0.24);
+    vec3 creme = vec3(1.0, 0.91, 0.64);
+    vec3 couleur = mix(or, ambre, step(0.55, vHasard));
+    couleur = mix(couleur, creme, step(0.85, vHasard));
     gl_FragColor = vec4(couleur * (0.75 + vEclat * 0.35), doux * vEclat * 0.6);
   }
 `;
@@ -104,8 +107,8 @@ export function MotEnParticules() {
   useEffect(() => {
     let annule = false;
     Promise.all([
-      pointsDuMot(intro.mot1, nombre, LARGEUR_MOT1, "Instrument Serif"),
-      pointsDuMot(intro.mot2, nombre, LARGEUR_MOT2, "Instrument Serif"),
+      pointsDuMot(intro.mot1, nombre, LARGEUR_MOT1, "Manrope Variable", 800),
+      pointsDuMot(intro.mot2, nombre, LARGEUR_MOT2, "Manrope Variable", 800),
     ]).then(([mot1, mot2]) => {
       if (!annule) setFormes({ mot1, mot2 });
     });

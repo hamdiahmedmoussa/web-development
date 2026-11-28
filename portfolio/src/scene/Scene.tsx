@@ -10,6 +10,7 @@ import { Brume } from "./Brume";
 import { Camera } from "./Camera";
 import { ChampDePoints, placerEtoile, placerPoussiere } from "./Etoiles";
 import { MotEnParticules } from "./MotEnParticules";
+import { MainDoree } from "./main/MainDoree";
 
 export function Scene() {
   return (
@@ -19,7 +20,7 @@ export function Scene() {
         dpr={[1, 1.5]}
         gl={{ antialias: false, powerPreference: "high-performance" }}
       >
-        <color attach="background" args={["#07080c"]} />
+        <color attach="background" args={["#080706"]} />
         <Camera />
         <ChampDePoints nombre={combien(3500)} placer={placerEtoile} taille={420} couleur="#ece8df" opacite={0.9} />
         <ChampDePoints
@@ -32,6 +33,7 @@ export function Scene() {
         />
         <Brume />
         <MotEnParticules />
+        <MainDoree />
 
         {/* Effets de lumière (halo doré, coins assombris, grain de film) : ordinateur seulement. */}
         {!appareil.leger && (
