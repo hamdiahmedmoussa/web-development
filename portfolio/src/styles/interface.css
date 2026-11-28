@@ -38,16 +38,22 @@ main button {
   pointer-events: auto;
 }
 
+/* Zone cliquable posée sur le logo en particules (même place, même taille). */
 .logo {
-  font-family: var(--serif);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  font-size: 28px;
-  line-height: 1;
-  text-decoration: none;
+  display: block;
+  width: 118px;
+  height: 36px;
 }
-.logo span {
-  color: var(--or);
+.logo:focus-visible {
+  outline: 1px solid var(--or);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+@media (max-width: 760px) {
+  .logo {
+    width: 92px;
+    height: 28px;
+  }
 }
 
 /* ---------- La barre incurvée (bord droit ; en bas sur téléphone) ---------- */

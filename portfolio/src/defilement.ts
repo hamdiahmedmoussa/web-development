@@ -22,6 +22,8 @@ const zero = (): Avancee => ({ entree: 0, avance: 0, sortie: 0 });
 export const defilement = {
   /** 0 en haut de la page, 1 tout en bas. */
   progression: 0,
+  /** On quitte l'accueil : 0 tout en haut, 1 après presque un écran (le nom part en haut à gauche). */
+  quitteAccueil: 0,
   /** « La boîte à outils » : la main compte. */
   competences: zero(),
   /** « Projets choisis » : la main présente chaque projet. */
@@ -57,6 +59,7 @@ function mettreAJour(y: number) {
   defilement.progression = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
   // La barre fine sur le bord droit lit cette variable CSS.
   document.documentElement.style.setProperty("--progression", String(defilement.progression));
+  defilement.quitteAccueil = borne(y / (window.innerHeight * 0.85));
   suivre("competences", defilement.competences);
   suivre("projets", defilement.projets);
   abonnes.forEach((f) => f());

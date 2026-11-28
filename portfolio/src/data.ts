@@ -7,7 +7,7 @@ export const moi = {
   prenom: "Hamdi",
   /** Lettre du logo en haut à gauche (« H. »). */
   initiale: "H",
-  sousTitre: "Étudiant ingénieur en électricité à Djibouti. Je fais des sites pour les commerces.",
+  sousTitre: "Étudiant en ingénierie électrique et énergétique à Djibouti. Je fais des sites pour les commerces.",
   ville: "Djibouti",
   annee: 2026,
   /** Numéro WhatsApp professionnel (le même que celui des démos), sans « + » ni espaces. */
@@ -68,7 +68,7 @@ export const competences = [
   },
   {
     nom: "Électricité & énergie",
-    detail: "Ma formation. Compteur d'énergie et suivi de panneau solaire sur ESP32.",
+    detail: "Ma formation : ingénierie électrique et énergétique. Compteur d'énergie et suivi de panneau solaire sur ESP32.",
     preuve: "Code écrit et testé en simulation, pas encore sur du vrai matériel",
   },
 ];
@@ -337,7 +337,7 @@ export const parcours = [
     quand: "2024 – 2026",
     titre: "Deux années validées",
     lieu: "Université de Djibouti, école d'ingénieurs",
-    detail: "Électricité et énergie.",
+    detail: "Ingénierie électrique et énergétique.",
   },
   {
     quand: "Depuis 2 ans",
@@ -349,7 +349,7 @@ export const parcours = [
     quand: "2026 – 2027",
     titre: "Troisième année, pour la licence",
     lieu: "Université de Djibouti, école d'ingénieurs",
-    detail: "La dernière année avant le bac+3.",
+    detail: "Licence en ingénierie électrique et énergétique : la dernière année avant le bac+3.",
     maintenant: true,
   },
   { quand: "Avril – mai 2027", titre: "Premier stage", lieu: "À venir", detail: "", avenir: true },

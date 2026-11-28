@@ -1,5 +1,7 @@
 /*
   « PORTFOLIO » QUI SE FORME, SE DISPERSE, PUIS DEVIENT « HAMDI »
+  Puis, quand on descend : les particules s'envolent une à une vers le coin en haut à gauche
+  et y reforment le nom en petit. C'est le logo du site (il remplace l'ancien « H. »).
   Chaque particule connaît trois positions :
     - aDepart : dans la brume, en bas (d'où elle monte) ;
     - aMot1   : sa place dans « PORTFOLIO » ;
@@ -24,6 +26,10 @@ const vertexShader = /* glsl */ `
   uniform float uPixel;
   uniform float uCalme;
   uniform float uEchelle;
+  // Le logo : uLogo va de 0 (nom à l'accueil) à 1 (nom en petit, en haut à gauche).
+  uniform float uLogo;
+  uniform mat4 uLogoMatrice;
+  uniform float uLogoTaille;
   attribute vec3 aDepart;
   attribute vec3 aMot1;
   attribute vec3 aMot2;
@@ -54,10 +60,18 @@ const vertexShader = /* glsl */ `
     p.y += cos(uTemps * 0.9 + aHasard * 31.0) * agitation;
     p.z += sin(uTemps * 0.5 + aHasard * 17.0) * agitation;
 
-    vec4 mv = modelViewMatrix * vec4(p, 1.0);
+    // 3. Vers le logo : chaque particule part avec son propre retard, en faisant une petite courbe.
+    float h = fract(aHasard * 3.71);
+    float l = smoothstep(h * 0.5, h * 0.5 + 0.5, uLogo);
+    vec3 accueil = (modelMatrix * vec4(p, 1.0)).xyz;
+    vec3 logo = (uLogoMatrice * vec4(aMot2, 1.0)).xyz;
+    vec3 courbe = vec3(sin(aHasard * 50.0), 1.0, cos(aHasard * 50.0)) * sin(l * 3.14159) * 1.2;
+    vec3 monde = mix(accueil, logo, l) + courbe;
+
+    vec4 mv = viewMatrix * vec4(monde, 1.0);
     gl_Position = projectionMatrix * mv;
     // Si le mot est réduit (téléphone), les particules le sont aussi : sinon elles se chevauchent.
-    gl_PointSize = uTaille * uEchelle * uPixel * (0.55 + aHasard * 0.9) / -mv.z;
+    gl_PointSize = uTaille * mix(uEchelle, uLogoTaille, l) * uPixel * (0.55 + aHasard * 0.9) / -mv.z;
 
     vHasard = aHasard;
     vEclat = 0.65 + 0.35 * sin(uTemps * 2.2 + aHasard * 60.0);
@@ -92,6 +106,9 @@ const TEMPS = {
 };
 /** Durée totale de l'intro : l'interface apparaît après. */
 export const FIN_INTRO = TEMPS.debutMot2 + TEMPS.dureeMot2;
+
+const logoPos = new THREE.Vector3();
+const logoEchelle = new THREE.Vector3();
 
 /** Largeur des mots dans la scène, en unités 3D. */
 const LARGEUR_MOT1 = 20;
@@ -148,8 +165,12 @@ export function MotEnParticules() {
       uPixel: { value: Math.min(window.devicePixelRatio, 1.5) * 1000 },
       uCalme: { value: appareil.mouvementReduit ? 0 : 1 },
       uEchelle: { value: 1 },
-      /** 1 = mot visible ; descend à 0 quand la section « boîte à outils » arrive (le titre prend la place). */
+      /** Pour cacher le mot si besoin (1 = visible). */
       uVisible: { value: 1 },
+      uLogo: { value: 0 },
+      uLogoMatrice: { value: new THREE.Matrix4() },
+      /** Taille des particules dans le logo (le logo est petit : particules fines). */
+      uLogoTaille: { value: 0.16 },
     }),
     [],
   );
@@ -164,7 +185,24 @@ export function MotEnParticules() {
       m.uniforms.uForme2.value = lisse((t - TEMPS.debutMot2) / TEMPS.dureeMot2);
     }
 
-    m.uniforms.uVisible.value = 1 - lisse(defilement.competences.entree * 1.4);
+    // Le logo, en haut à gauche, à 6 unités devant la caméra : on calcule sa place à chaque image
+    // (la caméra bouge pendant le défilement, le logo doit rester collé à l'écran).
+    {
+      const cam = camera as THREE.PerspectiveCamera;
+      const tel = size.width < 760;
+      const d = 6;
+      const demiHauteur = d * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
+      const demiLargeur = demiHauteur * (size.width / size.height);
+      const pxParUnite = size.height / 2 / demiHauteur;
+      const largeurPx = tel ? 92 : 118;
+      const margePx = tel ? 16 : 40;
+      const hautPx = tel ? 30 : 36;
+      logoPos.set(-demiLargeur + (margePx + largeurPx / 2) / pxParUnite, demiHauteur - hautPx / pxParUnite, -d);
+      logoPos.applyQuaternion(cam.quaternion).add(cam.position);
+      logoEchelle.setScalar(largeurPx / pxParUnite / LARGEUR_MOT2);
+      (m.uniforms.uLogoMatrice.value as THREE.Matrix4).compose(logoPos, cam.quaternion, logoEchelle);
+      m.uniforms.uLogo.value = defilement.quitteAccueil;
+    }
 
     // Sur un écran étroit (téléphone), on réduit le mot pour qu'il tienne en largeur.
     if (groupe.current) {
