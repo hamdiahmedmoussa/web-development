@@ -32,7 +32,8 @@ export const sections = [
   { id: "services", numero: "04", titre: "Ce que je fais", italique: "pour vous", court: "Services" },
   { id: "process", numero: "05", titre: "Comment", italique: "ça se passe", court: "Process" },
   { id: "offres", numero: "06", titre: "Les", italique: "offres", court: "Offres" },
-  { id: "contact", numero: "07", titre: "Construisons", italique: "quelque chose", court: "Contact" },
+  { id: "parcours", numero: "07", titre: "Le", italique: "parcours", court: "Parcours" },
+  { id: "contact", numero: "08", titre: "Construisons", italique: "quelque chose", court: "Contact" },
 ];
 
 /** La barre incurvée (bord droit) : l'accueil, puis chaque section. */
@@ -323,4 +324,26 @@ export const etapes = [
   { titre: "Je construis le site", detail: "7, 10 ou 14 jours selon la formule, après réception de vos photos et informations." },
   { titre: "Vous validez avant de payer le solde", detail: "Vous testez le site sur votre téléphone. Le solde de 50 % se paie à la mise en ligne." },
   { titre: "Mise en ligne, à votre nom", detail: "Le nom de domaine est à votre nom. Si vous arrêtez l'abonnement, vous gardez tout." },
+];
+
+/**
+ * LE PARCOURS (dit par Hamdi le 28/11/2026). Ne rien ajouter qui ne soit pas vrai.
+ * `maintenant` : l'étape en cours (marquée en or). `avenir` : prévu, pas encore fait.
+ */
+export const parcours = [
+  { quand: "Lycée", titre: "Baccalauréat", lieu: "Lycée LAFA, Djibouti", detail: "" },
+  {
+    quand: "Depuis plus d'un an",
+    titre: "Conception de sites, en autodidacte",
+    lieu: "Formations en ligne et projets",
+    detail: "HTML, CSS, JavaScript, puis React et TypeScript. Les sites de la section Projets en sont le résultat.",
+  },
+  {
+    quand: "2026 – 2027",
+    titre: "Licence, dernière année",
+    lieu: "Université de Djibouti, école d'ingénieurs",
+    detail: "Électricité et énergie.",
+    maintenant: true,
+  },
+  { quand: "Avril – mai 2027", titre: "Premier stage", lieu: "À venir", detail: "", avenir: true },
 ];

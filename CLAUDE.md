@@ -72,7 +72,8 @@ Prospection : Han'sCake n'a pas acheté, mais **a accepté que Hamdi montre le s
 - Étape 2 faite : section « boîte à outils » (500vh, sticky), la main vient devant la caméra et compte 1 à 5 (`competences` dans data.ts, `poseDuCompte` dans poses.ts).
 - Étape 3 faite : section Projets « collée » (un écran par projet), la main ouverte en plateau présente la carte (capture + vrai chiffre de `details`).
 - Offres faites (`offres` et `devises` dans data.ts, recopiés de offre/offre.md) : sélecteur FDJ / € / $ avec particules ; dollar au taux officiel 177,721, euro indicatif (à mettre à jour).
-- Services, Process, Contact (WhatsApp pro), pied de page (HAMDI géant) faits. Section « Parcours » retirée (vide, pas de faits vérifiés) ; à ajouter quand Hamdi donne école, années, diplômes.
+- Services, Process, Contact (WhatsApp pro), pied de page (HAMDI géant) faits.
+- Parcours (dit par Hamdi le 28/11/2026) : bac au lycée LAFA ; Université de Djibouti, école d'ingénieurs, licence en dernière année (2026-2027) ; conception de sites en autodidacte depuis plus d'un an ; premier stage prévu avril-mai 2027. À confirmer : intitulé exact de la licence, sens de « 2 diplômes ».
 - Faites : étapes 1, 2 et 4 (projets). À venir : accueil + photo, manifeste, compétences,
   parcours, contact. Chiffres et certifications : uniquement des vrais.
 - Contenu dans `src/data.ts`. Téléphone : particules ÷ 3, sans effets lourds.

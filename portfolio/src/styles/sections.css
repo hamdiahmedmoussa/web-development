@@ -231,3 +231,98 @@
     margin-right: 0;
   }
 }
+
+/* ---------- Parcours : une frise ---------- */
+.parcours {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  max-width: 1120px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* La ligne de la frise, derrière les points. */
+.parcours::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--or) 0%, var(--or) 62%, var(--trait) 76%);
+}
+.jalon {
+  position: relative;
+  padding-top: 34px;
+}
+.jalon__point {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--fond);
+  border: 1px solid var(--or);
+}
+.jalon--maintenant .jalon__point {
+  background: var(--or);
+  box-shadow: 0 0 0 6px rgba(245, 196, 81, 0.15), 0 0 24px var(--ambre);
+}
+.jalon--avenir .jalon__point {
+  border-style: dashed;
+  border-color: var(--texte-doux);
+}
+.jalon__quand {
+  margin: 0 0 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--or);
+}
+.jalon__quand span {
+  color: var(--or-vif);
+}
+.jalon--avenir .jalon__quand {
+  color: var(--texte-doux);
+}
+.jalon h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.jalon--avenir h3 {
+  color: var(--texte-doux);
+}
+.jalon__lieu {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--texte-doux);
+}
+.jalon__detail {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--brume);
+}
+
+@media (max-width: 900px) {
+  .parcours {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .parcours::before {
+    top: 0;
+    bottom: 0;
+    left: 7px;
+    right: auto;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(var(--or) 0%, var(--or) 62%, var(--trait) 80%);
+  }
+  .jalon {
+    padding: 0 0 0 36px;
+  }
+}

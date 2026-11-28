@@ -7,6 +7,7 @@ import { Competences } from "./interface/Competences";
 import { Entete } from "./interface/Entete";
 import { Contact } from "./interface/Contact";
 import { Offres } from "./interface/Offres";
+import { Parcours } from "./interface/Parcours";
 import { PiedDePage } from "./interface/PiedDePage";
 import { Process } from "./interface/Process";
 import { Projets } from "./interface/Projets";
@@ -72,6 +73,7 @@ export default function App() {
               {s.id === "services" && <Services />}
               {s.id === "process" && <Process />}
               {s.id === "offres" && <Offres />}
+              {s.id === "parcours" && <Parcours />}
               {s.id === "contact" && <Contact />}
             </section>
           ),
