@@ -1,8 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-// Polices hébergées avec le site : Gloock (titres, serif au caractère marqué), Figtree (textes).
+// Polices hébergées avec le site : Gloock (titres, serif au caractère marqué), Jost (textes, géométrique et élégante).
 import "@fontsource/gloock";
-import "@fontsource-variable/figtree";
+import "@fontsource-variable/jost";
 import "./styles/variables.css";
 import "./styles/global.css";
 import App from "./App.tsx";
