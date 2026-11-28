@@ -3,11 +3,15 @@
   Tous les éléments de l'intro (caméra, particules, interface) comptent le temps
   depuis le même moment : l'ouverture de la page. Ils restent ainsi synchronisés.
 */
-const debut = performance.now();
+let debut = performance.now();
 
 export const horloge = {
-  /** Secondes écoulées depuis l'ouverture de la page. */
+  /** Secondes écoulées depuis le début de l'intro. */
   depuisDebut: () => (performance.now() - debut) / 1000,
+  /** La scène 3D arrive un peu après la page (fichier à part) : l'intro commence à ce moment-là. */
+  demarrer: () => {
+    debut = performance.now();
+  },
 };
 
 /** Courbe douce (accélère puis ralentit), bornée entre 0 et 1. */

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useLocation } from "react-router";
 import { appareil } from "./appareil";
 import { useContenu } from "./langue";
@@ -15,8 +15,11 @@ import { Rail } from "./interface/Rail";
 import { Services } from "./interface/Services";
 import { Titre } from "./interface/Titre";
 import { Viseur } from "./interface/Viseur";
-import { FIN_INTRO } from "./scene/MotEnParticules";
-import { Scene } from "./scene/Scene";
+import { FIN_INTRO } from "./scene/temps";
+
+// La scène 3D (Three.js) est un fichier à part, chargé juste après la page :
+// le texte et les boutons n'attendent pas le gros morceau.
+const Scene = lazy(() => import("./scene/Scene").then((m) => ({ default: m.Scene })));
 
 export default function App() {
   // Retour depuis une page projet (« /#projets ») : on ne refait pas attendre l'intro.
@@ -39,15 +42,37 @@ export default function App() {
     return () => window.clearTimeout(minuteur);
   }, [hash]);
 
+  // L'intro commence quand la scène 3D est prête (elle arrive un peu après la page).
+  // Sécurité : si la 3D ne vient pas (ancien appareil, erreur), l'interface s'affiche quand même.
+  const [scenePrete, setScenePrete] = useState(false);
+
+  // On ne demande la 3D qu'une fois la page dessinée et le navigateur au repos :
+  // le texte et les boutons s'affichent d'abord, sans attendre le gros fichier Three.js.
+  const [chargerScene, setChargerScene] = useState(false);
+  useEffect(() => {
+    const lancer = () => setChargerScene(true);
+    // Safari n'a pas requestIdleCallback : petit délai à la place.
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(lancer, { timeout: 1200 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const minuteur = setTimeout(lancer, 300);
+    return () => clearTimeout(minuteur);
+  }, []);
   useEffect(() => {
     if (introFinie) return;
-    const minuteur = window.setTimeout(() => setIntroFinie(true), (FIN_INTRO - 0.6) * 1000);
+    const attente = scenePrete ? (FIN_INTRO - 0.6) * 1000 : 6000 + FIN_INTRO * 1000;
+    const minuteur = window.setTimeout(() => setIntroFinie(true), attente);
     return () => window.clearTimeout(minuteur);
-  }, [introFinie]);
+  }, [introFinie, scenePrete]);
 
   return (
     <>
-      <Scene />
+      {chargerScene && (
+        <Suspense fallback={null}>
+          <Scene surPret={() => setScenePrete(true)} />
+        </Suspense>
+      )}
       <Entete visible={introFinie} />
       <Rail visible={introFinie} />
       {appareil.pointeurFin && !appareil.mouvementReduit && <Viseur />}

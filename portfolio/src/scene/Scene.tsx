@@ -4,17 +4,28 @@
   c'est la caméra qui se déplace dedans.
 */
 import { Canvas } from "@react-three/fiber";
-import { Bloom, EffectComposer, Noise, Vignette } from "@react-three/postprocessing";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { useQualite } from "../qualite";
 import { Brume } from "./Brume";
+import { horloge } from "./horloge";
 import { Camera } from "./Camera";
 import { ChampDePoints, placerEtoile, placerPoussiere } from "./Etoiles";
 import { MotEnParticules } from "./MotEnParticules";
 import { MainDoree } from "./main/MainDoree";
 import { Surveillance } from "./Surveillance";
 
-export function Scene() {
+// Les effets de lumière (post-traitement) : un fichier à part, jamais téléchargé au niveau « bas ».
+const Effets = lazy(() => import("./Effets").then((m) => ({ default: m.Effets })));
+
+export function Scene({ surPret }: { surPret?: () => void }) {
   const q = useQualite();
+
+  // La scène vient d'arriver : l'intro démarre maintenant (une seule fois).
+  const prevenir = useRef(surPret);
+  useEffect(() => {
+    horloge.demarrer();
+    prevenir.current?.();
+  }, []);
   return (
     <div className="scene" aria-hidden="true">
       <Canvas
@@ -40,19 +51,10 @@ export function Scene() {
 
         <Surveillance />
 
-        {/* Effets de lumière, selon le niveau de qualité :
-            « tous » = halo doré + coins assombris + grain ; « halo » = le halo seul ; « aucun ». */}
-        {q.effets === "tous" && (
-          <EffectComposer multisampling={0}>
-            <Bloom mipmapBlur intensity={0.8} luminanceThreshold={0.45} luminanceSmoothing={0.3} />
-            <Vignette offset={0.25} darkness={0.75} />
-            <Noise opacity={0.035} />
-          </EffectComposer>
-        )}
-        {q.effets === "halo" && (
-          <EffectComposer multisampling={0}>
-            <Bloom mipmapBlur intensity={0.7} luminanceThreshold={0.5} luminanceSmoothing={0.3} />
-          </EffectComposer>
+        {q.effets !== "aucun" && (
+          <Suspense fallback={null}>
+            <Effets niveau={q.effets} />
+          </Suspense>
         )}
       </Canvas>
     </div>

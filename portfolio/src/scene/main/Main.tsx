@@ -17,7 +17,7 @@ import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { appareil } from "../../appareil";
 import { defilement } from "../../defilement";
 import { horloge, lisse } from "../horloge";
-import { FIN_INTRO } from "../MotEnParticules";
+import { FIN_INTRO } from "../temps";
 import { DOIGTS, POSES, melanger, poseDuCompte, type Doigt } from "./poses";
 
 const FICHIER = "/models/main-droite.glb";

@@ -14,7 +14,7 @@ import * as THREE from "three";
 import { appareil } from "../../appareil";
 import { defilement } from "../../defilement";
 import { horloge, lisse } from "../horloge";
-import { FIN_INTRO } from "../MotEnParticules";
+import { FIN_INTRO } from "../temps";
 import { Main, bout } from "./Main";
 
 /** Position, taille et orientation de la main (à ajuster ici). */

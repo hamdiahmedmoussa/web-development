@@ -19,6 +19,7 @@ import { defilement } from "../defilement";
 import { relaisLogo } from "../interface/LogoParticules";
 import { pointsDuMot } from "./echantillonner";
 import { horloge, lisse } from "./horloge";
+import { TEMPS } from "./temps";
 
 const vertexShader = /* glsl */ `
   uniform float uTemps;
@@ -103,15 +104,6 @@ const fragmentShader = /* glsl */ `
   }
 `;
 
-/** Les moments de l'intro, en secondes depuis l'ouverture de la page. */
-const TEMPS = {
-  debutMot1: 0.8,
-  dureeMot1: 2.8,
-  debutMot2: 5.2,
-  dureeMot2: 2.8,
-};
-/** Durée totale de l'intro : l'interface apparaît après. */
-export const FIN_INTRO = TEMPS.debutMot2 + TEMPS.dureeMot2;
 
 const logoPos = new THREE.Vector3();
 const logoEchelle = new THREE.Vector3();

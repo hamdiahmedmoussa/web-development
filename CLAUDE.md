@@ -80,6 +80,7 @@ Prospection : Han'sCake n'a pas acheté, mais **a accepté que Hamdi montre le s
 - Faites : étapes 1, 2 et 4 (projets). À venir : accueil + photo, manifeste, compétences,
   parcours, contact. Chiffres et certifications : uniquement des vrais.
 - Contenu dans `src/data.ts`.
+- Chargement découpé (vite.config.ts, codeSplitting) : page + React + animations d'abord (~160 Ko gzip), Three.js chargé quand le navigateur est au repos (requestIdleCallback), effets de lumière seulement si la qualité les demande. L'intro démarre quand la scène est prête (horloge.demarrer). Lighthouse local (Performance) : 32 → 48 ; mesure fiable = PageSpeed Insights une fois en ligne.
 - Qualité adaptative (`src/qualite.ts`, `scene/Surveillance.tsx`) : 3 niveaux (bas, moyen, haut). Départ selon connexion (2G, économie de données, 3G), mémoire et appareil ; puis mesure des images/s toutes les 2 s (< 40 deux fois : on baisse ; > 57 quatre fois : on remonte, 2 fois max). Change particules, étoiles, netteté, effets de lumière. Test : `?qualite=bas|moyen|haut`.
 - Contact : WhatsApp pro, téléphone, e-mail hamdiahmedmoussa@gmail.com (publié avec l'accord de Hamdi). À ajouter quand il les envoie : liens Upwork et Fiverr.
 
