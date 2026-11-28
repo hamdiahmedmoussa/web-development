@@ -12,6 +12,7 @@ import { Link } from "react-router";
 import { appareil } from "../appareil";
 import * as donnees from "../data";
 import { useContenu } from "../langue";
+import { prechargerPetites, srcSet } from "../lib-images";
 import { defilement, surDefilement } from "../defilement";
 import { Titre } from "./Titre";
 
@@ -35,7 +36,11 @@ export function Projets() {
   const section = sections.find((s) => s.id === "projets")!;
   const [n, setN] = useState(0);
   useEffect(() => {
-    const mettreAJour = () => setN(projetCourant(defilement.projets.avance));
+    const mettreAJour = () => {
+      setN(projetCourant(defilement.projets.avance));
+      // La section approche : on prépare les 5 petites captures (environ 25 Ko chacune).
+      if (defilement.competences.avance > 0.5) prechargerPetites(donnees.projets.map((x) => x.image));
+    };
     mettreAJour();
     return surDefilement(mettreAJour);
   }, []);
@@ -58,7 +63,16 @@ export function Projets() {
       <div className="vitrine__plateau">
         <AnimatePresence mode="wait" initial={false}>
           <motion.figure key={p.id} className="vitrine__carte" {...apparition}>
-            <img src={p.image} alt={ui.altCapture(p.nom)} width={1200} height={750} decoding="async" />
+            <img
+              src={p.image}
+              srcSet={srcSet(p.image)}
+              sizes="(max-width: 760px) 78vw, 380px"
+              alt={ui.altCapture(p.nom)}
+              width={1200}
+              height={750}
+              loading="lazy"
+              decoding="async"
+            />
             <figcaption>
               <strong>{d.chiffre.valeur}</strong>
               <span>{d.chiffre.libelle}</span>

@@ -322,10 +322,10 @@ main button {
 }
 
 /* ---------- La boîte à outils : la main qui compte ---------- */
-/* 5 écrans de haut : un écran de défilement par doigt. */
+/* Environ 3 écrans de haut (au lieu de 5) : assez pour lire chaque carte, sans lasser. */
 .section-collee {
   position: relative;
-  height: 500vh;
+  height: 320vh;
 }
 /* Le contenu reste collé à l'écran pendant que la section défile. */
 .compte {

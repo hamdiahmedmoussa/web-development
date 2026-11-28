@@ -7,6 +7,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
 import { useContenu } from "../langue";
+import { srcSet } from "../lib-images";
 import { BarreIncurvee, FormeBarre, type Element } from "./BarreIncurvee";
 
 const DEPOT = "https://github.com/hamdiahmedmoussa/web-development/tree/claude/bonsoir-dfiqdz";
@@ -103,7 +104,7 @@ export function PageProjet() {
           <h1>{projet.nom}</h1>
           <p className="projet-lead">{projet.resume}</p>
           <figure>
-            <img src={projet.image} alt={ui.altCapture(projet.nom)} width={1200} height={750} />
+            <img src={projet.image} srcSet={srcSet(projet.image)} sizes="(max-width: 760px) 100vw, 1000px" alt={ui.altCapture(projet.nom)} width={1200} height={750} />
           </figure>
         </section>
 

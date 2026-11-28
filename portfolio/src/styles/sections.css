@@ -223,7 +223,7 @@
   }
   /* La barre incurvée est en bas : on laisse de la place sous le prénom. */
   .pied {
-    padding-bottom: 72px;
+    padding-bottom: 104px;
   }
   .pied__ligne {
     margin-right: 0;
