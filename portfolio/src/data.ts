@@ -8,7 +8,7 @@ export const moi = {
   /** Lettre du logo en haut à gauche (« H. »). */
   initiale: "H",
   /** Le sous-titre de l'accueil : une ligne par élément. Pas de ville : Hamdi vise aussi l'international (Upwork, Fiverr). */
-  sousTitre: ["Étudiant en ingénierie électrique et énergétique.", "Je crée des sites web qui font venir des clients."],
+  sousTitre: ["Étudiant en ingénierie électrique et énergétique.", "Je crée des sites et applications web."],
   ville: "Djibouti",
   annee: 2026,
   /** Numéro WhatsApp professionnel (le même que celui des démos), sans « + » ni espaces. */

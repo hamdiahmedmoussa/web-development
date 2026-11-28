@@ -521,13 +521,11 @@ main button {
   content: "";
   display: block;
   width: 1px;
-  height: 28px;
-  margin: 8px auto 0;
+  height: 44px;
+  margin: 0 auto;
   background: linear-gradient(var(--or), transparent);
 }
 
-@media (max-width: 520px) {
-  }
 /* Téléphone : « Défiler » remonte au-dessus de la barre incurvée posée en bas. */
 @media (max-width: 760px) {
   /* Une ligne par phrase. La seconde, plus discrète. */

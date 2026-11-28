@@ -55,7 +55,8 @@ export default function App() {
               <span key={ligne}>{ligne}</span>
             ))}
           </p>
-          <p className="accueil-defiler mono">Descendez : ma main va compter.</p>
+          {/* Pas de texte : seule la fine ligne dorée invite à descendre. */}
+          <p className="accueil-defiler" aria-hidden="true" />
         </section>
 
         {/* Les sections : la boîte à outils et les projets ont leur propre mise en page (avec la main). */}
