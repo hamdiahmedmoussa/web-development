@@ -2,9 +2,8 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 // Polices hébergées avec le site. Le navigateur ne télécharge que celles réellement utilisées.
 import "@fontsource-variable/bricolage-grotesque/wdth.css"; // version Cinéma (titres étroits et textes)
-import "@fontsource-variable/fraunces/full.css"; // titres de la version Rétro
-import "@fontsource-variable/fraunces/full-italic.css";
-import "@fontsource-variable/figtree"; // textes des deux versions
+import "@fontsource/yeseva-one"; // titres de la version Rétro
+import "@fontsource-variable/baloo-2"; // textes de la version Rétro
 import "@fontsource/great-vibes"; // le logo, en écriture attachée comme leur enseigne
 import "./styles/variables.css";
 import "./styles/global.css";
