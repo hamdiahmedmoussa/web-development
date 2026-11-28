@@ -1,21 +1,24 @@
 /*
   COULEURS, POLICES ET RÈGLES DE BASE
-  Noir bleuté, brume gris chaud, un seul éclat : l'or pâle.
+  60 % noir chaud, 30 % brume et texte crème, 10 % or vif (du jaune soleil à l'ambre).
 */
 :root {
-  --fond: #07080c;
-  --fond-haut: #0d0f16;
-  --brume: #cfccc4;
-  --or: #f3e6c4;
-  --or-vif: #fff6dd;
-  --texte: #ece8df;
-  --texte-doux: #8a8a90;
-  --trait: rgba(255, 255, 255, 0.18);
+  --fond: #080706;
+  --fond-haut: #110d09;
+  --brume: #d6cfc2;
+  --or: #f5c451;
+  --or-vif: #ffe7a3;
+  --ambre: #ff9d3d;
+  /* L'or « actif » : un dégradé plutôt qu'une couleur plate (titres en relief, filets, boutons). */
+  --or-degrade: linear-gradient(100deg, #ffe7a3 0%, #f5c451 40%, #ff9d3d 100%);
+  --texte: #f1ebe0;
+  --texte-doux: #9a9286;
+  --trait: rgba(245, 196, 81, 0.22);
 
-  /* Trois familles : serif pour les titres, sans-serif pour le texte, mono pour les petits repères. */
-  --serif: "Instrument Serif", "Times New Roman", serif;
-  --sans: "Inter Variable", "Segoe UI", system-ui, sans-serif;
-  --mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  /* Une seule famille, Manrope : très grasse pour les titres, normale pour le texte,
+     demi-grasse pour les petites indications. */
+  --serif: "Manrope Variable", "Segoe UI", system-ui, sans-serif;
+  --sans: "Manrope Variable", "Segoe UI", system-ui, sans-serif;
 
   --marge: 16px;
   /* Courbe « expo.out » : démarre vite, termine très doucement. */
@@ -69,11 +72,13 @@ a {
   outline-offset: 4px;
 }
 
+/* Petites indications : même police que le texte, en demi-gras, en minuscules.
+   (Plus de police « machine à écrire » ni de capitales espacées : ça faisait modèle tout fait.) */
 .mono {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--texte-doux);
 }
 
@@ -93,5 +98,56 @@ a {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Le bouton FR / EN, en haut à droite sur toutes les pages ---------- */
+.langue {
+  position: fixed;
+  top: 18px;
+  right: var(--marge);
+  z-index: 30;
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(20, 15, 10, 0.6);
+  border: 1px solid rgba(245, 196, 81, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.langue__choix {
+  position: relative;
+  min-width: 40px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--texte-doux);
+  cursor: pointer;
+  transition: color 0.3s var(--doux);
+}
+.langue__choix[aria-checked="true"] {
+  color: var(--fond);
+}
+.langue__choix:focus-visible {
+  outline: 1px solid var(--or);
+  outline-offset: 3px;
+}
+.langue__texte {
+  position: relative;
+  z-index: 1;
+}
+.langue__curseur {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--or-degrade);
+}
+@media (max-width: 760px) {
+  .langue {
+    top: 14px;
   }
 }

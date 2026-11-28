@@ -1,0 +1,36 @@
+/*
+  MAISON CORAIL · « golfe et chaux »
+  Le bleu du golfe de Tadjourah, le blanc des maisons chaulées, et le corail pour les actions.
+*/
+:root {
+  color-scheme: light;
+  --golfe: #0b3954;
+  --chaux: #f7f6f2;
+  --corail: #c8452f; /* assez foncé pour un texte blanc lisible */
+  --corail-fonce: #a83722;
+  --texte: #102331;
+  --texte-doux: #566775;
+  --trait: rgba(16, 35, 49, 0.12);
+
+  /* Barre en verre : teinte bleu mer, filet corail */
+  --verre-fond: linear-gradient(180deg, rgb(16 74 106 / 0.66), rgb(11 57 84 / 0.58));
+  --verre-plein: rgb(11 57 84 / 0.96);
+  --verre-texte: #ffffff;
+  --verre-filet: #ff8a73;
+
+  /* Dégradés doux (60 % chaux, 30 % bleu golfe, 10 % corail pour les actions) */
+  --fond-page: linear-gradient(180deg, var(--chaux) 0%, #eef1f0 100%);
+  --fond-golfe: radial-gradient(120% 90% at 90% 0%, #145a80, var(--golfe) 65%);
+
+  --police-titre: "Young Serif", Georgia, serif;
+  --police-texte: "Onest Variable", "Segoe UI", system-ui, sans-serif;
+
+  --largeur-max: 1180px;
+  --marge: 16px;
+}
+
+@media (min-width: 760px) {
+  :root {
+    --marge: 32px;
+  }
+}

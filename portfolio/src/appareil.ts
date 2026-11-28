@@ -1,8 +1,7 @@
 /*
   CE QUE L'APPAREIL PEUT AFFICHER
-  Sur téléphone (ou petit processeur), on divise les particules par 3 et on coupe
-  les effets lumineux les plus lourds : le site doit rester fluide sur une connexion
-  et un téléphone moyens.
+  Petit écran ou petit processeur : « leger » sert à choisir le niveau de qualité de départ
+  (voir qualite.ts, qui ajuste ensuite la qualité selon la fluidité mesurée).
 */
 const petitEcran = window.matchMedia("(max-width: 760px)").matches;
 const petitProcesseur = (navigator.hardwareConcurrency ?? 8) <= 4;
@@ -14,7 +13,3 @@ export const appareil = {
   pointeurFin: window.matchMedia("(pointer: fine)").matches,
 };
 
-/** Nombre de particules selon l'appareil. */
-export function combien(normal: number): number {
-  return appareil.leger ? Math.round(normal / 3) : normal;
-}

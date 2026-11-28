@@ -1,5 +1,7 @@
 /*
   « PORTFOLIO » QUI SE FORME, SE DISPERSE, PUIS DEVIENT « HAMDI »
+  Puis, quand on descend : les particules s'envolent une à une vers le coin en haut à gauche
+  et y reforment le nom en petit. C'est le logo du site (il remplace l'ancien « H. »).
   Chaque particule connaît trois positions :
     - aDepart : dans la brume, en bas (d'où elle monte) ;
     - aMot1   : sa place dans « PORTFOLIO » ;
@@ -10,10 +12,14 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { appareil, combien } from "../appareil";
+import { appareil } from "../appareil";
+import { useQualite } from "../qualite";
 import { intro } from "../data";
+import { defilement } from "../defilement";
+import { relaisLogo } from "../interface/LogoParticules";
 import { pointsDuMot } from "./echantillonner";
 import { horloge, lisse } from "./horloge";
+import { TEMPS } from "./temps";
 
 const vertexShader = /* glsl */ `
   uniform float uTemps;
@@ -23,7 +29,12 @@ const vertexShader = /* glsl */ `
   uniform float uPixel;
   uniform float uCalme;
   uniform float uEchelle;
+  // Le logo : uLogo va de 0 (nom à l'accueil) à 1 (nom en petit, en haut à gauche).
+  uniform float uLogo;
+  uniform mat4 uLogoMatrice;
+  uniform float uLogoTaille;
   attribute vec3 aDepart;
+  varying float vLogo;
   attribute vec3 aMot1;
   attribute vec3 aMot2;
   attribute float aHasard;
@@ -53,10 +64,19 @@ const vertexShader = /* glsl */ `
     p.y += cos(uTemps * 0.9 + aHasard * 31.0) * agitation;
     p.z += sin(uTemps * 0.5 + aHasard * 17.0) * agitation;
 
-    vec4 mv = modelViewMatrix * vec4(p, 1.0);
+    // 3. Vers le logo : chaque particule part avec son propre retard, en faisant une petite courbe.
+    float h = fract(aHasard * 3.71);
+    float l = smoothstep(h * 0.5, h * 0.5 + 0.5, uLogo);
+    vec3 accueil = (modelMatrix * vec4(p, 1.0)).xyz;
+    vec3 logo = (uLogoMatrice * vec4(aMot2, 1.0)).xyz;
+    vec3 courbe = vec3(sin(aHasard * 50.0), 1.0, cos(aHasard * 50.0)) * sin(l * 3.14159) * 1.2;
+    vec3 monde = mix(accueil, logo, l) + courbe;
+    vLogo = l;
+
+    vec4 mv = viewMatrix * vec4(monde, 1.0);
     gl_Position = projectionMatrix * mv;
     // Si le mot est réduit (téléphone), les particules le sont aussi : sinon elles se chevauchent.
-    gl_PointSize = uTaille * uEchelle * uPixel * (0.55 + aHasard * 0.9) / -mv.z;
+    gl_PointSize = uTaille * mix(uEchelle, uLogoTaille, l) * uPixel * (0.55 + aHasard * 0.9) / -mv.z;
 
     vHasard = aHasard;
     vEclat = 0.65 + 0.35 * sin(uTemps * 2.2 + aHasard * 60.0);
@@ -64,37 +84,38 @@ const vertexShader = /* glsl */ `
 `;
 
 const fragmentShader = /* glsl */ `
+  uniform float uVisible;
+  uniform float uRelais;
   varying float vHasard;
+  varying float vLogo;
   varying float vEclat;
 
   void main() {
     float d = length(gl_PointCoord - 0.5);
     if (d > 0.5) discard;
     float doux = smoothstep(0.5, 0.05, d);
-    // 3 particules sur 4 dorées (or pâle), 1 sur 4 argentée.
-    vec3 or = vec3(0.98, 0.84, 0.58);
-    vec3 argent = vec3(0.80, 0.82, 0.88);
-    vec3 couleur = mix(or, argent, step(0.75, vHasard));
-    gl_FragColor = vec4(couleur * (0.75 + vEclat * 0.35), doux * vEclat * 0.6);
+    // Or vif, ambre et quelques éclats crème : un or « actif » plutôt qu'un or pâle.
+    vec3 or = vec3(0.96, 0.77, 0.32);
+    vec3 ambre = vec3(1.0, 0.62, 0.24);
+    vec3 creme = vec3(1.0, 0.91, 0.64);
+    vec3 couleur = mix(or, ambre, step(0.55, vHasard));
+    couleur = mix(couleur, creme, step(0.85, vHasard));
+    gl_FragColor = vec4(couleur * (0.75 + vEclat * 0.35), doux * vEclat * 0.6 * uVisible * (1.0 - uRelais * smoothstep(0.95, 1.0, vLogo)));
   }
 `;
 
-/** Les moments de l'intro, en secondes depuis l'ouverture de la page. */
-const TEMPS = {
-  debutMot1: 0.8,
-  dureeMot1: 2.8,
-  debutMot2: 5.2,
-  dureeMot2: 2.8,
-};
-/** Durée totale de l'intro : l'interface apparaît après. */
-export const FIN_INTRO = TEMPS.debutMot2 + TEMPS.dureeMot2;
+
+const logoPos = new THREE.Vector3();
+const logoEchelle = new THREE.Vector3();
 
 /** Largeur des mots dans la scène, en unités 3D. */
 const LARGEUR_MOT1 = 20;
 const LARGEUR_MOT2 = 15;
 
 export function MotEnParticules() {
-  const nombre = combien(24000);
+  // On prépare toujours 24 000 particules ; le niveau de qualité décide combien on en dessine.
+  const nombre = 24000;
+  const q = useQualite();
   const [formes, setFormes] = useState<{ mot1: Float32Array; mot2: Float32Array } | null>(null);
   const groupe = useRef<THREE.Group>(null);
   const materiau = useRef<THREE.ShaderMaterial>(null);
@@ -104,8 +125,8 @@ export function MotEnParticules() {
   useEffect(() => {
     let annule = false;
     Promise.all([
-      pointsDuMot(intro.mot1, nombre, LARGEUR_MOT1, "Instrument Serif"),
-      pointsDuMot(intro.mot2, nombre, LARGEUR_MOT2, "Instrument Serif"),
+      pointsDuMot(intro.mot1, nombre, LARGEUR_MOT1, "Manrope Variable", 800),
+      pointsDuMot(intro.mot2, nombre, LARGEUR_MOT2, "Manrope Variable", 800),
     ]).then(([mot1, mot2]) => {
       if (!annule) setFormes({ mot1, mot2 });
     });
@@ -135,6 +156,13 @@ export function MotEnParticules() {
     return g;
   }, [formes, nombre]);
 
+  // Les points du mot sont tirés au hasard : les N premiers couvrent tout le mot.
+  // Moins de particules = un peu plus grosses, pour que le nom reste plein.
+  useEffect(() => {
+    geometrie?.setDrawRange(0, Math.round(nombre * q.particules));
+    if (materiau.current) materiau.current.uniforms.uTaille.value = 0.045 * (1 + (1 - q.particules) * 0.9);
+  }, [geometrie, q.particules]);
+
   const uniforms = useMemo(
     () => ({
       uTemps: { value: 0 },
@@ -144,6 +172,14 @@ export function MotEnParticules() {
       uPixel: { value: Math.min(window.devicePixelRatio, 1.5) * 1000 },
       uCalme: { value: appareil.mouvementReduit ? 0 : 1 },
       uEchelle: { value: 1 },
+      /** Pour cacher le mot si besoin (1 = visible). */
+      uVisible: { value: 1 },
+      uLogo: { value: 0 },
+      /** Le logo du premier plan (LogoParticules) prend le relais : celui de la scène s'efface. */
+      uRelais: { value: 0 },
+      uLogoMatrice: { value: new THREE.Matrix4() },
+      /** Taille des particules dans le logo (le logo est petit : particules fines). */
+      uLogoTaille: { value: 0.16 },
     }),
     [],
   );
@@ -156,6 +192,26 @@ export function MotEnParticules() {
       m.uniforms.uTemps.value = etat.clock.elapsedTime;
       m.uniforms.uForme1.value = lisse((t - TEMPS.debutMot1) / TEMPS.dureeMot1);
       m.uniforms.uForme2.value = lisse((t - TEMPS.debutMot2) / TEMPS.dureeMot2);
+    }
+
+    // Le logo, en haut à gauche, à 6 unités devant la caméra : on calcule sa place à chaque image
+    // (la caméra bouge pendant le défilement, le logo doit rester collé à l'écran).
+    {
+      const cam = camera as THREE.PerspectiveCamera;
+      const tel = size.width < 760;
+      const d = 6;
+      const demiHauteur = d * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
+      const demiLargeur = demiHauteur * (size.width / size.height);
+      const pxParUnite = size.height / 2 / demiHauteur;
+      const largeurPx = tel ? 92 : 118;
+      const margePx = tel ? 16 : 40;
+      const hautPx = tel ? 30 : 36;
+      logoPos.set(-demiLargeur + (margePx + largeurPx / 2) / pxParUnite, demiHauteur - hautPx / pxParUnite, -d);
+      logoPos.applyQuaternion(cam.quaternion).add(cam.position);
+      logoEchelle.setScalar(largeurPx / pxParUnite / LARGEUR_MOT2);
+      (m.uniforms.uLogoMatrice.value as THREE.Matrix4).compose(logoPos, cam.quaternion, logoEchelle);
+      m.uniforms.uLogo.value = defilement.quitteAccueil;
+      m.uniforms.uRelais.value = relaisLogo();
     }
 
     // Sur un écran étroit (téléphone), on réduit le mot pour qu'il tienne en largeur.

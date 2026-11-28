@@ -114,3 +114,5 @@ Prix normaux visés ensuite : Essentiel 50 000, Commandes 80 000, Signature 130 
 - Hébergement des clients : **Cloudflare Pages ou Netlify** (l'offre gratuite de Vercel est réservée
   aux projets non commerciaux). Vérifie leurs conditions actuelles avant le premier client.
 - Le prix exact d'un nom de domaine (`.com` ou `.dj`).
+
+> Ces prix sont aussi affichés dans le portfolio (`portfolio/src/data.ts`, `offres`) : changer les deux ensemble.

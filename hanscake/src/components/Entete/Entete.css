@@ -1,21 +1,7 @@
-.entete {
-  position: absolute;
-  inset: 0 0 auto 0;
-  z-index: 5;
-}
-
-.entete__ligne {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px var(--marge);
-}
-
 .entete__logo {
   font-family: var(--police-logo);
   font-weight: 400;
-  font-size: 2rem;
+  font-size: 1.9rem;
   line-height: 1;
   text-decoration: none;
 }
@@ -25,14 +11,6 @@
 }
 
 .entete__statut {
+  margin-left: auto;
   text-decoration: none;
-}
-
-/* Posée sur le film : une ombre légère pour rester lisible sur les images claires. */
-.entete__statut .statut {
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
-}
-
-[data-theme="retro"] .entete__statut .statut {
-  text-shadow: none;
 }

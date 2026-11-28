@@ -52,13 +52,13 @@ const fragmentShader = /* glsl */ `
     float n = fbm(p + fbm(p * 0.7 + uTemps * 0.01) * 1.6);
     float densite = smoothstep(0.32, 0.78, n);
 
-    vec3 ombre = vec3(0.32, 0.32, 0.34);
-    vec3 clair = vec3(0.81, 0.80, 0.77); // #cfccc4
+    vec3 ombre = vec3(0.30, 0.27, 0.24);
+    vec3 clair = vec3(0.84, 0.81, 0.76); // #d6cfc2, brume chaude
     vec3 couleur = mix(ombre, clair, densite);
 
     // Une lueur dorée sous le nom, comme un projecteur posé sur les nuages.
     float centre = exp(-dot(vMonde.xz - vec2(0.0, 0.0), vMonde.xz - vec2(0.0, 0.0)) / 220.0);
-    couleur += vec3(0.95, 0.82, 0.55) * centre * 0.35;
+    couleur += vec3(1.0, 0.72, 0.32) * centre * 0.4;
 
     // Les nuages s'effacent loin du centre : pas de bord visible.
     float distance = length(vMonde.xz - vec2(0.0, -20.0));

@@ -1,44 +1,21 @@
 /*
-  LE LOGO ET LE MENU, TOUJOURS VISIBLES
-  Le lien de la section affichée à l'écran devient doré. Pour savoir quelle section
-  est à l'écran, on utilise un IntersectionObserver : le navigateur nous prévient
-  quand une section traverse le milieu de l'écran.
+  LE LOGO EN HAUT À GAUCHE
+  Les particules de « HAMDI » volent jusqu'ici dans la scène 3D (MotEnParticules.tsx), puis
+  un petit dessin identique prend le relais au premier plan (LogoParticules.tsx),
+  pour que le logo reste devant le texte. Le lien ramène en haut de la page.
+  Le menu est dans la barre incurvée (Rail.tsx).
 */
-import { useEffect, useState } from "react";
-import { menu, moi } from "../data";
+import { useContenu } from "../langue";
+import { LogoParticules } from "./LogoParticules";
 
 export function Entete({ visible }: { visible: boolean }) {
-  const [active, setActive] = useState<string | null>(null);
-
-  useEffect(() => {
-    const observateur = new IntersectionObserver(
-      (entrees) => {
-        for (const e of entrees) if (e.isIntersecting) setActive(e.target.id);
-      },
-      // Seule une fine bande au milieu de l'écran compte.
-      { rootMargin: "-50% 0px -50% 0px" },
-    );
-    document.querySelectorAll("main section[id]").forEach((s) => observateur.observe(s));
-    return () => observateur.disconnect();
-  }, []);
-
+  const { intro, ui } = useContenu();
   return (
     <header className={`entete ${visible ? "est-visible" : ""}`}>
-      <a href="#accueil" className="logo" aria-label={`${moi.prenom}, retour en haut`}>
-        {moi.initiale}
-        <span>.</span>
+      <a href="#accueil" className="logo">
+        <LogoParticules texte={intro.mot2} />
+        <span className="sr-only">{ui.retourHaut}</span>
       </a>
-      <nav aria-label="Sections">
-        <ul>
-          {menu.map((m) => (
-            <li key={m.id}>
-              <a href={`#${m.id}`} aria-current={active === m.id ? "true" : undefined}>
-                {m.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
     </header>
   );
 }

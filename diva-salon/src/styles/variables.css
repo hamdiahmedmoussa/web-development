@@ -20,8 +20,17 @@
   --voile: rgba(10, 4, 8, 0.6);
   --verre: rgba(50, 26, 39, 0.92);
 
+  /* Barre en verre : prune translucide, filet or (la couleur du henné doré) */
+  --verre-fond: linear-gradient(180deg, rgb(58 30 45 / 0.7), rgb(36 18 28 / 0.62));
+  --verre-plein: rgb(36 18 28 / 0.96);
+  --verre-texte: var(--texte);
+  --verre-filet: var(--detail);
+
+  /* Dégradé doux de la même famille : le prune s’éclaire vers le haut, comme une lumière du soir */
+  --fond-degrade: radial-gradient(120% 70% at 80% 0%, #3a1e2d, var(--fond-page) 60%);
+
   --police-titre: "Gloock", Georgia, serif;
-  --police-texte: "Figtree Variable", "Segoe UI", system-ui, sans-serif;
+  --police-texte: "Jost Variable", "Segoe UI", system-ui, sans-serif;
   --axes-titre: normal;
 
   --largeur-max: 1180px;

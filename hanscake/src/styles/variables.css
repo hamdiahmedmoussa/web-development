@@ -26,6 +26,10 @@
   --vitrine-texte: #372c2b;
   --vitrine-doux: #6e5a55;
   --verre: rgba(70, 57, 56, 0.72);
+  --verre-fond: linear-gradient(180deg, rgb(70 57 56 / 0.72), rgb(55 44 43 / 0.62));
+  --verre-plein: rgb(55 44 43 / 0.96);
+  --verre-texte: var(--texte);
+  --verre-filet: var(--accent);
   --champ: rgba(43, 33, 32, 0.7);
   --voile: rgba(20, 13, 13, 0.55);
   --vert-ok: #3ccf7a;
@@ -47,7 +51,7 @@
   --rayon-bouton: 6px;
 }
 
-/* ---------- Version « Rétro » : pâtisserie des années 70, l'arc, Fraunces ---------- */
+/* ---------- Version « Rétro » : pâtisserie des années 70, l'arc, Yeseva One ---------- */
 :root[data-theme="retro"] {
   --schema: light;
   --fond-page: #fdf0dc; /* vanille */
@@ -65,17 +69,21 @@
   --vitrine-texte: #1d2f2a;
   --vitrine-doux: #2c4a42;
   --verre: rgba(255, 248, 238, 0.75);
+  --verre-fond: linear-gradient(180deg, rgb(255 250 242 / 0.74), rgb(253 240 220 / 0.64));
+  --verre-plein: rgb(253 240 220 / 0.97);
+  --verre-texte: var(--texte);
+  --verre-filet: var(--accent);
   --champ: rgba(255, 255, 255, 0.75);
   --voile: rgba(59, 31, 26, 0.35);
   --vert-ok: #1f9d55;
 
-  /* Fraunces : « SOFT » arrondit les lettres, « WONK » les penche façon années 70. */
-  --police-titre: "Fraunces Variable", "Cooper Black", Georgia, serif;
-  --axes-titre: "SOFT" 100, "WONK" 1;
-  --police-texte: "Figtree Variable", "Segoe UI", system-ui, sans-serif;
+  /* Yeseva One : un didone gourmand, comme les enseignes de pâtisserie. Baloo 2 : ronde et douce pour les textes. */
+  --police-titre: "Yeseva One", "Cooper Black", Georgia, serif;
+  --axes-titre: normal;
+  --police-texte: "Baloo 2 Variable", "Segoe UI", system-ui, sans-serif;
   --etroit-titre: 100%;
-  --graisse-titre: 700;
-  --style-titre: italic;
+  --graisse-titre: 400; /* Yeseva One n'existe qu'en une seule graisse */
+  --style-titre: normal; /* pas d'italique : il serait imité par le navigateur, donc déformé */
   --approche-titre: -0.01em;
   --rayon: 22px;
   --rayon-bouton: 999px;

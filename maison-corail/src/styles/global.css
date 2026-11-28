@@ -1,0 +1,123 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--fond-page);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--police-titre);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--corail);
+  outline-offset: 2px;
+}
+
+.conteneur {
+  width: min(var(--largeur-max), 100% - 2 * var(--marge));
+  margin-inline: auto;
+}
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bouton--corail {
+  background: var(--corail);
+  color: #fff;
+}
+
+.doux {
+  color: var(--texte-doux);
+}
+
+.bouton--corail:hover {
+  background: var(--corail-fonce);
+}
+
+.bouton--trait {
+  box-shadow: inset 0 0 0 1.5px var(--texte);
+}
+
+.bouton--trait:hover {
+  background: var(--texte);
+  color: var(--chaux);
+}
+
+.est-inactif {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.bandeau-maquette {
+  background: var(--texte);
+  color: var(--chaux);
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 8px var(--marge);
+}
+
+.pied {
+  padding-block: 28px;
+  font-size: 0.9rem;
+  color: var(--texte-doux);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.bouton.petit {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 0.9rem;
+}

@@ -1,0 +1,38 @@
+/*
+  LA LIGNE · « encre, mousse et laiton »
+  Bleu nuit des fauteuils, blanc cassé de la mousse à raser, laiton des vieux rasoirs.
+*/
+:root {
+  color-scheme: light;
+  --encre: #0e1724;
+  --encre-claire: #18243a;
+  --mousse: #f4f2ee;
+  --laiton: #c58d3f;
+  --texte: #0e1724;
+  --texte-doux: #5f6875;
+  --texte-tres-doux: rgba(14, 23, 36, 0.3);
+  --trait: rgba(14, 23, 36, 0.12);
+  --trait-fort: rgba(14, 23, 36, 0.28);
+
+  /* Barre en verre : verre fumé bleu nuit, filet laiton */
+  --verre-fond: linear-gradient(180deg, rgb(24 36 58 / 0.72), rgb(14 23 36 / 0.62));
+  --verre-plein: rgb(14 23 36 / 0.95);
+  --verre-texte: var(--mousse);
+  --verre-filet: var(--laiton);
+
+  /* Dégradés doux de la même famille (60 % mousse, 30 % encre, 10 % laiton pour les actions) */
+  --fond-page: linear-gradient(180deg, var(--mousse) 0%, #ebe6dc 100%);
+  --fond-encre: radial-gradient(120% 90% at 90% 0%, var(--encre-claire), var(--encre) 65%);
+
+  --police-titre: "Bodoni Moda Variable", Georgia, serif;
+  --police-texte: "Archivo Variable", "Segoe UI", system-ui, sans-serif;
+
+  --largeur-max: 1180px;
+  --marge: 16px;
+}
+
+@media (min-width: 760px) {
+  :root {
+    --marge: 32px;
+  }
+}

@@ -1,0 +1,48 @@
+.commander {
+  padding-block: 56px;
+}
+
+.commander h2 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+.commander ol {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 24px;
+}
+
+.commander-numero {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  /* 10 % : le rouge reste réservé aux actions, les numéros passent en brun */
+  background: var(--texte);
+  color: var(--fond);
+  font-weight: 700;
+}
+
+.commander h3 {
+  margin-top: 12px;
+  font-size: 1.375rem;
+}
+
+.commander li p {
+  margin-top: 6px;
+  color: var(--texte-doux);
+  max-width: 36ch;
+}
+
+@media (min-width: 860px) {
+  .commander {
+    padding-block: 96px;
+  }
+  .commander ol {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+}

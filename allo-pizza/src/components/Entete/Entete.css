@@ -1,0 +1,126 @@
+/* La barre flotte : collée en haut pendant le défilement, mais avec une marge tout autour. */
+.entete {
+  position: sticky;
+  top: 10px;
+  z-index: 40;
+  padding: 10px var(--marge) 0;
+}
+
+.entete-verre {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: var(--largeur-max);
+  min-height: 60px;
+  margin: 0 auto;
+  padding: 0 10px 0 22px;
+  clip-path: url(#forme-entete);
+  /* Verre farine : assez opaque pour que le texte reste lisible au-dessus des photos. */
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.7), rgb(250 243 232 / 0.62));
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  /* Pas d'ombre portée : le clip-path la couperait. Le filet suffit à détacher la barre. */
+}
+
+/* Le filet lumineux suit exactement la forme découpée. */
+.entete-filet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.entete-filet path {
+  fill: none;
+  stroke: url(#filet-entete);
+  stroke-width: 2;
+}
+
+/* Téléphone ou navigateur sans flou : un verre plus opaque, toujours lisible. */
+@supports not (backdrop-filter: blur(1px)) {
+  .entete-verre {
+    background: rgb(250 247 242 / 0.96);
+  }
+}
+
+@media (max-width: 859px) {
+  .entete-verre {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+.entete-nom {
+  position: relative;
+  font-family: var(--police-titre);
+  font-weight: 750;
+  font-stretch: 84%;
+  font-size: 1.375rem;
+  text-decoration: none;
+}
+
+.entete-menu {
+  position: relative;
+  display: none;
+  gap: 20px;
+  font-weight: 550;
+}
+
+.entete-menu a {
+  text-decoration: none;
+}
+
+.entete-menu a:hover {
+  color: var(--rouge);
+}
+
+.entete-etat {
+  position: relative;
+  display: none;
+  margin-left: auto;
+  font-size: 0.9rem;
+  color: var(--texte-doux);
+}
+
+.entete-panier {
+  position: relative;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 8px 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--texte);
+  color: var(--fond);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* Le seul rouge de la barre : le nombre d'articles, parce qu'il appelle à agir. */
+.entete-nombre {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--rouge);
+  color: #fff;
+  font-size: 0.875rem;
+}
+
+@media (min-width: 860px) {
+  .entete-menu,
+  .entete-etat {
+    display: flex;
+  }
+  .entete-panier {
+    margin-left: 0;
+  }
+}

@@ -4,26 +4,41 @@
   c'est la caméra qui se déplace dedans.
 */
 import { Canvas } from "@react-three/fiber";
-import { Bloom, EffectComposer, Noise, Vignette } from "@react-three/postprocessing";
-import { appareil, combien } from "../appareil";
+import { lazy, Suspense, useEffect, useRef } from "react";
+import { useQualite } from "../qualite";
 import { Brume } from "./Brume";
+import { horloge } from "./horloge";
 import { Camera } from "./Camera";
 import { ChampDePoints, placerEtoile, placerPoussiere } from "./Etoiles";
 import { MotEnParticules } from "./MotEnParticules";
+import { MainDoree } from "./main/MainDoree";
+import { Surveillance } from "./Surveillance";
 
-export function Scene() {
+// Les effets de lumière (post-traitement) : un fichier à part, jamais téléchargé au niveau « bas ».
+const Effets = lazy(() => import("./Effets").then((m) => ({ default: m.Effets })));
+
+export function Scene({ surPret }: { surPret?: () => void }) {
+  const q = useQualite();
+
+  // La scène vient d'arriver : l'intro démarre maintenant (une seule fois).
+  const prevenir = useRef(surPret);
+  useEffect(() => {
+    horloge.demarrer();
+    prevenir.current?.();
+  }, []);
   return (
     <div className="scene" aria-hidden="true">
       <Canvas
         camera={{ fov: 45, near: 0.1, far: 400, position: [0, 46, 34] }}
-        dpr={[1, 1.5]}
+        dpr={[1, q.dpr]}
         gl={{ antialias: false, powerPreference: "high-performance" }}
       >
-        <color attach="background" args={["#07080c"]} />
+        <color attach="background" args={["#080706"]} />
         <Camera />
-        <ChampDePoints nombre={combien(3500)} placer={placerEtoile} taille={420} couleur="#ece8df" opacite={0.9} />
+        <ChampDePoints nombre={3500} part={q.etoiles} placer={placerEtoile} taille={420} couleur="#ece8df" opacite={0.9} />
         <ChampDePoints
-          nombre={combien(700)}
+          nombre={700}
+          part={q.etoiles}
           placer={placerPoussiere}
           taille={30}
           couleur="#f3e6c4"
@@ -32,14 +47,14 @@ export function Scene() {
         />
         <Brume />
         <MotEnParticules />
+        <MainDoree />
 
-        {/* Effets de lumière (halo doré, coins assombris, grain de film) : ordinateur seulement. */}
-        {!appareil.leger && (
-          <EffectComposer multisampling={0}>
-            <Bloom mipmapBlur intensity={0.8} luminanceThreshold={0.45} luminanceSmoothing={0.3} />
-            <Vignette offset={0.25} darkness={0.75} />
-            <Noise opacity={0.035} />
-          </EffectComposer>
+        <Surveillance />
+
+        {q.effets !== "aucun" && (
+          <Suspense fallback={null}>
+            <Effets niveau={q.effets} />
+          </Suspense>
         )}
       </Canvas>
     </div>

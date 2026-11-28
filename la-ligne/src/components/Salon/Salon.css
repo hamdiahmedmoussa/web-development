@@ -1,0 +1,136 @@
+.realisations,
+.infos {
+  padding-block: 0 56px;
+}
+
+.realisations h2,
+.equipe h2,
+.infos h2 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+}
+
+.realisations ul {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+
+.realisations img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.realisations p {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: var(--texte-doux);
+}
+
+.equipe {
+  background: var(--fond-encre);
+  color: var(--mousse);
+  padding-block: 56px;
+  margin-bottom: 56px;
+}
+
+.equipe-grille {
+  display: grid;
+  gap: 28px;
+}
+
+.equipe img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.equipe ul {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+}
+
+.equipe li {
+  display: flex;
+  gap: 16px;
+  padding: 18px 0;
+  border-top: 1px solid rgb(244 242 238 / 0.14);
+}
+
+.initiale {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--encre-claire);
+  color: var(--mousse); /* le laiton reste pour les actions */
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-size: 1.5rem;
+}
+
+.equipe h3 {
+  font-size: 1.6rem;
+}
+
+.equipe p {
+  margin-top: 4px;
+}
+
+.equipe small {
+  color: rgb(244 242 238 / 0.55);
+}
+
+.infos dl {
+  margin: 20px 0 0;
+}
+
+.infos dl > div {
+  display: grid;
+  gap: 2px;
+  padding: 13px 0;
+  border-top: 1px solid var(--trait);
+}
+
+.infos dt {
+  font-weight: 600;
+}
+
+.infos dd {
+  margin: 0;
+  color: var(--texte-doux);
+}
+
+.infos dd span {
+  display: block;
+}
+
+@media (min-width: 900px) {
+  .realisations,
+  .infos {
+    padding-bottom: 96px;
+  }
+  .realisations ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .equipe {
+    padding-block: 96px;
+    margin-bottom: 96px;
+  }
+  .equipe-grille {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .infos dl > div {
+    grid-template-columns: 180px 1fr;
+    gap: 16px;
+  }
+}

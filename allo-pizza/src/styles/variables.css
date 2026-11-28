@@ -1,0 +1,34 @@
+/*
+  ALLO PIZZA · « farine et tomate »
+  Fond farine, texte brun foncé, un seul rouge (la sauce tomate) pour les actions.
+*/
+:root {
+  color-scheme: light;
+  --fond: #faf7f2; /* farine */
+  --fond-chaud: #f4ebdd;
+  --panneau: #ffffff;
+  --texte: #23160f;
+  --texte-doux: #6c5f56;
+  --rouge: #c8341d;
+  --rouge-fonce: #a82a16;
+  --fonce: #2b1a13; /* braise, pour la section Infos */
+  --fonce-2: #41241a;
+  --sur-fonce: #faf7f2;
+  --trait: rgba(35, 22, 15, 0.12);
+  --trait-fort: rgba(35, 22, 15, 0.28);
+  --voile: rgba(35, 22, 15, 0.45);
+
+  --police-titre: "Bricolage Grotesque Variable", "Segoe UI", system-ui, sans-serif;
+  --police-texte: "Bricolage Grotesque Variable", "Segoe UI", system-ui, sans-serif;
+
+  --largeur-max: 1180px;
+  --marge: 16px;
+  --rayon: 8px;
+  --rayon-photo: 14px;
+}
+
+@media (min-width: 760px) {
+  :root {
+    --marge: 32px;
+  }
+}

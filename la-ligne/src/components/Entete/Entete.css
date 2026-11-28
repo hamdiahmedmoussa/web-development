@@ -1,0 +1,48 @@
+.entete-logo {
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+.entete-menu {
+  display: none;
+  gap: 22px;
+  font-size: 0.95rem;
+}
+
+.entete-menu a {
+  text-decoration: none;
+}
+
+.entete-menu a:hover {
+  color: var(--laiton);
+}
+
+.entete-etat {
+  margin-left: auto;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.entete-bouton {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 520px) {
+  .entete-etat {
+    display: none;
+  }
+  .entete-bouton {
+    margin-left: auto;
+  }
+}
+
+@media (min-width: 900px) {
+  .entete-menu {
+    display: flex;
+  }
+}

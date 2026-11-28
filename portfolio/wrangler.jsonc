@@ -1,0 +1,13 @@
+// Réglages Cloudflare du portfolio : un site statique, construit dans dist/.
+// Le nom doit être exactement celui du Worker créé dans le tableau de bord Cloudflare
+// (il donne l'adresse : https://hamdi-portfolio.<votre-sous-domaine>.workers.dev).
+// « single-page-application » : les adresses comme /projets/allo-pizza renvoient vers index.html,
+// et c'est React Router qui affiche la bonne page.
+{
+  "name": "hamdi-portfolio",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
