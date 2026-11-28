@@ -1,0 +1,70 @@
+/*
+  LA QUALITÉ S'ADAPTE À L'APPAREIL ET À LA CONNEXION
+  Trois niveaux : 0 = bas, 1 = moyen, 2 = haut.
+  1. Au départ, on devine : connexion lente ou « économie de données » → bas ;
+     connexion moyenne (3G) ou petit appareil → moyen ; sinon → haut.
+  2. Pendant la visite, on mesure la fluidité (images par seconde, voir Surveillance.tsx) :
+     si ça rame, on descend d'un niveau ; si ça redevient très fluide, on remonte.
+  Ce qui change d'un niveau à l'autre : le nombre de particules et d'étoiles, la netteté
+  (pixels) et les effets de lumière. La main, les rayons et les animations restent partout.
+  Pour tester un niveau : ajouter ?qualite=bas, ?qualite=moyen ou ?qualite=haut à l'adresse.
+*/
+import { useSyncExternalStore } from "react";
+import { appareil } from "./appareil";
+
+export type Niveau = 0 | 1 | 2;
+
+export const REGLAGES = [
+  { nom: "bas", particules: 0.25, etoiles: 0.3, dpr: 1, effets: "aucun" },
+  { nom: "moyen", particules: 0.5, etoiles: 0.6, dpr: 1.25, effets: "halo" },
+  { nom: "haut", particules: 1, etoiles: 1, dpr: 1.5, effets: "tous" },
+] as const;
+
+/** Informations réseau (Chrome, Edge, Android) ; absentes sur Safari et Firefox. */
+interface Connexion {
+  effectiveType?: string;
+  saveData?: boolean;
+}
+
+function depart(): { niveau: Niveau; fixe: boolean } {
+  const demande = new URLSearchParams(window.location.search).get("qualite");
+  const parNom = REGLAGES.findIndex((r) => r.nom === demande);
+  if (parNom >= 0) return { niveau: parNom as Niveau, fixe: true };
+
+  const connexion = (navigator as Navigator & { connection?: Connexion }).connection;
+  const memoire = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+  if (connexion?.saveData || /2g/.test(connexion?.effectiveType ?? "")) return { niveau: 0, fixe: false };
+  if (memoire !== undefined && memoire <= 2) return { niveau: 0, fixe: false };
+  if (connexion?.effectiveType === "3g" || appareil.leger) return { niveau: 1, fixe: false };
+  return { niveau: 2, fixe: false };
+}
+
+const debut = depart();
+
+export const qualite = {
+  niveau: debut.niveau as Niveau,
+  /** Niveau imposé par l'adresse (?qualite=…) : la surveillance ne le change pas. */
+  fixe: debut.fixe,
+};
+
+const abonnes = new Set<() => void>();
+
+export function changerNiveau(n: Niveau) {
+  if (n === qualite.niveau) return;
+  qualite.niveau = n;
+  if (import.meta.env.DEV) console.info(`Qualité : ${REGLAGES[n].nom}`);
+  abonnes.forEach((f) => f());
+}
+
+function abonner(f: () => void) {
+  abonnes.add(f);
+  return () => abonnes.delete(f);
+}
+
+/** Les réglages du niveau actuel ; le composant se redessine quand le niveau change. */
+export function useQualite() {
+  const niveau = useSyncExternalStore(abonner, () => qualite.niveau);
+  return REGLAGES[niveau];
+}
+
+if (import.meta.env.DEV) (window as unknown as { __qualite: typeof qualite }).__qualite = qualite;

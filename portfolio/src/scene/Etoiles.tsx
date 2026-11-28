@@ -4,7 +4,7 @@
   graphique (un « shader »). Chaque point scintille à son propre rythme.
 */
 import { useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { appareil } from "../appareil";
 
@@ -46,6 +46,8 @@ const fragmentShader = /* glsl */ `
 `;
 
 interface Props {
+  /** Part des points affichés (de 0 à 1), selon le niveau de qualité. */
+  part?: number;
   nombre: number;
   /** Fonction qui place un point : renvoie [x, y, z]. */
   placer: () => [number, number, number];
@@ -56,7 +58,7 @@ interface Props {
   derive?: number;
 }
 
-export function ChampDePoints({ nombre, placer, taille, couleur, opacite, derive = 0 }: Props) {
+export function ChampDePoints({ nombre, placer, taille, couleur, opacite, derive = 0, part = 1 }: Props) {
   const materiau = useRef<THREE.ShaderMaterial>(null);
 
   // useMemo : les positions sont tirées au hasard UNE seule fois, pas à chaque rendu.
@@ -72,6 +74,11 @@ export function ChampDePoints({ nombre, placer, taille, couleur, opacite, derive
     g.setAttribute("aHasard", new THREE.BufferAttribute(hasards, 1));
     return g;
   }, [nombre]);
+
+  // Les points sont placés au hasard : afficher les N premiers garde un ciel uniforme.
+  useEffect(() => {
+    geometrie.setDrawRange(0, Math.round(nombre * part));
+  }, [geometrie, nombre, part]);
 
   const uniforms = useMemo(
     () => ({

@@ -12,7 +12,8 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { appareil, combien } from "../appareil";
+import { appareil } from "../appareil";
+import { useQualite } from "../qualite";
 import { intro } from "../data";
 import { defilement } from "../defilement";
 import { relaisLogo } from "../interface/LogoParticules";
@@ -120,7 +121,9 @@ const LARGEUR_MOT1 = 20;
 const LARGEUR_MOT2 = 15;
 
 export function MotEnParticules() {
-  const nombre = combien(24000);
+  // On prépare toujours 24 000 particules ; le niveau de qualité décide combien on en dessine.
+  const nombre = 24000;
+  const q = useQualite();
   const [formes, setFormes] = useState<{ mot1: Float32Array; mot2: Float32Array } | null>(null);
   const groupe = useRef<THREE.Group>(null);
   const materiau = useRef<THREE.ShaderMaterial>(null);
@@ -160,6 +163,13 @@ export function MotEnParticules() {
     g.setAttribute("aHasard", new THREE.BufferAttribute(hasards, 1));
     return g;
   }, [formes, nombre]);
+
+  // Les points du mot sont tirés au hasard : les N premiers couvrent tout le mot.
+  // Moins de particules = un peu plus grosses, pour que le nom reste plein.
+  useEffect(() => {
+    geometrie?.setDrawRange(0, Math.round(nombre * q.particules));
+    if (materiau.current) materiau.current.uniforms.uTaille.value = 0.045 * (1 + (1 - q.particules) * 0.9);
+  }, [geometrie, q.particules]);
 
   const uniforms = useMemo(
     () => ({

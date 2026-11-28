@@ -79,7 +79,8 @@ Prospection : Han'sCake n'a pas acheté, mais **a accepté que Hamdi montre le s
 - Parcours (dit par Hamdi le 28/11/2026) : bac au lycée LAFA ; Université de Djibouti, école d'ingénieurs : 2 années validées (2024-2026), 3e année en cours (2026-2027) pour la licence en ingénierie électrique et énergétique ; sites en autodidacte depuis 2 ans ; premier stage prévu avril-mai 2027.
 - Faites : étapes 1, 2 et 4 (projets). À venir : accueil + photo, manifeste, compétences,
   parcours, contact. Chiffres et certifications : uniquement des vrais.
-- Contenu dans `src/data.ts`. Téléphone : particules ÷ 3, sans effets lourds.
+- Contenu dans `src/data.ts`.
+- Qualité adaptative (`src/qualite.ts`, `scene/Surveillance.tsx`) : 3 niveaux (bas, moyen, haut). Départ selon connexion (2G, économie de données, 3G), mémoire et appareil ; puis mesure des images/s toutes les 2 s (< 40 deux fois : on baisse ; > 57 quatre fois : on remonte, 2 fois max). Change particules, étoiles, netteté, effets de lumière. Test : `?qualite=bas|moyen|haut`.
 - Contact : WhatsApp pro, téléphone, e-mail hamdiahmedmoussa@gmail.com (publié avec l'accord de Hamdi). À ajouter quand il les envoie : liens Upwork et Fiverr.
 
 ## Projets 4 à 6 : `allo-pizza/`, `la-ligne/`, `maison-corail/`
